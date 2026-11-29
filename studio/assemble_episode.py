@@ -338,7 +338,8 @@ def _resolve_scene_voice(
     prof = profile or production_profiles.get_profile(spec=spec)
     cid = str(spec.get("target_channel") or "").upper().strip()
     series_low = str(spec.get("series") or "").lower()
-    mus_gen = str((spec.get("music") or {}).get("generator", "")).lower()
+    raw_mus_v = spec.get("music")
+    mus_gen = str(raw_mus_v.get("generator", "") if isinstance(raw_mus_v, dict) else (raw_mus_v or "")).lower()
     is_wuxia = mus_gen == "wuxia" or "kiếm hiệp" in series_low or "cổ trang" in series_low
     is_horror = spec.get("color_grade") == "folk_horror" or "phim ma" in series_low
 
