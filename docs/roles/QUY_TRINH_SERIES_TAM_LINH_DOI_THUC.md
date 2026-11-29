@@ -1,0 +1,60 @@
+# Quy trình Chuẩn Series Phim Tâm Linh Đời Thực Việt Nam (`v3.0`)
+
+> **Phiên bản:** `v3.0` (2026-11-29) · **Hiệu lực:** Thay thế hoàn toàn dòng *Phim Ma Cổ Trang Trung Quốc* (`ep*`) và *Kiếm Hiệp* (`kh*`) cho toàn bộ đợt sản xuất mới.
+> Đọc kèm: [TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md) và file vai trò riêng của bạn.
+
+---
+
+## 1. Định vị dòng phim mới (học tinh hoa kênh mẫu, vượt trội về độ khớp nhân vật & chiều sâu cốt truyện)
+
+- **Thể loại:** **Phim Tâm Linh / Truyện Ma Đời Thực Việt Nam dài tập** (`channel: "phim-tam-linh-doi-thuc"`).
+- **Phong cách hình ảnh:** **100% Live-Action Photorealistic Việt Nam đương đại & Miền Tây Nam Bộ** (biệt thự hiện đại, chung cư, phòng trọ, cầu đêm xe máy, đường làng hàng dừa, nhà gỗ Nam Bộ, quán nước ghế nhựa đỏ, bệnh viện đêm). **CẤM** bối cảnh cổ trang Trung Quốc, **CẤM** lạm dụng sương mù xanh cyan giả tạo.
+- **Định dạng Series gây nghiện:**
+  - Mỗi vụ án là **1 Series gồm 5–8 tập** (tập cuối ghi `Tập Cuối`).
+  - Mỗi tập dài **90–150 giây** gồm **14–18 cảnh** (`9:16` full-bleed `1080x1920`).
+  - **Nhịp cấu trúc mỗi tập bắt buộc:**
+    1. **Cảnh 1 (0–5s — Hook sốc):** Vào thẳng bất thường/xung đột/đối thoại căng ngay khung hình đầu tiên. Không chào hỏi, không giới thiệu hồ sơ nhân vật.
+    2. **Cảnh 2–15 (Leo thang xung đột & manh mối):** Nhân vật trực tiếp đối thoại, nghi ngờ, che giấu, điều tra, va chạm thực thể tâm linh (VFX chân thực: bóng đứng sau lưng, khói đen, đèn chớp, đồ vật tự dịch chuyển, gương phản chiếu lệch).
+    3. **Cảnh cuối (Cliffhanger):** Cắt ngang đúng đỉnh điểm cú lật hoặc thực thể lộ diện để kéo người xem sang tập tiếp theo (riêng tập cuối là nút mở nhân quả trọn vẹn + dư âm ám ảnh).
+
+---
+
+## 2. Cổng Kiểm Duyệt Cốt Truyện 2 Tầng (`STORY_GATE` — BẮT BUỘC)
+
+**TUYỆT ĐỐI KHÔNG cho phép vẽ ảnh hay dựng clip khi cốt truyện chưa qua kiểm duyệt.**
+
+1. **Tầng 1 — Kiểm định tự động & Showrunner (`script_direction_lint.py` + `qa_critic`):**
+   - **CẤM TUYỆT ĐỐI kịch bản nhai lại mô-típ cũ:** Cấm dùng tên `Ông Ba`, `A Sáng`, `Cô Hạnh`; cấm công thức *"giữ bí mật 15 năm"*, *"làm người kế nghiệp"*, *"ở lại giữ ... suốt đêm"*. Vi phạm bị đánh **HARD FAIL (`0` điểm)**.
+   - **Mọi Series phải có `series_bible.json`** khóa trước toàn bộ:
+     - `core_mystery` (bí ẩn trung tâm),
+     - `human_motive` (động cơ con người thật: tham lam, phản bội, che tội, oan ức gia đình, nhân quả — yếu tố tâm linh là hệ quả/nhân chứng, KHÔNG phải ma hù vô nghĩa),
+     - `cast` (tên Việt tự nhiên, ngoại hình khóa chi tiết, `speech_style`, `want`, `secret`, `voice_id`),
+     - `episode_outlines` (5–8 tập, mỗi tập nêu rõ `dramatic_question`, `twist`, `cliffhanger`).
+   - Kịch bản từng tập (`episode.json`) phải đạt:
+     - **`acted_ratio >= 75%`** (`doi_thoai` + `hanh_dong`), **`narration_ratio <= 20%`**,
+     - Thoại đời thường Việt Nam tự nhiên (đúng xưng hô *anh/em, chú/con, mày/tao, cô/tôi*, có ẩn ý, tranh cãi, ngắt lời, mỗi lượt `<= 20` chữ),
+     - Lint `script_direction_lint.py` **>= 85 điểm và 0 lỗi nghiêm trọng (`severe`)**.
+2. **Tầng 2 — Duyệt Cốt Truyện từ Chủ dự án (`story_approved: true`):**
+   - Động cơ nạp hàng đợi (`auto_refill_series_pipeline.py`) **CHỈ** mở khóa tạo task vẽ `00_cast_sheets`, vẽ cảnh (`artist`) và dựng clip (`animator`) cho các Series đã có `"story_approved": true` trong `series_bible.json`.
+
+---
+
+## 3. Quy trình Khóa Mặt Nhân Vật 3 Lớp (Vượt trội kênh mẫu)
+
+| Lớp | Vai thực hiện | Yêu cầu bắt buộc |
+|---|---|---|
+| **Lớp 1 — Cast Reference Sheet & Series Poster** | `artist` (`muse_draw_cast_sheet`) | Trước khi vẽ tập 1, vẽ **1 ảnh chuẩn khóa mặt + trang phục** cho từng nhân vật chính (`cast/<char_id>.jpg`) và **1 Poster Key-Art điện ảnh chung** cho cả Series (`series_poster_clean.jpg`, không chữ số tập). Lưu tại `/var/lib/agentnet-media/<series_id>/00_cast_sheets/`. |
+| **Lớp 2 — Vẽ cảnh có Ảnh Tham Chiếu Bắt Buộc** | `artist` (`muse_draw_images`) | Mọi cảnh `scene_01..scene_18` PHẢI tải và đính kèm `cast/<char_id>.jpg` của các nhân vật xuất hiện trong `characters_in_scene` làm ảnh tham chiếu (Image Reference / Character Anchor). **Cấm vẽ chay chỉ từ text prompt.** |
+| **Lớp 3 — Cổng Kiểm Khớp Mặt Trước Khi Dựng Clip** | `qa_critic` + Local QC | Đối chiếu từng cảnh với `cast/<char_id>.jpg`. Cảnh nào lệch mặt, đổi kiểu tóc hoặc đổi áo sai mạch truyện bị trả vẽ lại **đúng cảnh đó** trước khi đẩy sang `animator`. |
+
+---
+
+## 4. Âm thanh, Thoại Trực Tiếp & Hậu kỳ Cấu hình 2 (`thoai_truc_tiep_da_vai`)
+
+- **Ưu tiên 1 (Native Audio / Lip-sync):** Khi tạo clip AI I2V cho cảnh `doi_thoai`, `animator` bật âm thanh/thoại trực tiếp theo lời thoại tiếng Việt trong `dialogue[].line` (nếu công cụ hỗ trợ tiếng Việt rõ).
+- **Ưu tiên 2 (Lồng tiếng đa vai tách nhân vật — Local Windows):** Với các clip không có tiếng hoặc tiếng chưa chuẩn, bộ hậu kỳ Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`) tự động đọc mảng `dialogue[]` của từng cảnh, ánh xạ `speaker` → giọng riêng (`voice_id` trong `character_bible`), ghép nhịp ngắt (`beat_pause`) và trộn SFX/BGM sống động.
+- **Khung hình sạch điện ảnh:**
+  - **KHÔNG đốt phụ đề karaoke chữ to che mặt nhân vật** (`burn_subtitles: false`).
+  - Đóng **dấu tròn thương hiệu bán trong suốt gọn góc dưới-phải** (`VŨ TRỤ CÀY PHIM`).
+  - **Bìa/Thumbnail Reels đồng nhất theo Series:** Dùng chung `series_poster_clean.jpg` của Series và tự động ghép số tập (`TẬP 1`, `TẬP 2`, ..., `TẬP CUỐI`) màu đỏ/vàng nổi bật ở chân ảnh.
+  - **Caption Reels chuẩn:** `<Tên Series> - Tập <X> #vutrucayphim #<ma_series>_<tap> #chuyentamlinh #truyenmacothat` + dòng `⚠️ Lưu ý: Nội dung hư cấu mang tính giải trí...`, **0% `AIGC`**.

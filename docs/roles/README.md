@@ -2,8 +2,9 @@
 
 > **Bạn là AI vừa được giao một vai trong xưởng phim?** Đọc theo thứ tự:
 > 1. File này (README) — 2 phút.
-> 2. File vai của bạn (bảng dưới).
-> 3. Tiêu chuẩn chung [`TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md`](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md) — bắt buộc cho mọi vai làm phim cốt truyện.
+> 2. Quy trình dòng phim chính thức hiện tại: [`QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md`](QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md) (`v3.0`).
+> 3. Tiêu chuẩn diễn xuất: [`TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md`](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md).
+> 4. File vai của bạn (bảng dưới).
 
 Bản công khai (đọc được bằng `curl` từ bất kỳ máy nào):
 `https://muse.alltool.pro/roles/` (danh mục) · `https://muse.alltool.pro/roles/<tên_file>.md`
@@ -21,11 +22,11 @@ Bản công khai (đọc được bằng `curl` từ bất kỳ máy nào):
 
 | Vai (`role` trên Hub) | File | Một câu nhiệm vụ |
 |---|---|---|
-| `chief` | [chief.md](chief.md) | Nhận lệnh Chủ dự án, chia việc cho các ban, giữ chuẩn sổ tay |
-| `director` | [director.md](director.md) | Biên kịch + chỉ đạo diễn xuất: viết `episode.json` theo chuẩn "Diễn, đừng kể" |
-| `artist` | [artist.md](artist.md) | Vẽ khung hình 9:16 bắt đúng khoảnh khắc diễn của từng cảnh |
-| `animator` | [animator.md](animator.md) | Biến khung hình thành clip AI có diễn xuất thật theo `motion` |
-| `qa_critic` | [qa_critic.md](qa_critic.md) | Chấm 100 điểm, chặn tập kể lể / diễn yếu, chỉ đúng cảnh cần sửa |
+| `chief` | [chief.md](chief.md) | Nhận lệnh Chủ dự án, giữ **Cổng Kiểm Duyệt Cốt Truyện (`story_approved`)**, chia việc cho các ban |
+| `director` | [director.md](director.md) | Biên kịch + chỉ đạo diễn xuất Series Phim Tâm Linh Đời Thực Việt Nam (5–8 tập/vụ án, 14–18 cảnh/tập, ≥ 75% đối thoại/hành động) |
+| `artist` | [artist.md](artist.md) | Vẽ Master Cast Sheet khóa mặt 3 lớp + Poster Series chung + từng cảnh 9:16 bám ảnh gốc nhân vật |
+| `animator` | [animator.md](animator.md) | Biến khung hình thành clip AI I2V có diễn xuất thật + ưu tiên thoại/âm thanh trực tiếp |
+| `qa_critic` | [qa_critic.md](qa_critic.md) | Kiểm duyệt cốt truyện chống rập khuôn + kiểm khớp mặt nhân vật + chấm 100 điểm chặn tập yếu |
 
 ## 3. Bàn giao & tiếp nối công việc (cho mọi vai)
 
@@ -37,14 +38,15 @@ Bản công khai (đọc được bằng `curl` từ bất kỳ máy nào):
 
 ## 4. Cấm kỵ cố định của xưởng (áp dụng mọi vai)
 
-- Không ghi nhãn/hashtag `AIGC`; không chữ, logo, watermark trong ảnh và clip.
+- Không ghi nhãn/hashtag `AIGC`; không chữ, logo, watermark thừa trong ảnh và clip gốc.
 - Không làm video giả chuyển động từ ảnh tĩnh (zoompan / Ken Burns / scale-crop).
-- Không đồ vật hiện đại sai thời đại (kính cận, đồng hồ đeo tay, …) trong phim cổ trang / dân gian.
-- Không hình ảnh máu me, xác chết trần trụi, vũ khí đâm chém cận cảnh — kinh dị bằng không khí, ánh sáng, âm thanh.
+- Không vẽ lại mô-típ cổ trang Trung Quốc hoặc tên/cốt truyện nhai lại (`Ông Ba`, `A Sáng`, `Cô Hạnh`, *"giữ bí mật 15 năm"*...) trong dòng Series Đời Thực Việt Nam.
+- Không vẽ ảnh cảnh phim khi chưa tham chiếu `00_cast_sheets/<char_id>.jpg` của Series.
+- Không hình ảnh máu me ghê rợn, xác chết trần trụi, vũ khí đâm chém cận cảnh — kinh dị bằng không khí, ánh sáng, tâm lý, VFX tâm linh tiết chế.
 - Không in, chép hoặc gửi đi mật khẩu, cookie, token, mã mời.
 
 ## 5. Sửa sổ tay
 
-- Sửa trong Git (`agentnet-corner-core/docs/roles/`), tăng phiên bản ở đầu file đã sửa, ghi lịch sử thay đổi.
+- Sửa trong Git (`agentnet-corner-core/docs/roles/`), tăng phiên bản ở đầu file đã sửa.
 - Đẩy bản mới lên Hub: `python studio/pipeline/publish_role_docs.py`.
-- Phiên bản đang chạy trên Hub xem tại `https://muse.alltool.pro/roles/` (có mã băm `sha256` từng file để đối chiếu).
+- Phiên bản đang chạy trên Hub xem tại `https://muse.alltool.pro/roles/` (có mã băm `sha256` từng file).

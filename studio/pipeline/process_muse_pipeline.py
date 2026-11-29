@@ -44,12 +44,12 @@ def _parse_json(val):
     return {} if val is None else val
 
 rq = ResearchQueue(Path('/opt/agentnet-corner'))
-kinds = ('muse_draw_images', 'muse_make_videos', 'muse_write_script', 'muse_fix_script', 'muse_qa_score')
+kinds = ('muse_draw_cast_sheet', 'muse_write_series_bible', 'muse_draw_images', 'muse_make_videos', 'muse_write_script', 'muse_fix_script', 'muse_qa_score')
 rows = []
 with rq.db() as db:
     for r in db.execute(
         "SELECT id, dedup, project, assigned_to, kind, payload, status, created_at, started_at, completed_at, result, lease, lease_until, owner_node "
-        "FROM tasks WHERE kind IN ('muse_draw_images', 'muse_make_videos', 'muse_write_script', 'muse_fix_script', 'muse_qa_score') "
+        "FROM tasks WHERE kind IN ('muse_draw_cast_sheet', 'muse_write_series_bible', 'muse_draw_images', 'muse_make_videos', 'muse_write_script', 'muse_fix_script', 'muse_qa_score') "
         "ORDER BY created_at DESC"
     ).fetchall():
         d = dict(r)
@@ -107,7 +107,10 @@ print(added)
 
 
 def find_spec(slug: str) -> tuple[str, Path, str] | None:
-    for ch in ("tien-va-doi-srt", "phim-ma-dan-gian", "kiem-hiep-co-trang"):
+    p_series = MEDIA_ROOT / "phim-tam-linh-doi-thuc" / slug / "episode.json"
+    if p_series.is_file():
+        return "phim-tam-linh-doi-thuc", p_series, f"https://muse.alltool.pro/media/{slug}/episode.json"
+    for ch in ("phim-tam-linh-doi-thuc", "tien-va-doi-srt", "phim-ma-dan-gian", "kiem-hiep-co-trang"):
         p = REPO_MA / ch / slug / "episode.json"
         if p.is_file():
             return ch, p, f"{RAW_MA}/{ch}/{slug}/episode.json"
@@ -479,8 +482,9 @@ def main():
         ch_key, spec_path, spec_url = found
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
         n_scenes = len(spec.get("scenes", [])) or 11
-        # Skip retired short (<32 scene) specs on movie channels so Muses focus 100% on 4-Act (36-40 scene) movies!
-        if ch_key in ("phim-ma-dan-gian", "kiem-hiep-co-trang") and n_scenes < 32:
+        # Đã chuyển hoàn toàn sang quy trình mới Series Phim Tâm Linh Đời Thực (phim-tam-linh-doi-thuc):
+        # KHÔNG tự nạp lại task video cho Phim Ma Cổ Trang / Kiếm Hiệp cũ!
+        if ch_key in ("phim-ma-dan-gian", "kiem-hiep-co-trang"):
             continue
         ep_dir = MEDIA_ROOT / ch_key / slug
         img_dir = ep_dir / "01_muse_images"

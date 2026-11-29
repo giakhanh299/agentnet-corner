@@ -15,15 +15,36 @@ import re
 import sys
 from pathlib import Path
 
-STANDARD_VERSION = "v2.0"
+STANDARD_VERSION = "v3.0"
 PASS_SCORE = 80
+SERIES_PASS_SCORE = 85
 
 ACTED_TYPES = {"doi_thoai", "hanh_dong"}
 ALL_TYPES = ACTED_TYPES | {"dan_truyen"}
 MIN_ACTED_RATIO = 0.60
 MAX_NARRATION_RATIO = 0.30
+SERIES_MIN_ACTED_RATIO = 0.75
+SERIES_MAX_NARRATION_RATIO = 0.20
+SERIES_MIN_SCENES = 12
+SERIES_MAX_SCENES = 22
 MAX_LINE_WORDS = 20
 SHOT_KEYS = ("size", "angle", "subject", "purpose", "move")
+
+# Chặn tuyệt đối tên & mô-típ rập khuôn từ lô Phim Ma Cổ Trang cũ
+CLICHE_CAST_RE = re.compile(
+    r"\b(?:ông\s+ba|a\s+sáng|cô\s+hạnh)\b",
+    re.IGNORECASE,
+)
+CLICHE_PLOT_RE = re.compile(
+    r"giữ\s+bí\s+mật\s+(?:này\s+)?(?:suốt\s+)?(?:15|mười\s+lăm)\s+năm|"
+    r"người\s+kế\s+nghiệp\s+của|"
+    r"ở\s+lại\s+giữ\s+[\w\s]{1,30}\s+suốt\s+đêm",
+    re.IGNORECASE,
+)
+CHINESE_COSTUME_RE = re.compile(
+    r"\b(?:ancient\s+chinese|chinese\s+dynasty|hanfu|wuxia|qing\s+dynasty|ming\s+dynasty|tang\s+dynasty|imperial\s+palace|martial\s+arts\s+jianghu)\b",
+    re.IGNORECASE,
+)
 
 # Lời gián tiếp: "cậu nói cậu nghe…", "ông nói canh linh cữu…", "bà kể rằng…", "hắn bảo là…"
 _PRONOUNS = r"(?:cậu|ông|bà|cô|anh|chị|em|hắn|nàng|chàng|lão|y|gã|thầy|người đó|họ|nó)"
@@ -69,8 +90,81 @@ def _is_generic_motion(text: str) -> bool:
     return not ACTION_HINT_RE.search(rest)
 
 
+def _is_series_doi_thuc(spec: dict) -> bool:
+    return (
+        str(spec.get("channel") or "").strip() == "phim-tam-linh-doi-thuc"
+        or str(spec.get("format") or "").strip() == "series_doi_thuc"
+        or bool(spec.get("series_id"))
+    )
+
+
+def lint_series_bible(bible: dict) -> dict:
+    """Kiểm định Hồ sơ Series (series_bible.json) tại Cổng Kiểm Duyệt Cốt Truyện."""
+    issues: list[dict] = []
+
+    def add(level: str, code: str, msg: str) -> None:
+        issues.append({"level": level, "code": code, "msg": msg})
+
+    for field in ("series_id", "title", "core_mystery", "human_motive", "setting_vn"):
+        if not str(bible.get(field) or "").strip():
+            add(SEVERE, f"BIBLE_{field.upper()}_MISSING", f"Thiếu trường bắt buộc '{field}' trong series_bible.json")
+
+    raw_text = json.dumps(bible, ensure_ascii=False)
+    if CLICHE_CAST_RE.search(raw_text):
+        add(SEVERE, "CLICHE_RECYCLED_CAST", "Phát hiện tên nhân vật rập khuôn lô cũ (Ông Ba / A Sáng / Cô Hạnh)")
+    if CLICHE_PLOT_RE.search(raw_text):
+        add(SEVERE, "CLICHE_RECYCLED_PLOT", "Phát hiện mô-típ cốt truyện nhai lại lô cũ (giữ bí mật 15 năm / kế nghiệp)")
+    if CHINESE_COSTUME_RE.search(raw_text):
+        add(SEVERE, "CHINESE_COSTUME_LEAK", "Hồ sơ Series Đời Thực Việt Nam chứa từ khóa cổ trang Trung Quốc")
+
+    cast = bible.get("cast") or []
+    if len(cast) < 3:
+        add(SEVERE, "CAST_TOO_SMALL", f"Series cần tối thiểu 3 nhân vật có xung đột rõ (hiện có {len(cast)})")
+    names_seen: set[str] = set()
+    for c in cast:
+        cid = str(c.get("id") or "").strip()
+        cname = str(c.get("name") or "").strip()
+        if cname.lower() in names_seen:
+            add(MAJOR, "DUPLICATE_CHAR_NAME", f"Trùng tên nhân vật '{cname}'")
+        if cname:
+            names_seen.add(cname.lower())
+        for req in ("id", "name", "visual_anchor", "speech_style", "want", "secret", "voice_id"):
+            if not str(c.get(req) or "").strip():
+                add(MAJOR, "CAST_FIELD_MISSING", f"Nhân vật '{cid or cname}' thiếu '{req}'")
+
+    eps = bible.get("episodes") or []
+    if not (5 <= len(eps) <= 10):
+        add(MAJOR, "SERIES_EP_COUNT", f"Series chuẩn dài 5–10 tập (hiện có {len(eps)})")
+    for idx, ep in enumerate(eps, 1):
+        is_finale = bool(ep.get("is_finale")) or idx == len(eps)
+        for req in ("title", "hook", "dramatic_question", "conflict", "twist"):
+            if not str(ep.get(req) or "").strip():
+                add(MAJOR, "EP_OUTLINE_INCOMPLETE", f"Tập {idx} thiếu '{req}'")
+        if not is_finale and not str(ep.get("cliffhanger") or "").strip():
+            add(SEVERE, "EP_CLIFFHANGER_MISSING", f"Tập {idx} (không phải tập cuối) thiếu cliffhanger kéo sang tập sau")
+        if is_finale and not str(ep.get("resolution") or "").strip():
+            add(MAJOR, "FINALE_RESOLUTION_MISSING", f"Tập cuối ({idx}) thiếu resolution (nút mở nhân quả)")
+
+    penalty = sum(PENALTY[i["level"]] for i in issues)
+    score = max(0, 100 - min(penalty, 100))
+    severe = [i for i in issues if i["level"] == SEVERE]
+    return {
+        "series_id": bible.get("series_id"),
+        "episodes": len(eps),
+        "story_approved": bool(bible.get("story_approved")),
+        "score": score,
+        "passed": score >= SERIES_PASS_SCORE and not severe,
+        "severe_count": len(severe),
+        "issues": issues,
+    }
+
+
 def lint_episode(spec: dict) -> dict:
     issues: list[dict] = []
+    is_series = _is_series_doi_thuc(spec)
+    min_acted = SERIES_MIN_ACTED_RATIO if is_series else MIN_ACTED_RATIO
+    max_narr = SERIES_MAX_NARRATION_RATIO if is_series else MAX_NARRATION_RATIO
+    pass_score = SERIES_PASS_SCORE if is_series else PASS_SCORE
 
     def add(level: str, code: str, msg: str, scene: int | None = None) -> None:
         issues.append({"level": level, "code": code, "scene": scene, "msg": msg})
@@ -83,10 +177,23 @@ def lint_episode(spec: dict) -> dict:
         missing = [k for k in ("speech_style", "want", "secret") if not str(c.get(k) or "").strip()]
         if missing:
             add(MINOR, "BIBLE_V2_MISSING", f"Nhân vật '{c.get('id')}' thiếu {', '.join(missing)}")
+        if is_series and not str(c.get("cast_ref") or "").strip():
+            add(MAJOR, "CAST_REF_MISSING", f"Nhân vật '{c.get('id')}' thiếu cast_ref (ảnh khóa mặt 00_cast_sheets/)")
+        if is_series and CLICHE_CAST_RE.search(str(c.get("name") or "")):
+            add(SEVERE, "CLICHE_RECYCLED_CAST", f"Cấm dùng lại tên rập khuôn lô cũ: '{c.get('name')}'")
 
     n = len(scenes)
     if n == 0:
         add(SEVERE, "NO_SCENES", "episode.json không có cảnh nào")
+    elif is_series and not (SERIES_MIN_SCENES <= n <= SERIES_MAX_SCENES):
+        add(MAJOR, "SERIES_SCENE_COUNT", f"Tập Series Đời Thực cần {SERIES_MIN_SCENES}–{SERIES_MAX_SCENES} cảnh (hiện có {n})")
+
+    if is_series:
+        is_finale = bool(spec.get("is_finale"))
+        if not is_finale and not str(spec.get("cliffhanger") or "").strip():
+            add(SEVERE, "CLIFFHANGER_MISSING", "Tập Series (không phải tập cuối) bắt buộc có trường 'cliffhanger'")
+        if is_finale and not str(spec.get("resolution") or "").strip():
+            add(MAJOR, "FINALE_RESOLUTION_MISSING", "Tập cuối Series bắt buộc có trường 'resolution'")
 
     type_counts = {t: 0 for t in ALL_TYPES}
     untyped = 0
@@ -117,6 +224,22 @@ def lint_episode(spec: dict) -> dict:
         if AGE_DUMP_RE.search(vo):
             age_dump_scenes.append(sid)
             add(MAJOR, "PROFILE_DUMP", "voiceover đọc lại tuổi/hồ sơ nhân vật — đã có trong character_bible và ảnh", sid)
+
+        if is_series:
+            all_scene_txt = " ".join([
+                vo,
+                str(sc.get("beat") or ""),
+                " ".join(str(d.get("line") or "") for d in (sc.get("dialogue") or []) if isinstance(d, dict)),
+            ])
+            if CLICHE_CAST_RE.search(all_scene_txt):
+                add(SEVERE, "CLICHE_RECYCLED_CAST", "Dính tên nhân vật rập khuôn lô cũ (Ông Ba / A Sáng / Cô Hạnh)", sid)
+            if CLICHE_PLOT_RE.search(all_scene_txt):
+                add(SEVERE, "CLICHE_RECYCLED_PLOT", "Dính mô-típ cốt truyện nhai lại lô cũ (15 năm / kế nghiệp / ở lại giữ)", sid)
+            img_p = str(sc.get("image_prompt") or "")
+            if CHINESE_COSTUME_RE.search(img_p):
+                add(SEVERE, "CHINESE_COSTUME_LEAK", "image_prompt chứa bối cảnh/trang phục cổ trang Trung Quốc trong phim đời thực Việt Nam", sid)
+            if idx == 1 and stype == "dan_truyen":
+                add(MAJOR, "HOOK_TOO_SLOW", "Cảnh 1 (Hook 0–5s) phải là doi_thoai hoặc hanh_dong gây sốc, không mở bằng lời dẫn thụ động", sid)
 
         shot = sc.get("shot")
         if not isinstance(shot, dict):
@@ -179,13 +302,18 @@ def lint_episode(spec: dict) -> dict:
     if n:
         acted_ratio = (type_counts["doi_thoai"] + type_counts["hanh_dong"]) / n
         narration_ratio = type_counts["dan_truyen"] / n
-        if acted_ratio < MIN_ACTED_RATIO:
-            add(SEVERE, "ACTED_RATIO_LOW", f"Chỉ {acted_ratio:.0%} cảnh có diễn (cần ≥ {MIN_ACTED_RATIO:.0%})")
-        if narration_ratio > MAX_NARRATION_RATIO:
-            add(SEVERE, "NARRATION_RATIO_HIGH", f"{narration_ratio:.0%} cảnh chỉ lời dẫn (tối đa {MAX_NARRATION_RATIO:.0%})")
-        for act in sorted(a for a in acts_seen if a > 0):
-            if confront_by_act.get(act, 0) == 0:
-                add(SEVERE, "NO_CONFRONTATION", f"Hồi {act} không có cảnh đối đầu ≥ 2 nhân vật thoại qua lại")
+        if acted_ratio < min_acted:
+            add(SEVERE, "ACTED_RATIO_LOW", f"Chỉ {acted_ratio:.0%} cảnh có diễn (cần ≥ {min_acted:.0%})")
+        if narration_ratio > max_narr:
+            add(SEVERE, "NARRATION_RATIO_HIGH", f"{narration_ratio:.0%} cảnh chỉ lời dẫn (tối đa {max_narr:.0%})")
+        if is_series:
+            total_confront = sum(confront_by_act.values())
+            if total_confront < 2:
+                add(SEVERE, "NO_CONFRONTATION", f"Tập Series cần ≥ 2 cảnh đối thoại va chạm giữa ≥ 2 nhân vật (hiện có {total_confront})")
+        else:
+            for act in sorted(a for a in acts_seen if a > 0):
+                if confront_by_act.get(act, 0) == 0:
+                    add(SEVERE, "NO_CONFRONTATION", f"Hồi {act} không có cảnh đối đầu ≥ 2 nhân vật thoại qua lại")
         if len(reported_scenes) >= 5:
             add(SEVERE, "REPORTED_SPEECH_WIDESPREAD", f"{len(reported_scenes)} cảnh dùng lời gián tiếp: {reported_scenes[:12]}")
         if len(age_dump_scenes) >= 5:
@@ -201,13 +329,14 @@ def lint_episode(spec: dict) -> dict:
         by_code[i["code"]] = by_code.get(i["code"], 0) + 1
     return {
         "standard": STANDARD_VERSION,
+        "mode": "series_doi_thuc" if is_series else "legacy_v2",
         "slug": spec.get("slug"),
         "scenes": n,
         "scene_types": type_counts,
         "acted_ratio": round(acted_ratio, 3),
         "narration_ratio": round(narration_ratio, 3),
         "score": score,
-        "passed": score >= PASS_SCORE and not severe,
+        "passed": score >= pass_score and not severe,
         "severe_count": len(severe),
         "issue_counts": dict(sorted(by_code.items(), key=lambda kv: -kv[1])),
         "issues": issues,

@@ -36,6 +36,7 @@ FB_STAGE_DIRS = {
 }
 
 CHANNEL_ROUTING = {
+    "phim-tam-linh-doi-thuc": ("KENH_005", "tam_linh"),
     "phim-ma-dan-gian": ("KENH_005", "phim_ma"),
     "tap-lam-content": ("KENH_008", ""),
     "tien-va-doi-srt": ("KENH_001", ""),
@@ -138,8 +139,10 @@ def main() -> None:
                 continue
             spec_peek = json.loads(spec_path.read_text(encoding="utf-8"))
             n_expected = len(spec_peek.get("scenes", [])) or 11
-            # Kênh phim cốt truyện (Phim Ma & Kiếm Hiệp -> KENH_005): CẤM TUYỆT ĐỐI xuất phim ngắn < 32 cảnh (< 4 phút)!
+            # Kênh phim cốt truyện cũ (Phim Ma Cổ Trang & Kiếm Hiệp -> KENH_005): tối thiểu 32 cảnh; Series Đời Thực: 12–22 cảnh
             if ch_key in ("phim-ma-dan-gian", "kiem-hiep-co-trang") and n_expected < 32:
+                continue
+            if ch_key == "phim-tam-linh-doi-thuc" and n_expected < 12:
                 continue
             clips = [
                 clip_dir / f"scene_{sid:02d}.mp4"
@@ -155,7 +158,21 @@ def main() -> None:
                 spec["target_channel"] = cid
                 spec["aigc_label"] = False
                 spec["hashtags"] = [h for h in (spec.get("hashtags") or []) if "aigc" not in str(h).lower()]
-                if img_dir.is_dir():
+                ep_prof = active_prof
+                if ch_key == "phim-tam-linh-doi-thuc":
+                    spec.setdefault("production_profile", "thoai_truc_tiep_da_vai")
+                    spec.setdefault("burn_subtitles", False)
+                    spec.setdefault("cover_intro_s", 0.0)
+                    spec.setdefault("color_grade", "vivid_doc")
+                    ep_prof = production_profiles.get_profile(explicit=args.profile, spec=spec)
+                    sid_parent = str(spec.get("series_id") or "")
+                    poster_clean = MEDIA_ROOT / ch_key / sid_parent / "00_cast_sheets" / "series_poster_clean.jpg"
+                    if sid_parent and poster_clean.is_file():
+                        spec["cover_image"] = str(poster_clean)
+                        ep_no = int(spec.get("episode_number") or 1)
+                        ep_tag = "TẬP CUỐI" if spec.get("is_finale") else f"TẬP {ep_no}"
+                        spec["cover_subtitle"] = ep_tag
+                if not spec.get("cover_image") and img_dir.is_dir():
                     cov_idx = int(spec.get("cover_scene") or 1)
                     cand = img_dir / f"scene_{cov_idx:02d}.jpg"
                     if not cand.is_file():
@@ -172,16 +189,18 @@ def main() -> None:
                 work_dir = ep_dir / "03_work_v2"
                 if work_dir.is_dir():
                     shutil.rmtree(work_dir)
-                rep = ae.assemble(spec, clip_dir, out_mp4, work_dir, profile_name=active_prof["id"])
+                rep = ae.assemble(spec, clip_dir, out_mp4, work_dir, profile_name=ep_prof["id"])
                 qc = measure_qc(out_mp4)
                 if ch_key in ("phim-ma-dan-gian", "kiem-hiep-co-trang") and qc["duration_s"] < 240.0:
                     raise RuntimeError(f"CHẶN PHIM NGẮN: {slug} chỉ dài {qc['duration_s']}s (< 240s tối thiểu cho phim cốt truyện!)")
+                if ch_key == "phim-tam-linh-doi-thuc" and qc["duration_s"] < 55.0:
+                    raise RuntimeError(f"CHẶN REEL QUÁ NGẮN: {slug} chỉ dài {qc['duration_s']}s (< 55s tối thiểu cho Series Reels!)")
                 staged = stage_to_fb(cid, prefix, slug, final_dir)
                 rec = {
                     "channel": ch_key,
                     "slug": slug,
                     "fb_channel": cid,
-                    "production_profile": active_prof["id"],
+                    "production_profile": ep_prof["id"],
                     "voice": rep["voice"],
                     "qc": qc,
                     "staged": staged,

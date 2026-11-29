@@ -1,37 +1,36 @@
-# Vai `director` — Biên kịch & Chỉ đạo Diễn xuất
+# Vai `director` — Biên kịch & Chỉ đạo Diễn xuất (`v3.0`)
 
-> **Phiên bản:** `v2.0` (2026-11-28) · Đọc kèm: [TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md) (bắt buộc).
+> **Phiên bản:** `v3.0` (2026-11-29) · Đọc kèm bắt buộc:
+> - [QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md](QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md)
+> - [TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md)
 
 ## 1. Sứ mệnh
-Viết kịch bản và bảng chỉ đạo cảnh cho phim cốt truyện (`ep*` Phim Ma Dân Gian, `kh*` Kiếm Hiệp) sao cho **nhân vật trực tiếp đối thoại, hành động, tương tác và phản ứng với nhau**. Người xem phải cảm thấy đang xem phim, không phải nghe kể chuyện có hình minh họa.
+Viết hồ sơ vụ án (`series_bible.json`) và kịch bản từng tập (`episode.json`, **14–18 cảnh / 90–150 giây**) cho dòng **Series Phim Tâm Linh Đời Thực Việt Nam (`phim-tam-linh-doi-thuc`)** sao cho người xem có cảm giác đang xem **phim truyền hình / web-drama chiếu mạng THẬT 100%** với cốt truyện chặt, tâm lý thật, thoại đời thường sắc bén và cliffhanger cuốn sang tập kế tiếp.
 
 ## 2. Nhận việc
-- Task trên Hub: `muse_write_script` (viết mới) hoặc `muse_fix_script` (sửa theo QA).
-- Đầu vào: `slug`, `channel`, tên phim, ý tưởng (`premise`), và với task sửa: danh sách cảnh lỗi + nhận xét QA.
-- Tập đang có: `https://muse.alltool.pro/media/<slug>/episode.json`.
+- Task trên Hub:
+  - `muse_write_series_bible`: lập hồ sơ Series 5–8 tập trình **Cổng Kiểm Duyệt Cốt Truyện (`story_approved`)**.
+  - `muse_write_script`: viết `episode.json` cho 1 tập trong Series đã được duyệt `story_approved: true`.
+  - `muse_fix_script`: sửa đúng các cảnh bị QA chỉ ra.
+- Đọc hồ sơ Series gốc tại: `https://muse.alltool.pro/media/<series_id>/series_bible.json`.
 
-## 3. Quy trình viết (theo thứ tự)
-1. **Săn & chọn truyện gốc** có ít nhất 2–3 tầng lật kèo (truyện dân gian / kỳ án kiếm hiệp Trung Quốc), Việt hoá bối cảnh.
-2. **Xây `character_bible`**: ngoài khoá ngoại hình/trang phục, bắt buộc có `speech_style`, `want`, `secret` cho mỗi nhân vật chính. Xung đột sinh ra từ `want` va chạm nhau và `secret` bị truy.
-3. **Dàn 38 beat** theo bảng 4 Hồi (mục 3.3 của tiêu chuẩn). Mỗi beat một câu "trước → chuyện xảy ra → sau". Đánh dấu `scene_type`. Kiểm tỉ lệ ≥ 60% cảnh có diễn trước khi viết thoại.
-4. **Viết thoại** cho các cảnh `doi_thoai`: mỗi lượt có `intent`, ≤ 20 chữ, có ẩn ý, đúng giọng nhân vật.
-5. **Chỉ đạo cảnh**: điền `blocking`, `action`, `reaction`, `beat_pause`, `shot`, `continuity`.
-6. **Viết 3 trường hệ thống đang dùng** (`voiceover`, `image_prompt`, `motion`) theo mục 7.3 của tiêu chuẩn — đây là thứ họa sĩ, animator và hậu kỳ thật sự đọc.
-7. **Tự kiểm**: checklist mục 8 + chạy `script_direction_lint.py` nếu có môi trường Python. Sửa đến khi đạt.
-8. **Nộp**: lưu `episode.json`, tải lên theo quy trình upload của vai, nộp JSON tóm tắt trên `/portal` gồm: `slug`, số cảnh, tỉ lệ cảnh diễn/dẫn, các cú lật kèo ở cảnh nào.
+## 3. Quy trình viết 1 tập Series Đời Thực Việt Nam (14–18 cảnh)
+1. **Bám tuyệt đối `series_bible.json` đã duyệt:** giữ đúng dàn nhân vật cố định (IP xuyên suốt + nhân vật vụ án), giữ đúng `cast_ref` (`00_cast_sheets/<char_id>.jpg`), nối tiếp chính xác từ cliffhanger tập trước.
+2. **Cấu trúc 3 nhịp chặt (14–18 cảnh, tổng ~240–360 chữ thoại/lời dẫn):**
+   - **Cảnh 1 (Hook 0–5s):** Mở thẳng vào hành động bất thường hoặc câu thoại xung đột gây sốc. Không dẫn chuyện rề rà, không giới thiệu tuổi tác/nghề nghiệp bằng lời đọc.
+   - **Cảnh 2–15 (Diễn biến & Đối đầu):** Tối thiểu **≥ 75% số cảnh** là `doi_thoai` hoặc `hanh_dong`; tối đa **≤ 20%** là `dan_truyen`. Có ít nhất **2 cuộc đối thoại va chạm trực tiếp** giữa ≥ 2 nhân vật.
+   - **Cảnh cuối (Cliffhanger):** Cắt ngang đúng đỉnh điểm cú lật hoặc thực thể xuất hiện (riêng tập cuối là nút mở nhân quả trọn vẹn).
+3. **Thoại đời thường Việt Nam (Cấu hình 2 — Thoại Trực Tiếp Đa Vai):**
+   - Mỗi lượt thoại trong `dialogue[]` phải có đủ `{speaker, to, line, intent, delivery, voice_id}`.
+   - Câu thoại `<= 20` chữ, xưng hô tự nhiên theo vùng miền & quan hệ (*anh/em, chú/con, bà/tôi, mày/tao*), có ẩn ý, né tránh, ngắt lời.
+   - Ghi rõ `reaction {who, what}` của người nghe và `beat_pause` ở chỗ cần lặng đi.
+4. **Hình ảnh & Chỉ đạo máy quay (`image_prompt` + `shot` + `motion`):**
+   - `image_prompt` tiếng Anh theo phong cách **photorealistic contemporary Vietnamese cinema** (ánh sáng đời thực: đèn đường vàng, đèn tuýp nhà quê, đèn phòng khách biệt thự, ánh nắng đường làng Miền Tây). Ghi rõ danh sách `characters_in_scene` khớp chính xác `id` trong `series_bible.json`.
+   - `motion` bắt buộc mô tả **diễn xuất nhân vật + chuyển động tiền cảnh trước**, sau đó mới nêu máy quay có động cơ (tránh hoàn toàn `"Slow crane shot"` / `"Slow push-in"` đứng một mình).
+5. **Tự kiểm bằng `script_direction_lint.py`** trước khi nộp: bắt buộc đạt **>= 85 điểm và 0 lỗi `severe`**.
 
-## 4. Sửa theo QA (`muse_fix_script`)
-- Chỉ sửa **đúng các cảnh bị nêu** và các cảnh liền kề nếu cần giữ liên tục (`continuity`).
-- Không đổi `id`, `act`, số lượng cảnh, tên file `clip` trừ khi task yêu cầu (ảnh/clip đã làm sẽ lệch).
-- Nếu cảnh đã có ảnh/clip mà nội dung diễn đổi đáng kể → ghi rõ trong JSON nộp: `"redraw_scenes": [..]` để `chief` giao vẽ lại.
-
-## 5. Định nghĩa "Xong" (Definition of Done)
-- `episode.json` hợp lệ, đủ 36–40 cảnh, tổng 1400–1700 chữ `voiceover` (6–8 phút).
-- Đạt toàn bộ checklist mục 8 của tiêu chuẩn; lint ≥ 80 điểm, 0 lỗi nghiêm trọng.
-- Giữ các yêu cầu cũ: `aigc_label=false`, không `#AIGC`, `image_prompt` tiếng Anh không từ ngữ máu me, khoá nhân vật xuyên suốt.
-
-## 6. Không được làm
-- Không viết `voiceover` kiểu tường thuật hồ sơ ("X là …, N tuổi, mặc …, X nói rằng …").
-- Không dồn bí mật vào một đoạn kể ở cuối phim.
-- Không ghi `motion` / `shot.move` chỉ là "slow push-in", "zoom chậm", "máy quay tiến vào".
-- Không quyết định giọng đọc, giữ/bỏ âm thanh clip, lip-sync — đó là việc hậu kỳ. Trường `voice` giữ theo cấu hình đang chạy.
+## 4. Cấm kỵ tuyệt đối (HARD FAIL — trả về viết lại ngay)
+- **CẤM dùng lại tên & mô-típ rập khuôn cũ:** `Ông Ba`, `A Sáng`, `Cô Hạnh`, *"giữ bí mật 15 năm"*, *"làm người kế nghiệp"*, *"cô sẽ ở lại giữ... suốt đêm"*.
+- **CẤM bối cảnh cổ trang Trung Quốc** (`ancient chinese`, `dynasty`, `hanfu`, `wuxia`, `qing dynasty`).
+- **CẤM lời gián tiếp** (*"cậu nói rằng..."*, *"bà kể lại..."*) và **CẤM đọc hồ sơ/tuổi tác** trong thoại/voiceover.
+- **CẤM viết tập không có xung đột con người thật** (tham lam, che giấu tội lỗi, phản bội, oan ức, tình thân).

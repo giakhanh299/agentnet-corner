@@ -378,6 +378,69 @@ def _resolve_scene_voice(
     return raw_v or "phonui"
 
 
+def _extract_native_clip_audio(src: Path | None, dst_wav: Path) -> float | None:
+    """Ưu tiên trích âm thanh/thoại AI gốc từ clip .mp4 nếu có track audio rõ (mean_volume > -42 dB)."""
+    if src is None or not src.is_file() or src.suffix.lower() in IMAGE_EXT:
+        return None
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(src)],
+        capture_output=True, text=True,
+    )
+    if "audio" not in (probe.stdout or "").lower():
+        return None
+    vol = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(src), "-af", "volumedetect", "-f", "null", "-"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    m = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", vol.stderr or "")
+    if not m or float(m.group(1)) <= -42.0:
+        return None
+    dst_wav.parent.mkdir(parents=True, exist_ok=True)
+    run([
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
+        "-vn", "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", str(dst_wav),
+    ])
+    d = voice_mod.duration(dst_wav)
+    return d if d >= 0.4 else None
+
+
+def _resolve_character_voice(speaker_id: str, spec: dict, prof: dict) -> str:
+    bible_chars = (spec.get("character_bible") or {}).get("characters") or []
+    for c in bible_chars:
+        if str(c.get("id") or "").strip().lower() == speaker_id.strip().lower():
+            vid = str(c.get("voice_id") or c.get("voice") or "").strip().lower()
+            if vid in voice_mod.VOICES:
+                return vid
+            g = str(c.get("gender") or "").strip().lower()
+            if g in ("female", "nu", "nữ"):
+                return "kiemhiep_nu"
+            if g in ("male", "nam"):
+                return "kiemhiep_nam"
+    return str((prof.get("voice_cast") or {}).get("narrator") or "phonui")
+
+
+def _concat_dialogue_wavs(wav_paths: list[Path], out_wav: Path, pause_s: float = 0.26) -> Path:
+    if len(wav_paths) == 1:
+        shutil.copy2(wav_paths[0], out_wav)
+        return out_wav
+    inputs: list[str] = []
+    chains: list[str] = []
+    concat_refs: list[str] = []
+    idx = 0
+    for li, wp in enumerate(wav_paths):
+        inputs += ["-i", str(wp)]
+        chains.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=mono[d{li}]")
+        concat_refs.append(f"[d{li}]")
+        idx += 1
+        if li < len(wav_paths) - 1:
+            chains.append(f"anullsrc=r=48000:cl=mono:d={pause_s:.2f}[p{li}]")
+            concat_refs.append(f"[p{li}]")
+    chains.append(f"{''.join(concat_refs)}concat=n={len(concat_refs)}:v=0:a=1[dout]")
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + inputs +
+        ["-filter_complex", ";".join(chains), "-map", "[dout]", "-ar", "48000", "-c:a", "pcm_s16le", str(out_wav)])
+    return out_wav
+
+
 def assemble(
     spec: dict,
     clips_dir: Path | None,
@@ -397,21 +460,62 @@ def assemble(
         "warnings": [],
     }
 
-    # 1. Giọng (tổng hợp trước để khóa thời lượng từng cảnh sát lời đọc — triệt tiêu khoảng nghỉ chết)
-    cover_intro_s = float(spec.get("cover_intro_s", 0.85))
+    # 1. Giọng (Cấu hình 1: 1 giọng kể; Cấu hình 2 thoai_truc_tiep_da_vai: ưu tiên tiếng gốc clip hoặc đa vai theo dialogue[])
+    cover_intro_s = float(spec.get("cover_intro_s", prof.get("cover_intro_s", 0.85)))
+    burn_subtitles = bool(spec.get("burn_subtitles", prof.get("burn_subtitles", True)))
+    prefer_native = bool(prof.get("prefer_native_clip_audio", False))
+    multi_dialogue = bool(prof.get("multi_dialogue_tts", False))
     tight_pacing = bool(spec.get("tight_pacing", True))
     cid = str(spec.get("target_channel") or "").upper().strip()
-
-    vo_items = [
-        (i, sc, _resolve_scene_voice(sc, spec, voice_override, profile=prof))
-        for i, sc in enumerate(scenes)
-        if (sc.get("voiceover") or "").strip()
-    ]
-    wavs = voice_mod.synth_multi([(sc["voiceover"].strip(), vk) for _, sc, vk in vo_items], work / "voice") if vo_items else []
 
     vo_by_idx: dict[int, tuple[Path, float, float, str]] = {}
     voices_used: list[str] = []
     allow_ghost_fx = bool(prof.get("allow_ghost_fx", False))
+
+    # 1a. Kiểm tra âm thanh/thoại AI gốc trên clip trước (Cấu hình 2)
+    native_handled: set[int] = set()
+    if prefer_native:
+        for i, sc in enumerate(scenes):
+            src = fetch_clip(sc.get("clip", ""), clips_dir, work, sc["id"])
+            nat_wav = work / "voice" / f"native_{sc['id']:02d}.wav"
+            nat_dur = _extract_native_clip_audio(src, nat_wav)
+            if nat_dur is not None:
+                native_handled.add(i)
+                if "native_ai" not in voices_used:
+                    voices_used.append("native_ai")
+                vo_by_idx[i] = (nat_wav, nat_dur, 0.0, "native_ai")
+
+    # 1b. Thoại đa vai tách theo dialogue[] cho các cảnh không có tiếng gốc (Cấu hình 2)
+    dialogue_handled: set[int] = set()
+    if multi_dialogue:
+        for i, sc in enumerate(scenes):
+            if i in native_handled:
+                continue
+            dlg = [d for d in (sc.get("dialogue") or []) if isinstance(d, dict) and str(d.get("line") or "").strip()]
+            if not dlg:
+                continue
+            pairs = [
+                (str(d["line"]).strip(), _resolve_character_voice(str(d.get("speaker") or ""), spec, prof))
+                for d in dlg
+            ]
+            line_wavs = voice_mod.synth_multi(pairs, work / "voice" / f"dlg_{sc['id']:02d}")
+            merged = _concat_dialogue_wavs(line_wavs, work / "voice" / f"scene_dlg_{sc['id']:02d}.wav")
+            for _, vk in pairs:
+                if vk not in voices_used:
+                    voices_used.append(vk)
+            d_dur = voice_mod.duration(merged)
+            base_vo_at = 0.10 if tight_pacing else float(sc.get("vo_at", 0.25))
+            vo_by_idx[i] = (merged, d_dur, base_vo_at, "+".join(dict.fromkeys(vk for _, vk in pairs)))
+            dialogue_handled.add(i)
+
+    # 1c. Lời dẫn voiceover thông thường cho các cảnh còn lại
+    vo_items = [
+        (i, sc, _resolve_scene_voice(sc, spec, voice_override, profile=prof))
+        for i, sc in enumerate(scenes)
+        if i not in native_handled and i not in dialogue_handled and (sc.get("voiceover") or "").strip()
+    ]
+    wavs = voice_mod.synth_multi([(sc["voiceover"].strip(), vk) for _, sc, vk in vo_items], work / "voice") if vo_items else []
+
     for (idx, sc, vk), wav in zip(vo_items, wavs):
         if vk not in voices_used:
             voices_used.append(vk)
@@ -598,8 +702,9 @@ def assemble(
             "colorbalance=rs=0.04:gs=0.01:bs=-0.02:rm=0.02:gm=0.01:bm=0.03,"
             "noise=alls=2:allf=t+u"
         )
-    vf_parts.append("ass=subs.ass:fontsdir=fonts")
-    base_vf = ",".join(vf_parts)
+    if burn_subtitles:
+        vf_parts.append("ass=subs.ass:fontsdir=fonts")
+    base_vf = ",".join(vf_parts) if vf_parts else "null"
 
     fc_steps = [f"[0:v]{base_vf}[vsub]"]
     extra_inputs = ["-i", logo_png.name]

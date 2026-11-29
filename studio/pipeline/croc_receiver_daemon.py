@@ -63,6 +63,8 @@ def hub_json(method: str, path: str, token: str, payload: dict | None = None) ->
 
 def _canonical_channel(slug: str, fallback: str) -> str:
     low = slug.lower()
+    if re.match(r"^s\d{2}_", low):
+        return "phim-tam-linh-doi-thuc"
     if low.startswith("kh"):
         return "kiem-hiep-co-trang"
     if low.startswith("ep"):
@@ -72,6 +74,36 @@ def _canonical_channel(slug: str, fallback: str) -> str:
     if low.startswith("v0"):
         return "tap-lam-content"
     return fallback
+
+
+def _mirror_files_to_vps(remote_subdir: str, files: list[Path]) -> None:
+    if not files:
+        return
+    try:
+        ssh = pm.connect_vps_ssh(timeout=20)
+        try:
+            ssh.exec_command(f"mkdir -p /var/lib/agentnet-media/{remote_subdir}")[1].read()
+            sftp = ssh.open_sftp()
+            for jp in files:
+                if jp.suffix.lower() == ".json":
+                    sftp.put(str(jp), f"/var/lib/agentnet-media/{remote_subdir}/{jp.name}")
+                    continue
+                tmp_vps = jp.with_suffix(".vps_mirror.jpg")
+                try:
+                    with Image.open(jp) as im:
+                        im = im.convert("RGB")
+                        if im.width > 720 or im.height > 1280:
+                            im.thumbnail((720, 1280), Image.Resampling.LANCZOS)
+                        im.save(tmp_vps, "JPEG", quality=82, optimize=True)
+                    sftp.put(str(tmp_vps), f"/var/lib/agentnet-media/{remote_subdir}/{jp.name}")
+                finally:
+                    tmp_vps.unlink(missing_ok=True)
+            sftp.close()
+            ssh.exec_command(f"chown -R agentnet-corner:agentnet-corner /var/lib/agentnet-media/{remote_subdir}")[1].read()
+        finally:
+            ssh.close()
+    except Exception as e:
+        log(f"WARN mirror files for {remote_subdir}: {e}")
 
 
 def ingest_received_files(slug: str, src_dir: Path) -> tuple[int, int]:
@@ -93,16 +125,31 @@ def ingest_received_files(slug: str, src_dir: Path) -> tuple[int, int]:
         zp.unlink(missing_ok=True)
 
     imgs_saved: list[Path] = []
+    cast_saved: list[Path] = []
     clips_saved = 0
     for f in sorted(src_dir.rglob("*")):
         if not f.is_file():
             continue
         low = f.name.lower()
+        if low == "series_bible.json":
+            try:
+                bible_dir = MEDIA_ROOT / "phim-tam-linh-doi-thuc" / slug
+                bible_dir.mkdir(parents=True, exist_ok=True)
+                dst_b = bible_dir / "series_bible.json"
+                shutil.copy2(f, dst_b)
+                log(f"NEW_SERIES_BIBLE_INGESTED series={slug} -> đang chờ Chủ dự án duyệt story_approved=true!")
+                subprocess.Popen(
+                    [sys.executable, str(HERE / "auto_refill_series_pipeline.py")],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                )
+            except Exception as e:
+                log(f"WARN ingest series_bible.json for {slug}: {e}")
+            continue
         if low == "episode.json":
             try:
                 spec_obj = json.loads(f.read_text(encoding="utf-8"))
                 ch_hint = _canonical_channel(slug, str(spec_obj.get("channel") or ch_key))
-                if ch_hint in ("phim-ma-dan-gian", "kiem-hiep-co-trang", "tien-va-doi-srt", "tap-lam-content"):
+                if ch_hint in ("phim-tam-linh-doi-thuc", "phim-ma-dan-gian", "kiem-hiep-co-trang", "tien-va-doi-srt", "tap-lam-content"):
                     ch_key = ch_hint
                     ep_dir = MEDIA_ROOT / ch_key / slug
                     ep_dir.mkdir(parents=True, exist_ok=True)
@@ -110,16 +157,31 @@ def ingest_received_files(slug: str, src_dir: Path) -> tuple[int, int]:
                 if ch_key == "tap-lam-content":
                     repo_ep = pm.REPO_K08 / slug / "episode.json"
                 else:
-                    repo_ep = pm.REPO_MA / (ch_key if ch_key != "misc" else "phim-ma-dan-gian") / slug / "episode.json"
+                    repo_ep = pm.REPO_MA / (ch_key if ch_key != "misc" else "phim-tam-linh-doi-thuc") / slug / "episode.json"
                 repo_ep.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, repo_ep)
-                log(f"NEW_SCRIPT_INGESTED slug={slug} ch={ch_key} -> kích hoạt tự động chia 4 Hồi vẽ ảnh!")
-                subprocess.Popen(
-                    [sys.executable, str(HERE / "auto_refill_100_pipeline.py")],
-                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                )
+                if ch_key == "phim-tam-linh-doi-thuc":
+                    log(f"NEW_SERIES_SCRIPT_INGESTED slug={slug} -> kích hoạt auto_refill_series_pipeline.py (có linter + cast lock)!")
+                    subprocess.Popen(
+                        [sys.executable, str(HERE / "auto_refill_series_pipeline.py")],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    )
+                else:
+                    log(f"NEW_LEGACY_SCRIPT_INGESTED slug={slug} ch={ch_key} (đã lưu kho, không tự nạp lô cũ)")
             except Exception as e:
                 log(f"WARN ingest episode.json for {slug}: {e}")
+            continue
+        if (low.startswith("cast_") or low.startswith("series_poster")) and low.endswith((".jpg", ".jpeg", ".png", ".webp")):
+            cast_dir = ep_dir / "00_cast_sheets"
+            cast_dir.mkdir(parents=True, exist_ok=True)
+            out_name = "series_poster_clean.jpg" if low.startswith("series_poster") else f"{f.stem.lower()}.jpg"
+            dst_c = cast_dir / out_name
+            try:
+                with Image.open(f) as im:
+                    im.convert("RGB").save(dst_c, "JPEG", quality=92)
+                cast_saved.append(dst_c)
+            except Exception:
+                pass
             continue
         m_sc = re.search(r"(?:scene[_-]?|clip[_-]?|s)(\d{1,2})", low)
         sc = int(m_sc.group(1)) if m_sc else 0
@@ -142,34 +204,20 @@ def ingest_received_files(slug: str, src_dir: Path) -> tuple[int, int]:
             except Exception:
                 pass
 
+    if cast_saved:
+        _mirror_files_to_vps(f"{slug}/00_cast_sheets", cast_saved)
+        log(f"CAST_SHEETS_MIRRORED series={slug} files={[p.name for p in cast_saved]}")
+        subprocess.Popen(
+            [sys.executable, str(HERE / "auto_refill_series_pipeline.py")],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+
     # If images arrived via croc and <11 clips exist yet, mirror light .jpgs to VPS so video Muses have source URLs
     local_clips = [p for p in clip_dir.glob("scene_*.mp4") if pm.verify_mp4(p)]
     if imgs_saved and len(local_clips) < 11:
-        try:
-            ssh = pm.connect_vps_ssh(timeout=20)
-            try:
-                ssh.exec_command(f"mkdir -p /var/lib/agentnet-media/{slug}")[1].read()
-                sftp = ssh.open_sftp()
-                for jp in imgs_saved:
-                    # Nén nhẹ bản gương trên VPS về 720x1280 (~70KB) để giữ >4.3GB trống VPS (bản gốc 1152x2048 giữ nguyên trên ổ E:)
-                    tmp_vps = jp.with_suffix(".vps_mirror.jpg")
-                    try:
-                        with Image.open(jp) as im:
-                            im = im.convert("RGB")
-                            if im.width > 720 or im.height > 1280:
-                                im.thumbnail((720, 1280), Image.Resampling.LANCZOS)
-                            im.save(tmp_vps, "JPEG", quality=80, optimize=True)
-                        sftp.put(str(tmp_vps), f"/var/lib/agentnet-media/{slug}/{jp.name}")
-                    finally:
-                        tmp_vps.unlink(missing_ok=True)
-                sftp.close()
-                ssh.exec_command(f"chown -R agentnet-corner:agentnet-corner /var/lib/agentnet-media/{slug}")[1].read()
-            finally:
-                ssh.close()
-        except Exception as e:
-            log(f"WARN mirror light jpgs for {slug}: {e}")
+        _mirror_files_to_vps(slug, imgs_saved)
 
-    return len(imgs_saved), clips_saved
+    return len(imgs_saved) + len(cast_saved), clips_saved
 
 
 def handle_offer(offer: dict, token: str) -> None:

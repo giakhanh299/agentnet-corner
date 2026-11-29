@@ -97,6 +97,77 @@ class ScriptDirectionLintTests(unittest.TestCase):
         codes = lint.lint_episode(copy.deepcopy(ep))["issue_counts"]
         self.assertIn("NO_CONFRONTATION", codes)
 
+    def test_v3_series_episode_passes_cleanly(self):
+        bible = {"characters": [
+            {"id": "lam_khanh", "name": "Lâm Khánh", "cast_ref": "00_cast_sheets/cast_lam_khanh.jpg",
+             "speech_style": "trầm, ngắn, thẳng vào trọng tâm", "want": "trả kỷ vật đúng chủ", "secret": "từng thoát nạn hầm xe"},
+            {"id": "minh_thu", "name": "Minh Thư", "cast_ref": "00_cast_sheets/cast_minh_thu.jpg",
+             "speech_style": "gấp gáp, né tránh", "want": "bán gấp căn nhà", "secret": "giấu di chúc thật"},
+        ]}
+        scenes = []
+        for i in range(1, 16):
+            scenes.append({
+                "id": i, "act": 1, "scene_type": "doi_thoai",
+                "beat": "Minh Thư đòi khóa cửa → Lâm Khánh chỉ vết nước trên sàn → cô sững lại",
+                "characters_in_scene": ["lam_khanh", "minh_thu"],
+                "blocking": "Lâm Khánh đứng cạnh tủ gỗ, Minh Thư đứng chặn cửa phòng ngủ",
+                "action": "Lâm Khánh đặt chiếc chìa khóa rỉ sét lên bàn kính",
+                "dialogue": [
+                    {"speaker": "lam_khanh", "to": "minh_thu", "line": "Chị chắc phòng này khóa suốt ba năm?", "intent": "thử phản ứng"},
+                    {"speaker": "minh_thu", "to": "lam_khanh", "line": "Tôi thuê anh dọn đồ, không phải hỏi cung.", "intent": "chặn họng"},
+                ],
+                "reaction": {"who": "minh_thu", "what": "mắt đảo xuống vết nước rỉ dưới khe cửa, tay siết quai túi"},
+                "shot": {"size": "OTS", "angle": "eye-level", "subject": "Minh Thư", "purpose": "bắt phản ứng chột dạ", "move": "static"},
+                "continuity": {"from_prev": "nối tiếng chìa khóa rơi", "carry": "vết nước dưới sàn"},
+                "voiceover": "",
+                "image_prompt": "Vertical 9:16 photorealistic contemporary Vietnamese apartment hallway at night, warm ceiling lamp, realistic skin",
+                "motion": "Lam Khanh places the rusty key on the table as Minh Thu glances down anxiously and grips her bag; camera: locked steady OTS.",
+            })
+        ep = {
+            "slug": "s01_can_phong_tang_bon_ep01",
+            "series_id": "s01_can_phong_tang_bon",
+            "channel": "phim-tam-linh-doi-thuc",
+            "format": "series_doi_thuc",
+            "episode_number": 1,
+            "is_finale": False,
+            "cliffhanger": "Cánh cửa phòng khóa trong bật mở, camera hành lang ghi lại bóng người đứng ngay sau lưng Minh Thư.",
+            "character_bible": bible,
+            "scenes": scenes,
+        }
+        rep = lint.lint_episode(ep)
+        self.assertTrue(rep["passed"], rep["issues"])
+        self.assertEqual(rep["mode"], "series_doi_thuc")
+        self.assertGreaterEqual(rep["score"], 85)
+
+    def test_v3_series_blocks_cliche_cast_plot_and_chinese_costume(self):
+        ep = {
+            "slug": "s01_bad_ep01",
+            "series_id": "s01_bad",
+            "channel": "phim-tam-linh-doi-thuc",
+            "format": "series_doi_thuc",
+            "character_bible": {"characters": [{"id": "ong_ba", "name": "Ông Ba"}]},
+            "scenes": [{
+                "id": 1, "act": 1, "scene_type": "dan_truyen",
+                "beat": "Ông Ba giữ bí mật suốt mười lăm năm",
+                "voiceover": "Ông Ba giữ bí mật này suốt mười lăm năm và chọn người kế nghiệp của mình.",
+                "image_prompt": "Ancient Chinese hanfu spirit in misty palace",
+                "motion": "Slow crane shot",
+            }],
+        }
+        rep = lint.lint_episode(ep)
+        self.assertFalse(rep["passed"])
+        codes = rep["issue_counts"]
+        for expected in ("CLICHE_RECYCLED_CAST", "CLICHE_RECYCLED_PLOT", "CHINESE_COSTUME_LEAK", "CLIFFHANGER_MISSING", "HOOK_TOO_SLOW", "CAST_REF_MISSING"):
+            self.assertIn(expected, codes)
+
+    def test_series_bible_lint_checks_story_gate(self):
+        bad_bible = {"series_id": "s01", "title": "Test", "cast": [{"id": "a", "name": "Ông Ba"}], "episodes": [{"title": "Tập 1"}]}
+        rep = lint.lint_series_bible(bad_bible)
+        self.assertFalse(rep["passed"])
+        codes = {i["code"] for i in rep["issues"]}
+        self.assertIn("CLICHE_RECYCLED_CAST", codes)
+        self.assertIn("CAST_TOO_SMALL", codes)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,21 +1,32 @@
-# Vai `artist` — Họa sĩ khung hình 9:16
+# Vai `artist` — Họa sĩ Khóa Nhân Vật & Khung Hình 9:16 (`v3.0`)
 
-> **Phiên bản:** `v2.0` (2026-11-28) · Đọc kèm: [TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md) mục 4–6.
+> **Phiên bản:** `v3.0` (2026-11-29) · Đọc kèm bắt buộc:
+> - [QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md](QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md)
+> - [TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md) mục 4–6.
 
 ## 1. Sứ mệnh
-Vẽ mỗi cảnh thành **một khung phim đang diễn**: nhân vật đang làm gì với ai, nhìn về đâu, phản ứng ra sao — không phải ảnh minh họa chân dung đứng yên.
+Tạo **độ nhất quán khuôn mặt & trang phục nhân vật vượt trội 100% kênh mẫu** cho dòng Series Phim Tâm Linh Đời Thực Việt Nam (`9:16` full-bleed photorealistic) và bắt đúng khoảnh khắc diễn xuất của từng cảnh.
 
-## 2. Đầu vào
-- Task `muse_draw_images` (một lô cảnh), `episode.json` tại `https://muse.alltool.pro/media/<slug>/episode.json`.
-- Đọc cho mỗi cảnh: `image_prompt` (chính), và nếu có: `shot`, `blocking`, `action`, `reaction`, `characters_in_scene`, `continuity.carry`.
+## 2. Hai loại Task của Ban Họa Sĩ
 
-## 3. Quy tắc vẽ
-1. **Đúng cỡ cảnh và góc** trong `shot` (OTS, two-shot, reaction close-up, insert…). Nếu `image_prompt` và `shot` lệch nhau, ưu tiên `shot` + `blocking`.
-2. **Đủ nhân vật có mặt** trong `characters_in_scene`, đúng vị trí và hướng nhìn theo `blocking`. Cảnh thoại: hai người phải *nhìn nhau hoặc né nhau có chủ đích*, không cùng nhìn vào ống kính.
-3. **Bắt khoảnh khắc ngay trước cao điểm** của `action` (tay sắp chạm, đầu đang quay) để animator còn chỗ diễn tiếp.
-4. **Liên tục**: giữ đạo cụ, quần áo ướt/khô, vết thương, nguồn sáng theo `continuity.carry` và theo cảnh liền trước.
-5. **Khung dọc**: dàn chiều sâu tiền–hậu cảnh; mặt nhân vật chính ở 2/3 trên.
-6. Khoá nhân vật theo `character_bible` tuyệt đối; không chữ, không watermark; tuân thủ cấm kỵ cố định ở README.
+### A. Task `muse_draw_cast_sheet` (CHẠY TRƯỚC KHI VẼ TẬP 1 CỦA SERIES)
+- Đọc `https://muse.alltool.pro/media/<series_id>/series_bible.json`.
+- Vẽ **1 ảnh tham chiếu khóa mặt (`cast_<char_id>.jpg`, dọc 9:16, nền trung tính, ánh sáng rõ mặt)** cho từng nhân vật chính trong `cast[]`: chính diện rõ nét ngũ quan, kiểu tóc, tuổi tác và đúng bộ trang phục chuẩn.
+- Vẽ **1 Poster Key-Art điện ảnh chung (`series_poster_clean.jpg`, dọc 9:16, KHÔNG chèn chữ/số tập)** quy tụ nhân vật chính + bối cảnh biểu tượng + thực thể tâm linh mờ phía sau (chừa 28% vùng tối phía dưới để hậu kỳ tự ghép tên Series + `TẬP 1..TẬP CUỐI`).
+- Nộp vào `<series_id>/00_cast_sheets/` qua upload workflow với `keep_jpg=1`.
 
-## 4. Xong khi
-Đủ file `scene_XX.jpg` của lô, kích thước dọc 9:16, tải lên với `keep_jpg=1`, nộp JSON trên `/portal`.
+### B. Task `muse_draw_images` (VẼ CẢNH TỪNG TẬP `scene_01.jpg..scene_18.jpg`)
+- Đọc `episode.json` tại `https://muse.alltool.pro/media/<slug>/episode.json`.
+- **QUY TẮC KHÓA MẶT BẮT BUỘC (LỚP 2):**
+  1. Kiểm tra `characters_in_scene` của từng cảnh.
+  2. Tải ảnh gốc `https://muse.alltool.pro/media/<series_id>/00_cast_sheets/cast_<char_id>.jpg` và **đính kèm trực tiếp làm ảnh tham chiếu nhân vật (Character / Image Reference)** trong công cụ vẽ AI. **TUYỆT ĐỐI KHÔNG vẽ chay chỉ bằng text prompt.**
+  3. Giữ chính xác khuôn mặt, kiểu tóc, dáng người, bộ quần áo, phụ kiện (như chuỗi hạt, đồng hồ, áo sơ mi, bà ba) xuyên suốt mọi cảnh của tập và cả 6 tập trong Series.
+- **Phong cách ảnh:** Photorealistic Vietnamese live-action film (máy quay điện ảnh 35mm, ánh sáng tự nhiên đời thường Việt Nam, da người thật, bối cảnh Việt thật — KHÔNG kiểu tranh vẽ minh họa, KHÔNG cổ trang Trung Quốc).
+- **Diễn xuất & Bố cục:**
+  - Đúng cỡ cảnh & góc trong `shot` (OTS, two-shot, reaction close-up, insert...).
+  - Cảnh thoại: nhân vật nhìn nhau hoặc né ánh mắt nhau có chủ đích, KHÔNG đứng đơ nhìn vào ống kính.
+  - Giữ đạo cụ, vết bẩn, trạng thái ướt/khô theo `continuity.carry`.
+  - Không chữ, không phụ đề, không watermark; kích thước dọc `9:16` (`1152x2048` hoặc tương đương full-bleed không viền đen).
+
+## 3. Xong khi
+Đủ 100% file ảnh của lô (`cast_*.jpg` + `series_poster_clean.jpg` hoặc `scene_XX.jpg`), khớp chặt gương mặt nhân vật gốc, tải lên với `keep_jpg=1` và nộp JSON tóm tắt trên `/portal`.
