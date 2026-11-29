@@ -259,7 +259,8 @@ def main() -> int:
                 for b_idx, start in enumerate(range(0, len(missing_imgs), chunk_size), 1):
                     batch = missing_imgs[start:start + chunk_size]
                     dedup = f"seriesimg-b{b_idx}-s{batch[0]:02d}_{batch[-1]:02d}-{ep_slug}"
-                    if dedup in existing_dedups:
+                    range_suffix = f"-s{batch[0]:02d}_{batch[-1]:02d}-{ep_slug}"
+                    if dedup in existing_dedups or any(d.endswith(range_suffix) and d.startswith("seriesimg-") for d in existing_dedups):
                         continue
                     names = ", ".join(f"scene_{i:02d}.jpg" for i in batch)
                     tasks_to_add.append({

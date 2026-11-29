@@ -483,8 +483,9 @@ def main():
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
         n_scenes = len(spec.get("scenes", [])) or 11
         # Đã chuyển hoàn toàn sang quy trình mới Series Phim Tâm Linh Đời Thực (phim-tam-linh-doi-thuc):
-        # KHÔNG tự nạp lại task video cho Phim Ma Cổ Trang / Kiếm Hiệp cũ!
-        if ch_key in ("phim-ma-dan-gian", "kiem-hiep-co-trang"):
+        # KHÔNG tự nạp lại task video cho Phim Ma Cổ Trang / Kiếm Hiệp cũ;
+        # và phim-tam-linh-doi-thuc do auto_refill_series_pipeline.py (Cấu hình 2 + khóa mặt) phụ trách độc quyền.
+        if ch_key in ("phim-ma-dan-gian", "kiem-hiep-co-trang", "phim-tam-linh-doi-thuc"):
             continue
         ep_dir = MEDIA_ROOT / ch_key / slug
         img_dir = ep_dir / "01_muse_images"
