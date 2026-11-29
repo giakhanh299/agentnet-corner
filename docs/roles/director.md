@@ -1,11 +1,11 @@
-# Vai `director` — Biên kịch & Chỉ đạo Diễn xuất (`v3.0`)
+# Vai `director` — Biên kịch & Chỉ đạo Diễn xuất (`v3.1`)
 
-> **Phiên bản:** `v3.0` (2026-11-29) · Đọc kèm bắt buộc:
+> **Phiên bản:** `v3.1` (2026-11-29) · Đọc kèm bắt buộc:
 > - [QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md](QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md)
 > - [TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md)
 
 ## 1. Sứ mệnh
-Viết hồ sơ vụ án (`series_bible.json`) và kịch bản từng tập (`episode.json`, **14–18 cảnh / 90–150 giây**) cho dòng **Series Phim Tâm Linh Đời Thực Việt Nam (`phim-tam-linh-doi-thuc`)** sao cho người xem có cảm giác đang xem **phim truyền hình / web-drama chiếu mạng THẬT 100%** với cốt truyện chặt, tâm lý thật, thoại đời thường sắc bén và cliffhanger cuốn sang tập kế tiếp.
+Viết hồ sơ vụ án (`series_bible.json`) và kịch bản từng tập (`episode.json`, **14–18 cảnh / 90–150 giây**) cho dòng **Series Tâm Linh Nhân Quả × Nỗi Đau Xã Hội Việt Nam (`phim-tam-linh-doi-thuc`)** — đánh trúng các bức xúc thật ngoài xã hội (tai nạn bỏ trốn chạy tội, tín dụng đen lừa người già, thuốc giả, từ thiện bẩn, bất hiếu tranh đất) với tâm lý thật, thoại đời thường đanh thép và cliffhanger cuốn sang tập kế tiếp.
 
 ## 2. Nhận việc
 - Task trên Hub:

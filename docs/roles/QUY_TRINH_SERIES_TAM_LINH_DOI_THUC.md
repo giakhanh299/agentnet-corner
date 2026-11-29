@@ -1,13 +1,22 @@
-# Quy trình Chuẩn Series Phim Tâm Linh Đời Thực Việt Nam (`v3.0`)
+# Quy trình Chuẩn Series Phim Tâm Linh Đời Thực Việt Nam (`v3.2`)
 
-> **Phiên bản:** `v3.0` (2026-11-29) · **Hiệu lực:** Thay thế hoàn toàn dòng *Phim Ma Cổ Trang Trung Quốc* (`ep*`) và *Kiếm Hiệp* (`kh*`) cho toàn bộ đợt sản xuất mới.
+> **Phiên bản:** `v3.2` (2026-11-29) · **Hiệu lực:** Thay thế hoàn toàn dòng *Phim Ma Cổ Trang Trung Quốc* (`ep*`) và *Kiếm Hiệp* (`kh*`) cho toàn bộ đợt sản xuất mới.
 > Đọc kèm: [TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md](TIEU_CHUAN_KICH_BAN_VA_DIEN_XUAT.md) và file vai trò riêng của bạn.
 
 ---
 
-## 1. Định vị dòng phim mới (học tinh hoa kênh mẫu, vượt trội về độ khớp nhân vật & chiều sâu cốt truyện)
+## 1. Định vị dòng phim mới: **Tâm Linh Nhân Quả × Nỗi Đau & Tin Tức Nóng Xã Hội Việt Nam**
 
-- **Thể loại:** **Phim Tâm Linh / Truyện Ma Đời Thực Việt Nam dài tập** (`channel: "phim-tam-linh-doi-thuc"`).
+- **Thể loại:** **Phim Tâm Linh / Nhân Quả Đời Thực Việt Nam dài tập** (`channel: "phim-tam-linh-doi-thuc"`).
+- **7 Trục Cốt Truyện Đánh Thẳng Nỗi Đau Xã Hội Việt Nam (ưu tiên bắt mạch tin tức mới nổi):**
+  1. *Bắt cóc, lừa đảo "việc nhẹ lương cao" qua biên giới & đường dây phi pháp / nghi vấn buôn người — buôn bán trái phép* **(kể bằng hồi hộp, truy vết, cứu nạn nhân & báo ứng nhân quả; TUYỆT ĐỐI KHÔNG vẽ hình ảnh máu me hay mổ xẻ ghê rợn để an toàn kiểm duyệt Facebook & bộ lọc AI)**.
+  2. *Phận "gái hoàn lương" cố sống tử tế nhưng bị nhà chồng khinh rẻ, quá khứ bị kẻ cũ đào bới tống tiền & cái kết công bằng.*
+  3. *Gây tai nạn giao thông đêm bỏ trốn + dùng tiền chạy tội / ép người nghèo nhận tội thay.*
+  4. *Tín dụng đen & cò đất lừa người già ở quê ký giấy bán nhà, đẩy gia đình vào đường cùng.*
+  5. *Bán thuốc giả / thực phẩm bẩn gắn mác nhập ngoại móc túi người bệnh nghèo.*
+  6. *Từ thiện giả / ăn chặn tiền cứu trợ bão lũ để sống xa hoa.*
+  7. *Con cái bất hiếu bỏ rơi cha mẹ già để tranh đất, giả tạo trước mặt xóm giềng.*
+  *(Giữ an toàn cộng đồng Facebook: không đả kích chính trị, không máu me/hình ảnh phản cảm, kết cục nhân quả & pháp luật rõ ràng.)*
 - **Phong cách hình ảnh:** **100% Live-Action Photorealistic Việt Nam đương đại & Miền Tây Nam Bộ** (biệt thự hiện đại, chung cư, phòng trọ, cầu đêm xe máy, đường làng hàng dừa, nhà gỗ Nam Bộ, quán nước ghế nhựa đỏ, bệnh viện đêm). **CẤM** bối cảnh cổ trang Trung Quốc, **CẤM** lạm dụng sương mù xanh cyan giả tạo.
 - **Định dạng Series gây nghiện:**
   - Mỗi vụ án là **1 Series gồm 5–8 tập** (tập cuối ghi `Tập Cuối`).
