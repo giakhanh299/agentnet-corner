@@ -582,7 +582,8 @@ def assemble(
 
     # 4. Nhạc
     music_wav = work / "music.wav"
-    mus_cfg = spec.get("music") or {}
+    raw_mus = spec.get("music")
+    mus_cfg = raw_mus if isinstance(raw_mus, dict) else {"generator": str(raw_mus or "horror")}
     mus_gen = str(mus_cfg.get("generator", "horror")).lower()
     mus_file = mus_cfg.get("file")
     if not mus_file and (mus_gen == "finance" or cid == "KENH_001"):
@@ -655,7 +656,7 @@ def assemble(
                       f"volume={gain}dB,afade=t=in:d=0.3,afade=t=out:st={fo:.2f}:d=0.6,adelay={ms}|{ms}[f{n}]")
         fx_labels.append(f"[f{n}]")
         n += 1
-    music_gain = float((spec.get("music") or {}).get("gain_db", 0))
+    music_gain = float(mus_cfg.get("gain_db", 0))
     chains.append(f"[{mus_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={music_gain - 6}dB[mus]")
     if vo_labels:
         chains.append(f"{''.join(vo_labels)}amix=inputs={len(vo_labels)}:normalize=0:duration=longest,apad=whole_dur={total}[vo]")

@@ -94,6 +94,21 @@ def main() -> int:
     SERIES_ROOT.mkdir(parents=True, exist_ok=True)
     existing_tasks = pm.fetch_hub_tasks()
     existing_dedups = {str(t.get("dedup") or "") for t in existing_tasks if t.get("status") != "CANCELED"}
+    active_vid_scenes_by_slug: dict[str, set[int]] = {}
+    for t in existing_tasks:
+        if t.get("status") in ("QUEUED", "RUNNING") and str(t.get("dedup") or "").startswith("seriesvid6-"):
+            p = t.get("payload") or {}
+            if isinstance(p, str):
+                try:
+                    p = json.loads(p)
+                except Exception:
+                    p = {}
+            sl = str(p.get("slug") or "")
+            for sc_n in (p.get("scene_list") or []):
+                try:
+                    active_vid_scenes_by_slug.setdefault(sl, set()).add(int(sc_n))
+                except Exception:
+                    pass
 
     tasks_to_add: list[dict] = []
     waiting_story_approval: list[dict] = []
@@ -291,7 +306,8 @@ def main() -> int:
             # Pha D: Đủ ảnh -> đẩy sang Animator chia lô <= 6 cảnh (Cấu hình 2 thoại trực tiếp)
             img_files = [ep_dir / "01_muse_images" / f"scene_{i:02d}.jpg" for i in range(1, n_scenes + 1)]
             have_clips = _existing_scene_nums(ep_dir / "02_muse_clips", "mp4")
-            missing_clips = [i for i in range(1, n_scenes + 1) if i not in have_clips]
+            covered_clips = have_clips | active_vid_scenes_by_slug.get(ep_slug, set())
+            missing_clips = [i for i in range(1, n_scenes + 1) if i not in covered_clips]
             if missing_clips:
                 _mirror_to_vps(ep_slug, img_files)
                 for start in range(0, len(missing_clips), 6):
