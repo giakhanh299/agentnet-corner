@@ -33,4 +33,5 @@ Viết hồ sơ vụ án (`series_bible.json`) và kịch bản từng tập (`e
 - **CẤM dùng lại tên & mô-típ rập khuôn cũ:** `Ông Ba`, `A Sáng`, `Cô Hạnh`, *"giữ bí mật 15 năm"*, *"làm người kế nghiệp"*, *"cô sẽ ở lại giữ... suốt đêm"*.
 - **CẤM bối cảnh cổ trang Trung Quốc** (`ancient chinese`, `dynasty`, `hanfu`, `wuxia`, `qing dynasty`).
 - **CẤM lời gián tiếp** (*"cậu nói rằng..."*, *"bà kể lại..."*) và **CẤM đọc hồ sơ/tuổi tác** trong thoại/voiceover.
+- **CẤM lặp vòng cảnh hoặc đảo ngược mốc thời gian:** không bao giờ lặp lại cùng 1 lời thoại/sự kiện ở 2 cảnh khác nhau, không giải quyết xong rồi quay ngược lại giữ bí mật. `id` phải tăng dần `1..N`, `act` phải đi xuôi `1 → 2 → 3 → 4`.
 - **CẤM viết tập không có xung đột con người thật** (tham lam, che giấu tội lỗi, phản bội, oan ức, tình thân).

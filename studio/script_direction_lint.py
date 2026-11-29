@@ -188,6 +188,41 @@ def lint_episode(spec: dict) -> dict:
     elif is_series and not (SERIES_MIN_SCENES <= n <= SERIES_MAX_SCENES):
         add(MAJOR, "SERIES_SCENE_COUNT", f"Tập Series Đời Thực cần {SERIES_MIN_SCENES}–{SERIES_MAX_SCENES} cảnh (hiện có {n})")
 
+    # Kiểm tra thứ tự id cảnh tăng liên tục 1..N (không nhảy cóc, không trùng, không đảo ngược hồi)
+    if n:
+        raw_ids: list[int] = []
+        raw_acts: list[int] = []
+        for idx, sc in enumerate(scenes, 1):
+            try:
+                raw_ids.append(int(sc.get("id") or 0))
+            except Exception:
+                raw_ids.append(-1)
+            raw_acts.append(int(sc.get("act") or 0))
+        if raw_ids != list(range(1, n + 1)):
+            add(SEVERE, "SCENE_ORDER_CORRUPT", f"Thứ tự id cảnh bị đảo/trùng/nhảy cóc (got={raw_ids[:15]}, phải là 1..{n})")
+        non_zero_acts = [a for a in raw_acts if a > 0]
+        if non_zero_acts and non_zero_acts != sorted(non_zero_acts):
+            add(SEVERE, "ACT_ORDER_REGRESSION", f"Thứ tự hồi (act) bị nhảy lùi giữa tập: {non_zero_acts}")
+
+    # Chống lặp vòng cảnh / lặp thoại (như lỗi nhai lại beat giữa các cảnh ở lô cũ)
+    seen_beats: list[tuple[int, set[str], str]] = []
+    for idx, sc in enumerate(scenes, 1):
+        sid = int(sc.get("id") or idx)
+        sig_text = " ".join([
+            str(sc.get("beat") or ""),
+            str(sc.get("action") or ""),
+            str(sc.get("voiceover") or ""),
+            " ".join(str(d.get("line") or "") for d in (sc.get("dialogue") or []) if isinstance(d, dict)),
+        ]).strip().lower()
+        tokens = set(re.findall(r"[a-zà-ỹ0-9]{2,}", sig_text))
+        if len(tokens) >= 8:
+            for prev_sid, prev_tokens, prev_txt in seen_beats:
+                overlap = len(tokens & prev_tokens) / max(1, min(len(tokens), len(prev_tokens)))
+                if overlap >= 0.72 and abs(len(sig_text) - len(prev_txt)) <= max(len(sig_text), len(prev_txt)) * 0.45:
+                    add(SEVERE, "DUPLICATE_SCENE_BEAT", f"Cảnh {sid} bị lặp vòng nội dung/thoại giống cảnh {prev_sid} ({overlap:.0%} trùng) — phải đẩy cốt truyện tiến lên!", sid)
+                    break
+            seen_beats.append((sid, tokens, sig_text))
+
     if is_series:
         is_finale = bool(spec.get("is_finale"))
         if not is_finale and not str(spec.get("cliffhanger") or "").strip():

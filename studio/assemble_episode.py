@@ -125,6 +125,9 @@ SFX_SYNONYMS = {
 }
 
 
+SFX_BLACKLIST_RE = re.compile(r"(?:clown|laugh|comedy|cartoon|boing|squeak|applause|cheer|horn|duck)", re.IGNORECASE)
+
+
 def resolve_sfx(item, manifest: dict) -> Path | None:
     """item: dict {"tag": "rain"} hoặc chuỗi mô tả tiếng Việt. Trả về file âm thanh tốt nhất."""
     tag = item.get("tag") if isinstance(item, dict) else None
@@ -141,7 +144,10 @@ def resolve_sfx(item, manifest: dict) -> Path | None:
     for entry in manifest.get("sounds", {}).values():
         if entry.get("category") != cat:
             continue
-        p = SFX_LIB / entry["file"]
+        fname = str(entry.get("file") or "")
+        if SFX_BLACKLIST_RE.search(fname) or SFX_BLACKLIST_RE.search(str(entry.get("name") or "")):
+            continue
+        p = SFX_LIB / fname
         if not p.is_file():
             continue
         tag_words = set(re.findall(r"[a-z0-9]+", fold(" ".join(entry.get("tags", [])) + " " + entry.get("name", "") + " " + entry["file"])))
@@ -450,12 +456,20 @@ def assemble(
     profile_name: str | None = None,
 ) -> dict:
     work.mkdir(parents=True, exist_ok=True)
-    scenes = sorted(spec["scenes"], key=lambda s: s["id"])
+    raw_scenes = spec.get("scenes") or []
+    for idx_s, s in enumerate(raw_scenes, 1):
+        s["id"] = int(s.get("id") or idx_s)
+    scenes = sorted(raw_scenes, key=lambda s: int(s["id"]))
+    expected_ids = list(range(1, len(scenes) + 1))
+    actual_ids = [int(s["id"]) for s in scenes]
+    if actual_ids != expected_ids:
+        raise ValueError(f"Thứ tự id cảnh bị lệch/trùng: got={actual_ids}, expected={expected_ids}")
     prof = production_profiles.get_profile(explicit=profile_name, spec=spec)
     report = {
         "title": spec.get("title"),
         "production_profile": prof["id"],
         "production_profile_label": prof["label"],
+        "scene_order_verified": actual_ids,
         "scenes": [],
         "warnings": [],
     }
