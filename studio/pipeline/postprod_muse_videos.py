@@ -207,7 +207,7 @@ def main() -> None:
                 }
                 (final_dir / "qc_report_v2.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
                 rendered.append(rec)
-                print(f"  OK {slug} -> {cid}/02_MOI_RENDER_CHO_XAC_NHAN | profile={active_prof['id']} voice={rep['voice']} | {qc['duration_s']}s {qc['res']} {qc['lufs']} LUFS", flush=True)
+                print(f"  OK {slug} -> {cid}/02_MOI_RENDER_CHO_XAC_NHAN | profile={ep_prof['id']} voice={rep['voice']} | {qc['duration_s']}s {qc['res']} {qc['lufs']} LUFS", flush=True)
             except Exception as e:
                 errors.append({"channel": ch_key, "slug": slug, "err": str(e)[:300]})
                 print(f"  ERR {slug}: {e}", flush=True)

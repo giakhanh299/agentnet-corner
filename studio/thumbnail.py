@@ -241,9 +241,9 @@ def render_cover(bg_image: Path, spec: dict, dst: Path) -> Path:
 
 def build_metadata(spec: dict, video_path: Path, cover_path: Path) -> dict:
     brand = resolve_brand(spec)
-    ep = int(spec.get("episode") or 1)
+    ep = int(spec.get("episode") or spec.get("episode_number") or 1)
     title_core = str(spec.get("title") or f"Tập {ep}").strip()
-    scenes = sorted(spec.get("scenes") or [], key=lambda s: s.get("id", 0))
+    scenes = sorted(spec.get("scenes") or [], key=lambda s: int(s.get("id") or 0))
     hook = str(spec.get("cover_hook") or (scenes[0].get("voiceover") if scenes else "") or "").strip()
     hashtags = brand["hashtags"]
     tag_line = " ".join(hashtags)
