@@ -204,7 +204,18 @@ def _pick_motion(motion_text: str, idx: int) -> str:
     return ("zoom_in", "tilt_down", "zoom_out", "pan_right", "pan_left")[idx % 5]
 
 
-def render_scene(src: Path | None, dur: float, dst: Path, motion: str = "", idx: int = 0) -> str:
+def _probe_duration(src: Path) -> float | None:
+    res = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
+        capture_output=True, text=True,
+    )
+    try:
+        return float((res.stdout or "").strip())
+    except ValueError:
+        return None
+
+
+def render_scene(src: Path | None, dur: float, dst: Path, motion: str = "", idx: int = 0, exact_native: bool = False) -> str:
     vf_fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p"
     common = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(dst)]
     if src is None:
@@ -221,7 +232,7 @@ def render_scene(src: Path | None, dur: float, dst: Path, motion: str = "", idx:
         elif mode == "pan_left":
             zp = f"zoompan=z='1.10':x='(iw-iw/zoom)*(1-{t})':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
         elif mode == "pan_right":
-            zp = f"zoompan=z='1.10':x='(iw-iw/zoom)*{t}':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
+            zp = f"zoompan=z='1.10':x='(iw/zoom)*(0)+((iw-iw/zoom)*{t})':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
         elif mode == "tilt_down":
             zp = f"zoompan=z='1.10':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*{t}':d={frames}:s={W}x{H}:fps={FPS}"
         else:
@@ -230,6 +241,10 @@ def render_scene(src: Path | None, dur: float, dst: Path, motion: str = "", idx:
               f"{zp},vignette=PI/6,format=yuv420p")
         run(["ffmpeg", "-y", "-loop", "1", "-i", str(src), "-t", f"{dur}", "-vf", vf] + common)
         return f"ẢNH→{mode}"
+    src_dur = _probe_duration(src) or 0.0
+    if exact_native or (src_dur > 0 and dur <= src_dur + 0.08):
+        run(["ffmpeg", "-y", "-i", str(src), "-t", f"{dur}", "-vf", vf_fit] + common)
+        return "CLIP (tiếng gốc chuẩn)" if exact_native else "CLIP (đã tắt tiếng gốc)"
     if dur > 5.3:
         # Seamless cinematic slow-motion + ping-pong (no jump-cut when scene dialogue is 8-14s!)
         pf = (
@@ -390,8 +405,8 @@ def _resolve_scene_voice(
     return raw_v or "phonui"
 
 
-def _extract_native_clip_audio(src: Path | None, dst_wav: Path) -> float | None:
-    """Ưu tiên trích âm thanh/thoại AI gốc từ clip .mp4 nếu có track audio rõ (mean_volume > -42 dB)."""
+def _extract_native_clip_audio(src: Path | None, dst_wav: Path, min_mean_db: float = -45.0) -> float | None:
+    """Ưu tiên trích âm thanh/thoại AI gốc từ clip .mp4 nếu có track audio rõ (mean_volume > min_mean_db)."""
     if src is None or not src.is_file() or src.suffix.lower() in IMAGE_EXT:
         return None
     probe = subprocess.run(
@@ -405,15 +420,26 @@ def _extract_native_clip_audio(src: Path | None, dst_wav: Path) -> float | None:
         capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
     m = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", vol.stderr or "")
-    if not m or float(m.group(1)) <= -42.0:
+    if not m or float(m.group(1)) <= min_mean_db:
         return None
     dst_wav.parent.mkdir(parents=True, exist_ok=True)
+    tmp_raw = dst_wav.with_name(dst_wav.stem + "_raw.wav")
     run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
-        "-vn", "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", str(dst_wav),
+        "-vn", "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", str(tmp_raw),
     ])
-    d = voice_mod.duration(dst_wav)
-    return d if d >= 0.4 else None
+    d = voice_mod.duration(tmp_raw)
+    if d < 0.4:
+        tmp_raw.unlink(missing_ok=True)
+        return None
+    fo = max(0.0, d - 0.05)
+    run([
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(tmp_raw),
+        "-af", f"afade=t=in:d=0.04,afade=t=out:st={fo:.2f}:d=0.05",
+        "-ar", "48000", "-c:a", "pcm_s16le", str(dst_wav),
+    ])
+    tmp_raw.unlink(missing_ok=True)
+    return d
 
 
 def _resolve_character_voice(speaker_id: str, spec: dict, prof: dict) -> str:
@@ -488,27 +514,35 @@ def assemble(
     burn_subtitles = bool(spec.get("burn_subtitles", prof.get("burn_subtitles", True)))
     prefer_native = bool(prof.get("prefer_native_clip_audio", False))
     multi_dialogue = bool(prof.get("multi_dialogue_tts", False))
+    allow_action_narration = bool(prof.get("allow_action_narration", True))
+    allow_bgm = bool(prof.get("allow_bgm", True))
+    allow_horror_music = bool(prof.get("allow_horror_music", True))
+    allow_sfx = bool(prof.get("allow_sfx", True))
     tight_pacing = bool(spec.get("tight_pacing", True))
     cid = str(spec.get("target_channel") or "").upper().strip()
 
     vo_by_idx: dict[int, tuple[Path, float, float, str]] = {}
+    native_clip_durs: dict[int, float] = {}
     voices_used: list[str] = []
     allow_ghost_fx = bool(prof.get("allow_ghost_fx", False))
 
-    # 1a. Kiểm tra âm thanh/thoại AI gốc trên clip trước (Cấu hình 2)
+    # 1a. Giữ giọng & âm thanh hiện trường gốc từ clip AI (Cấu hình 2)
     native_handled: set[int] = set()
     if prefer_native:
         for i, sc in enumerate(scenes):
             src = fetch_clip(sc.get("clip", ""), clips_dir, work, sc["id"])
             nat_wav = work / "voice" / f"native_{sc['id']:02d}.wav"
-            nat_dur = _extract_native_clip_audio(src, nat_wav)
+            min_db = -44.0 if sc.get("scene_type") == "doi_thoai" else -55.0
+            nat_dur = _extract_native_clip_audio(src, nat_wav, min_mean_db=min_db)
             if nat_dur is not None:
                 native_handled.add(i)
+                vid_dur = (_probe_duration(src) if src else None) or nat_dur
+                native_clip_durs[i] = round(max(1.0, vid_dur), 2)
                 if "native_ai" not in voices_used:
                     voices_used.append("native_ai")
                 vo_by_idx[i] = (nat_wav, nat_dur, 0.0, "native_ai")
 
-    # 1b. Thoại đa vai tách theo dialogue[] cho các cảnh không có tiếng gốc (Cấu hình 2)
+    # 1b. Thoại đa vai tách theo dialogue[] cho các cảnh không có tiếng gốc (nếu bật multi_dialogue_tts)
     dialogue_handled: set[int] = set()
     if multi_dialogue:
         for i, sc in enumerate(scenes):
@@ -531,11 +565,14 @@ def assemble(
             vo_by_idx[i] = (merged, d_dur, base_vo_at, "+".join(dict.fromkeys(vk for _, vk in pairs)))
             dialogue_handled.add(i)
 
-    # 1c. Lời dẫn voiceover thông thường cho các cảnh còn lại
+    # 1c. Lời dẫn voiceover thông thường cho các cảnh còn lại (chỉ bù cảnh thoại bị câm nếu tắt narration hành động)
     vo_items = [
         (i, sc, _resolve_scene_voice(sc, spec, voice_override, profile=prof))
         for i, sc in enumerate(scenes)
-        if i not in native_handled and i not in dialogue_handled and (sc.get("voiceover") or "").strip()
+        if i not in native_handled
+        and i not in dialogue_handled
+        and (sc.get("voiceover") or "").strip()
+        and (allow_action_narration or sc.get("scene_type") == "doi_thoai")
     ]
     wavs = voice_mod.synth_multi([(sc["voiceover"].strip(), vk) for _, sc, vk in vo_items], work / "voice") if vo_items else []
 
@@ -553,7 +590,7 @@ def assemble(
             base_vo_at = float(sc.get("vo_at", 0.35))
         vo_by_idx[idx] = (wav, d, base_vo_at, vk)
 
-    # 2. Hình (tự co giãn sát nhịp lời thoại khi tight_pacing=True để không còn khoảng lặng thừa)
+    # 2. Hình (giữ 1:1 nhịp gốc cho clip dùng native_ai; co giãn sát thoại với cảnh bù giọng)
     seg_list = work / "segments.txt"
     t_cursor = 0.0
     starts = []
@@ -561,15 +598,20 @@ def assemble(
     with seg_list.open("w", encoding="utf-8") as f:
         for i, sc in enumerate(scenes):
             spec_dur = float(sc["duration_s"])
-            if i in vo_by_idx and tight_pacing:
+            src = fetch_clip(sc.get("clip", ""), clips_dir, work, sc["id"])
+            is_native = i in native_handled
+            if is_native:
+                dur = native_clip_durs[i]
+            elif i in vo_by_idx and tight_pacing:
                 wav, d, base_vo_at, vk = vo_by_idx[i]
                 tail_pad = 0.22 if i == len(scenes) - 1 else 0.16
                 dur = round(max(2.2, base_vo_at + d + tail_pad), 2)
+            elif not allow_action_narration and src is not None and src.suffix.lower() in VIDEO_EXT:
+                dur = round(_probe_duration(src) or spec_dur, 2)
             else:
                 dur = spec_dur
-            src = fetch_clip(sc.get("clip", ""), clips_dir, work, sc["id"])
             seg = work / f"seg_{sc['id']:02d}.mp4"
-            how = render_scene(src, dur, seg, motion=str(sc.get("motion") or ""), idx=i)
+            how = render_scene(src, dur, seg, motion=str(sc.get("motion") or ""), idx=i, exact_native=is_native)
             if how.startswith("THIẾU"):
                 report["warnings"].append(f"Cảnh {sc['id']}: thiếu clip, dùng nền đen")
             f.write(f"file '{seg.name}'\n")
@@ -589,59 +631,65 @@ def assemble(
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", seg_list.name, "-c", "copy", video_silent.name], cwd=work)
     voice_name = "+".join(voices_used) if voices_used else str(spec.get("voice") or "phonui")
 
-    # 4. Nhạc
-    music_wav = work / "music.wav"
+    # 4. Nhạc (tắt sạch nhạc Phim Ma khi allow_bgm=False hoặc allow_horror_music=False)
+    music_wav: Path | None = work / "music.wav"
     raw_mus = spec.get("music")
     mus_cfg = raw_mus if isinstance(raw_mus, dict) else {"generator": str(raw_mus or "horror")}
     mus_gen = str(mus_cfg.get("generator", "horror")).lower()
     mus_file = mus_cfg.get("file")
-    if not mus_file and (mus_gen == "finance" or cid == "KENH_001"):
-        k1_music_dir = Path(r"D:\02_CONG_CU\Youtubei-Muti-Channel\Kien-Thuc- Tai-Chinh\templates\music")
-        cands = sorted(k1_music_dir.glob("bg_*.mp3")) if k1_music_dir.is_dir() else []
-        if not cands:
-            fb_bgm = Path(r"D:\0.1_FACE_BOOK\Triet Ly Co Nhan\assets\bgm\tinh_dao_bgm.mp3")
-            cands = [fb_bgm] if fb_bgm.is_file() else []
-        if cands:
-            mus_file = str(cands[int(spec.get("seed", 1)) % len(cands)])
-
-    if mus_file and Path(mus_file).is_file():
-        fo = max(0.0, total - 1.5)
-        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-stream_loop", "-1", "-i", str(mus_file),
-             "-t", f"{total:.2f}", "-af", f"aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.6,afade=t=out:st={fo:.2f}:d=1.5",
-             str(music_wav)])
-    elif mus_gen == "curiosity":
-        curiosity_music.write_wav(music_wav, curiosity_music.compose(total, int(spec.get("seed", 1))))
-    elif mus_gen == "wuxia":
-        wuxia_music.write_wav(music_wav, wuxia_music.compose(total, int(spec.get("seed", 1))))
+    if not allow_bgm or mus_gen in ("none", "off", "native"):
+        music_wav = None
     else:
-        horror_music.write_wav(music_wav, horror_music.compose(total, int(spec.get("seed", 1))))
+        if not mus_file and (mus_gen == "finance" or cid == "KENH_001"):
+            k1_music_dir = Path(r"D:\02_CONG_CU\Youtubei-Muti-Channel\Kien-Thuc- Tai-Chinh\templates\music")
+            cands = sorted(k1_music_dir.glob("bg_*.mp3")) if k1_music_dir.is_dir() else []
+            if not cands:
+                fb_bgm = Path(r"D:\0.1_FACE_BOOK\Triet Ly Co Nhan\assets\bgm\tinh_dao_bgm.mp3")
+                cands = [fb_bgm] if fb_bgm.is_file() else []
+            if cands:
+                mus_file = str(cands[int(spec.get("seed", 1)) % len(cands)])
 
-    # 5. SFX
-    manifest = load_sfx_manifest()
+        if mus_file and Path(mus_file).is_file():
+            fo = max(0.0, total - 1.5)
+            run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-stream_loop", "-1", "-i", str(mus_file),
+                 "-t", f"{total:.2f}", "-af", f"aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.6,afade=t=out:st={fo:.2f}:d=1.5",
+                 str(music_wav)])
+        elif mus_gen == "curiosity":
+            curiosity_music.write_wav(music_wav, curiosity_music.compose(total, int(spec.get("seed", 1))))
+        elif mus_gen == "wuxia":
+            wuxia_music.write_wav(music_wav, wuxia_music.compose(total, int(spec.get("seed", 1))))
+        elif allow_horror_music:
+            horror_music.write_wav(music_wav, horror_music.compose(total, int(spec.get("seed", 1))))
+        else:
+            music_wav = None
+
+    # 5. SFX (tắt sạch kho SFX Phim Ma khi allow_sfx=False)
     sfx_tracks = []
-    for idx, sc in enumerate(scenes):
-        raw_sfx = sc.get("sfx") or []
-        if isinstance(raw_sfx, (dict, str)):
-            raw_sfx = [raw_sfx]
-        elif isinstance(raw_sfx, list) and len(raw_sfx) >= 3 and all(isinstance(x, dict) and len(str(x.get("tag", ""))) == 1 for x in raw_sfx):
-            joined_tag = "".join(str(x.get("tag", "")) for x in raw_sfx)
-            raw_sfx = [{"tag": joined_tag, "desc": joined_tag, "at": raw_sfx[0].get("at", 0), "gain_db": raw_sfx[0].get("gain_db", -24)}]
-        for item in raw_sfx:
-            label = item if isinstance(item, str) else item.get("tag") or item.get("desc")
-            if str(label) in ("tag", "gain_db", "at", "dur", "desc"):
-                continue
-            p = resolve_sfx(item, manifest)
-            if not p:
-                report["warnings"].append(f"Cảnh {sc['id']}: chưa có SFX cho '{label}'")
-                continue
-            it = item if isinstance(item, dict) else {}
-            actual_sc_dur = float(report["scenes"][idx]["dur"])
-            rel_at = min(float(it.get("at", 0)), max(0.0, actual_sc_dur - 0.5))
-            at = starts[idx] + rel_at
-            dur = max(0.5, min(float(it.get("dur", actual_sc_dur - rel_at)), actual_sc_dur - rel_at))
-            gain = float(it.get("gain_db", -22))
-            sfx_tracks.append((p, at, dur, gain))
-            report["scenes"][idx].setdefault("sfx", []).append(f"{label}→{p.name}")
+    if allow_sfx:
+        manifest = load_sfx_manifest()
+        for idx, sc in enumerate(scenes):
+            raw_sfx = sc.get("sfx") or []
+            if isinstance(raw_sfx, (dict, str)):
+                raw_sfx = [raw_sfx]
+            elif isinstance(raw_sfx, list) and len(raw_sfx) >= 3 and all(isinstance(x, dict) and len(str(x.get("tag", ""))) == 1 for x in raw_sfx):
+                joined_tag = "".join(str(x.get("tag", "")) for x in raw_sfx)
+                raw_sfx = [{"tag": joined_tag, "desc": joined_tag, "at": raw_sfx[0].get("at", 0), "gain_db": raw_sfx[0].get("gain_db", -24)}]
+            for item in raw_sfx:
+                label = item if isinstance(item, str) else item.get("tag") or item.get("desc")
+                if str(label) in ("tag", "gain_db", "at", "dur", "desc"):
+                    continue
+                p = resolve_sfx(item, manifest)
+                if not p:
+                    report["warnings"].append(f"Cảnh {sc['id']}: chưa có SFX cho '{label}'")
+                    continue
+                it = item if isinstance(item, dict) else {}
+                actual_sc_dur = float(report["scenes"][idx]["dur"])
+                rel_at = min(float(it.get("at", 0)), max(0.0, actual_sc_dur - 0.5))
+                at = starts[idx] + rel_at
+                dur = max(0.5, min(float(it.get("dur", actual_sc_dur - rel_at)), actual_sc_dur - rel_at))
+                gain = float(it.get("gain_db", -22))
+                sfx_tracks.append((p, at, dur, gain))
+                report["scenes"][idx].setdefault("sfx", []).append(f"{label}→{p.name}")
 
     # 6. Trộn âm
     inputs, chains = [], []
@@ -653,9 +701,11 @@ def assemble(
         chains.append(f"[{n}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=80,adelay={ms}|{ms}[v{n}]")
         vo_labels.append(f"[v{n}]")
         n += 1
-    inputs += ["-i", str(music_wav)]
-    mus_idx = n
-    n += 1
+    mus_idx = None
+    if music_wav is not None:
+        inputs += ["-i", str(music_wav)]
+        mus_idx = n
+        n += 1
     fx_labels = []
     for p, at, dur, gain in sfx_tracks:
         inputs += ["-stream_loop", "-1", "-i", str(p)]
@@ -665,20 +715,34 @@ def assemble(
                       f"volume={gain}dB,afade=t=in:d=0.3,afade=t=out:st={fo:.2f}:d=0.6,adelay={ms}|{ms}[f{n}]")
         fx_labels.append(f"[f{n}]")
         n += 1
-    music_gain = float(mus_cfg.get("gain_db", 0))
-    chains.append(f"[{mus_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={music_gain - 6}dB[mus]")
+    if not vo_labels and mus_idx is None:
+        sil_wav = work / "silence_bg.wav"
+        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi",
+             "-i", f"anullsrc=r=48000:cl=stereo:d={total:.2f}", str(sil_wav)])
+        inputs += ["-i", str(sil_wav)]
+        mus_idx = n
+        n += 1
+    if mus_idx is not None:
+        music_gain = float(mus_cfg.get("gain_db", 0))
+        chains.append(f"[{mus_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={music_gain - 6}dB[mus]")
     if vo_labels:
         chains.append(f"{''.join(vo_labels)}amix=inputs={len(vo_labels)}:normalize=0:duration=longest,apad=whole_dur={total}[vo]")
-        chains.append("[vo]asplit=2[vo1][key]")
-        chains.append("[mus][key]sidechaincompress=threshold=0.03:ratio=8:attack=150:release=600[duck]")
-        bus = ["[vo1]", "[duck]"]
+        if mus_idx is not None:
+            chains.append("[vo]asplit=2[vo1][key]")
+            chains.append("[mus][key]sidechaincompress=threshold=0.03:ratio=8:attack=150:release=600[duck]")
+            bus = ["[vo1]", "[duck]"]
+        else:
+            bus = ["[vo]"]
     else:
         bus = ["[mus]"]
     if fx_labels:
         chains.append(f"{''.join(fx_labels)}amix=inputs={len(fx_labels)}:normalize=0:duration=longest[fx]")
         bus.append("[fx]")
-    chains.append(f"{''.join(bus)}amix=inputs={len(bus)}:normalize=0:duration=first,atrim=0:{total},"
-                  "loudnorm=I=-15:TP=-1.5:LRA=11[out]")
+    if len(bus) == 1:
+        chains.append(f"{bus[0]}atrim=0:{total},loudnorm=I=-15:TP=-1.5:LRA=11[out]")
+    else:
+        chains.append(f"{''.join(bus)}amix=inputs={len(bus)}:normalize=0:duration=first,atrim=0:{total},"
+                      "loudnorm=I=-15:TP=-1.5:LRA=11[out]")
     mix_wav = work / "mix.wav"
     run(["ffmpeg", "-y", "-hide_banner"] + inputs + ["-filter_complex", ";".join(chains), "-map", "[out]",
                                                     "-ar", "48000", "-t", f"{total}", str(mix_wav)])

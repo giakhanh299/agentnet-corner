@@ -60,10 +60,10 @@
 
 ## 4. Âm thanh, Thoại Trực Tiếp & Hậu kỳ Cấu hình 2 (`thoai_truc_tiep_da_vai`)
 
-- **Khớp âm–hình tuyệt đối theo từng cảnh (Lồng tiếng đa vai + Dẫn truyện — Local Windows):**
-  - Thực tế kiểm tra cho thấy tiếng AI gốc từ clip I2V thường trượt sớm 1 cảnh, nói ngọng hoặc bỏ câm các cảnh hành động/nút thắt. Vì vậy Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`, `"prefer_native_clip_audio": false`) **tắt hoàn toàn tiếng nói AI gốc**, giữ 100% **hình ảnh chuyển động thật từ clip AI** và giao toàn bộ phần tiếng cho bộ hậu kỳ local:
-    - Cảnh `doi_thoai`: đọc lần lượt từng nhân vật trong `dialogue[]` theo giọng riêng (`voice_id` từ `character_bible`) đúng `100%` khớp hình ảnh cảnh đó.
-    - Cảnh `hanh_dong` / cao trào cuối tập: đọc `voiceover` ngắn gọn bằng giọng dẫn riêng (`tienvadoi`) để khán giả nắm trọn diễn biến không bị đứt mạch.
+- **Giữ nguyên giọng nói & âm thanh hiện trường gốc từ clip AI (`native_ai`):**
+  - Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`, `"prefer_native_clip_audio": true`, `"allow_bgm": false`, `"allow_horror_music": false`, `"allow_sfx": false`) **giữ 100% giọng thoại gốc tự nhiên và âm thanh hiện trường thật (mưa, gara, động cơ, phòng bệnh)** của từng clip AI theo đúng tỷ lệ `1:1` khung hình (không tua ngược ping-pong làm lệch khẩu hình).
+  - **Cấm tuyệt đối** trộn nhạc synth Phim Ma (`horror_music.py`), **cấm** dùng kho SFX của `phim-ma-dan-gian`, và **không** ghép 4 giọng TTS đa vai nhảy lộn xộn.
+  - Chỉ dùng **duy nhất 1 giọng kể gốc `phonui`** để bù cho cảnh `doi_thoai` nếu clip gốc AI bị câm hoàn toàn (`mean_volume <= -44 dB`); các cảnh `hanh_dong` giữ nguyên âm thanh hiện trường tự nhiên theo clip.
 - **Khung hình sạch điện ảnh:**
   - **KHÔNG đốt phụ đề karaoke chữ to che mặt nhân vật** (`burn_subtitles: false`).
   - Đóng **dấu tròn thương hiệu bán trong suốt gọn góc dưới-phải** (`VŨ TRỤ CÀY PHIM`).
