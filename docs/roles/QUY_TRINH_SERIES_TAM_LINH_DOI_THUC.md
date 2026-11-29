@@ -52,8 +52,8 @@
 
 | Lớp | Vai thực hiện | Yêu cầu bắt buộc |
 |---|---|---|
-| **Lớp 1 — Cast Reference Sheet & Series Poster** | `artist` (`muse_draw_cast_sheet`) | Trước khi vẽ tập 1, vẽ **1 ảnh chuẩn khóa mặt + trang phục** cho từng nhân vật chính (`cast/<char_id>.jpg`) và **1 Poster Key-Art điện ảnh chung** cho cả Series (`series_poster_clean.jpg`, không chữ số tập). Lưu tại `/var/lib/agentnet-media/<series_id>/00_cast_sheets/`. |
-| **Lớp 2 — Vẽ cảnh có Ảnh Tham Chiếu Bắt Buộc** | `artist` (`muse_draw_images`) | Mọi cảnh `scene_01..scene_18` PHẢI tải và đính kèm `cast/<char_id>.jpg` của các nhân vật xuất hiện trong `characters_in_scene` làm ảnh tham chiếu (Image Reference / Character Anchor). **Cấm vẽ chay chỉ từ text prompt.** |
+| **Lớp 1 — Cast Reference Sheet & Series Poster** | `artist` (`muse_draw_cast_sheet`) | Trước khi vẽ tập 1, vẽ **1 ảnh chuẩn khóa mặt + trang phục** cho từng nhân vật chính (`cast_<char_id>.jpg`) và **1 Poster Key-Art điện ảnh chung** cho cả Series (`series_poster_clean.jpg`, full-bleed 9:16 không cắt viền đen gắt, không chữ số tập). Kho local lưu trong `<series_id>/00_cast_sheets/`, trên VPS phát ở `/media/<series_id>/cast_<char_id>.jpg`. |
+| **Lớp 2 — Vẽ cảnh có Ảnh Tham Chiếu Bắt Buộc** | `artist` (`muse_draw_images`) | Mọi cảnh `scene_01..scene_18` PHẢI tải và đính kèm `https://muse.alltool.pro/media/<series_id>/cast_<char_id>.jpg` của các nhân vật xuất hiện trong `characters_in_scene` làm ảnh tham chiếu (Image Reference / Character Anchor). **Cấm vẽ chay chỉ từ text prompt.** |
 | **Lớp 3 — Cổng Kiểm Khớp Mặt Trước Khi Dựng Clip** | `qa_critic` + Local QC | Đối chiếu từng cảnh với `cast/<char_id>.jpg`. Cảnh nào lệch mặt, đổi kiểu tóc hoặc đổi áo sai mạch truyện bị trả vẽ lại **đúng cảnh đó** trước khi đẩy sang `animator`. |
 
 ---

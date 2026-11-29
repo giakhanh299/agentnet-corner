@@ -162,11 +162,11 @@ def main() -> int:
                 existing_dedups.add(dedup)
         else:
             cast_files = [series_dir / "00_cast_sheets" / name for name in present_cast]
-            _mirror_to_vps(f"{series_id}/00_cast_sheets", cast_files)
+            _mirror_to_vps(series_id, cast_files)
 
         # Pha B, C, D cho từng tập trong Series đã được duyệt
         cast_urls = [
-            f"{HUB_MEDIA}/{series_id}/00_cast_sheets/cast_{c['id']}.jpg"
+            f"{HUB_MEDIA}/{series_id}/cast_{c['id']}.jpg"
             for c in (bible.get("cast") or []) if c.get("id")
         ]
         for ep_idx, ep_outline in enumerate(bible.get("episodes") or [], 1):

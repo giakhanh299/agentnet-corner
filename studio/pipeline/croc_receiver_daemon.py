@@ -205,7 +205,7 @@ def ingest_received_files(slug: str, src_dir: Path) -> tuple[int, int]:
                 pass
 
     if cast_saved:
-        _mirror_files_to_vps(f"{slug}/00_cast_sheets", cast_saved)
+        _mirror_files_to_vps(slug, cast_saved)
         log(f"CAST_SHEETS_MIRRORED series={slug} files={[p.name for p in cast_saved]}")
         subprocess.Popen(
             [sys.executable, str(HERE / "auto_refill_series_pipeline.py")],
