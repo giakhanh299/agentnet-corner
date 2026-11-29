@@ -15,9 +15,8 @@ Biến từng ảnh `scene_XX.jpg` thành clip AI Image-to-Video **diễn xuất
 1. **Prompt diễn trước, máy sau:**
    `<nhân vật> <hành động vật lý rõ nét> → <phản ứng khuôn mặt/cơ thể người nghe> → <chuyển động môi trường tiền cảnh> ; camera: <chuyển động có động cơ hoặc locked steady camera>`
 2. **Cảnh có thoại (`scene_type == "doi_thoai"`):**
-   - Nếu công cụ AI Video hỗ trợ **âm thanh & thoại tiếng Việt trực tiếp (native audio + lip-sync)**, đưa chính xác câu thoại ngắn từ `dialogue[].line` kèm giọng điệu (`delivery`) để nhân vật mở miệng nói khớp khẩu hình tự nhiên.
-   - Luôn chỉ rõ người nghe có phản ứng cụ thể (chớp mắt giật mình, quay phắt đầu, lùi bước, siết chặt tay).
-   - Nếu công cụ chưa xuất tiếng Việt rõ: tạo clip **khẩu hình nói tự nhiên theo nhịp thoại** + giữ nguyên chất lượng hình ảnh để hậu kỳ local tự lồng tiếng đa vai tách nhân vật.
+   - Tập trung 100% vào **chuyển động cơ thể, khẩu hình nói tự nhiên theo nhịp thoại, ánh mắt đối đáp và phản ứng người nghe** (chớp mắt giật mình, quay phắt đầu, lùi bước, siết chặt tay) dựa trên hình ảnh `scene_XX.jpg` — giữ mặt 100% khớp ảnh nguồn.
+   - Phần lời thoại đa vai và giọng dẫn đã do bộ hậu kỳ Cấu hình 2 lồng tiếng chuẩn tiếng Việt đồng bộ đúng từng cảnh ở local (tránh lỗi công cụ AI nói trượt cảnh).
 3. **Chống đứng hình / zoompan giả:**
    - Luôn có chuyển động chủ thể thật (nhân vật quay đầu, bước đi, giơ tay, nói chuyện, hít thở mạnh) + chuyển động môi trường sống động (đèn chớp, khói/sương cuộn, mưa rơi, lá cây/rèm cửa lay, xe chạy nền).
    - **TUYỆT ĐỐI CẤM** zoompan / Ken Burns / scale-crop từ ảnh tĩnh — cửa OpenCV sẽ tự động xóa clip.

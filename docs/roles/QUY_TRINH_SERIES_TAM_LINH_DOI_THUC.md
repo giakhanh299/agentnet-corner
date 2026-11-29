@@ -60,8 +60,10 @@
 
 ## 4. Âm thanh, Thoại Trực Tiếp & Hậu kỳ Cấu hình 2 (`thoai_truc_tiep_da_vai`)
 
-- **Ưu tiên 1 (Native Audio / Lip-sync):** Khi tạo clip AI I2V cho cảnh `doi_thoai`, `animator` bật âm thanh/thoại trực tiếp theo lời thoại tiếng Việt trong `dialogue[].line` (nếu công cụ hỗ trợ tiếng Việt rõ).
-- **Ưu tiên 2 (Lồng tiếng đa vai tách nhân vật — Local Windows):** Với các clip không có tiếng hoặc tiếng chưa chuẩn, bộ hậu kỳ Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`) tự động đọc mảng `dialogue[]` của từng cảnh, ánh xạ `speaker` → giọng riêng (`voice_id` trong `character_bible`), ghép nhịp ngắt (`beat_pause`) và trộn SFX/BGM sống động.
+- **Khớp âm–hình tuyệt đối theo từng cảnh (Lồng tiếng đa vai + Dẫn truyện — Local Windows):**
+  - Thực tế kiểm tra cho thấy tiếng AI gốc từ clip I2V thường trượt sớm 1 cảnh, nói ngọng hoặc bỏ câm các cảnh hành động/nút thắt. Vì vậy Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`, `"prefer_native_clip_audio": false`) **tắt hoàn toàn tiếng nói AI gốc**, giữ 100% **hình ảnh chuyển động thật từ clip AI** và giao toàn bộ phần tiếng cho bộ hậu kỳ local:
+    - Cảnh `doi_thoai`: đọc lần lượt từng nhân vật trong `dialogue[]` theo giọng riêng (`voice_id` từ `character_bible`) đúng `100%` khớp hình ảnh cảnh đó.
+    - Cảnh `hanh_dong` / cao trào cuối tập: đọc `voiceover` ngắn gọn bằng giọng dẫn riêng (`tienvadoi`) để khán giả nắm trọn diễn biến không bị đứt mạch.
 - **Khung hình sạch điện ảnh:**
   - **KHÔNG đốt phụ đề karaoke chữ to che mặt nhân vật** (`burn_subtitles: false`).
   - Đóng **dấu tròn thương hiệu bán trong suốt gọn góc dưới-phải** (`VŨ TRỤ CÀY PHIM`).
