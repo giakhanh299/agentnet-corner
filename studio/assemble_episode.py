@@ -352,6 +352,11 @@ def _resolve_scene_voice(
             return "taplamcontent"
         return str(prof.get("story_narrator_voice") or "phonui")
 
+    # Cấu hình 2 (`thoai_truc_tiep_da_vai`): lời dẫn cảnh hành động dùng đúng 1 giọng narrator nhất quán
+    # để không lẫn với giọng nhân vật trong dialogue[].
+    if prof.get("id") == "thoai_truc_tiep_da_vai":
+        return str(prof.get("story_narrator_voice") or "tienvadoi")
+
     # Cấu hình 2 (`phim_da_vai` — nhánh làm phim thật sự có phân tích cảnh / khẩu hình miệng / phân vai):
     sv = str(sc.get("voice") or "").strip().lower()
     if sv and prof.get("allow_scene_voice_override", True):
@@ -416,6 +421,9 @@ def _resolve_character_voice(speaker_id: str, spec: dict, prof: dict) -> str:
     for c in bible_chars:
         if str(c.get("id") or "").strip().lower() == speaker_id.strip().lower():
             vid = str(c.get("voice_id") or c.get("voice") or "").strip().lower()
+            age = int(c.get("age") or 0) if str(c.get("age") or "").isdigit() else 0
+            if age >= 55 and vid == "kiemhiep_nam":
+                return "phimma"
             if vid in voice_mod.VOICES:
                 return vid
             g = str(c.get("gender") or "").strip().lower()
