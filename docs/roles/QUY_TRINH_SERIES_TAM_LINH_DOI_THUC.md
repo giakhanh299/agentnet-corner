@@ -58,12 +58,15 @@
 
 ---
 
-## 4. Âm thanh, Lồng Giọng Sạch & Hậu kỳ Cấu hình 2 (`thoai_truc_tiep_da_vai`)
+## 4. Âm thanh, Giữ Giọng Gốc AI Không Lỗi & Hậu kỳ Cấu hình 2 (`thoai_truc_tiep_da_vai`)
 
-- **Lồng giọng rõ chữ tiếng Việt hiện đại — TUYỆT ĐỐI KHÔNG dùng giọng `phonui` (Phố Núi) hay giọng hài/kiếm hiệp:**
-  - Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`, `"prefer_native_clip_audio": false`, `"multi_dialogue_tts": true`, `"allow_action_narration": true`, `"allow_bgm": false`, `"allow_horror_music": false`, `"allow_sfx": false`) **lồng tiếng 100% rõ chữ** bằng bộ giọng Việt hiện đại đồng bộ tốc độ (`nam_nghiemtuc` dẫn truyện & thanh niên, `nam_lichsu` nam chính trầm tĩnh, `nam_cuonhut` trung niên bề trên, `nam_lon_tuoi` bảo vệ/lớn tuổi, `nu_diudang` nữ chính).
-  - **Cấm tuyệt đối** dùng giọng `phonui`, `chautinhtri`, `kiemhiep_nam`, `kiemhiep_nu`, `phimma`, **cấm** trộn nhạc synth Phim Ma (`horror_music.py`), và **cấm** dùng kho SFX của `phim-ma-dan-gian`.
-  - Cảnh `doi_thoai` dùng thoại nhân vật theo `dialogue[]`, cảnh `hanh_dong` dùng lời dẫn `voiceover` của `nam_nghiemtuc` để câu chuyện liền mạch từ đầu tới cuối, không cắt chữ giữa câu.
+- **Giữ 100% giọng thoại & âm thanh hiện trường gốc của clip AI (`native_ai` — KHÔNG đè TTS):**
+  - Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`, `"prefer_native_clip_audio": true`, `"allow_bgm": false`, `"allow_horror_music": false`, `"allow_sfx": false`) **giữ nguyên giọng gốc AI tự nhiên và âm thanh hiện trường thật (mưa, gara, động cơ, phòng bệnh)** của từng clip theo đúng tỷ lệ `1:1` khung hình (không tua ngược ping-pong làm lệch khẩu hình).
+  - **3 Quy tắc chống lỗi bắt buộc khi sinh clip AI thoại tiếng Việt:**
+    1. **`1 Clip = 1 Người Nói <= 12 chữ`:** Cấm nhồi 2 người đối đáp vào chung 1 clip `5s`–`7.5s` (gây méo dấu & cắt cụt câu thứ 2). Muốn 2 nhân vật đối đáp → tách thành **2 shot nối tiếp (Shot A người 1 nói · Shot B cắt góc người 2 đáp)**, giữ nguyên `duration_s` không tự ý cắt `5.000s`.
+    2. **`SILENT ACTION` cho cảnh hành động:** Mọi cảnh `hanh_dong` phải khóa prompt `"NO SPEECH, NO SPOKEN WORDS, ONLY NATURAL AMBIENT SOUND"` để AI không tự bịa lời nhảm hay méo mặt hét; hậu kỳ tự lọc bỏ đoạn tạp thoại nếu phát hiện clip hành động vẫn dính tiếng bịa.
+    3. **Bắt buộc `native_audio: true` trên cảnh thoại:** Không nộp clip câm ở cảnh `doi_thoai`.
+  - **Cấm tuyệt đối** dùng `phonui`, **cấm** trộn nhạc synth Phim Ma (`horror_music.py`), và **cấm** dùng kho SFX của `phim-ma-dan-gian`.
 - **Khung hình sạch điện ảnh:**
   - **KHÔNG đốt phụ đề karaoke chữ to che mặt nhân vật** (`burn_subtitles: false`).
   - Đóng **dấu tròn thương hiệu bán trong suốt gọn góc dưới-phải** (`VŨ TRỤ CÀY PHIM`).

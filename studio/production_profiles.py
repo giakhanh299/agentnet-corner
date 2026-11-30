@@ -64,8 +64,8 @@ PRODUCTION_PROFILES: dict[str, dict[str, Any]] = {
     "thoai_truc_tiep_da_vai": {
         "id": "thoai_truc_tiep_da_vai",
         "config_slot": 2,
-        "label": "Cấu hình 2 · Series Phim Tâm Linh Đời Thực (Lồng giọng rõ chữ đa vai, không Phố Núi, tắt nhạc/SFX phim ma, khung sạch)",
-        "voice_mode": "character_cast_dub",
+        "label": "Cấu hình 2 · Series Phim Tâm Linh Đời Thực (Giữ giọng gốc AI 1 người nói/clip <=12 chữ, cảnh hành động im tiếng sạch, tắt nhạc/SFX phim ma, khung sạch)",
+        "voice_mode": "native_ai_primary",
         "story_narrator_voice": "nam_nghiemtuc",
         "banned_voices": ["phonui", "chautinhtri", "kiemhiep_nam", "tauthao", "kiemhiep_nu", "phimma"],
         "legacy_voice_remap": {
@@ -85,10 +85,10 @@ PRODUCTION_PROFILES: dict[str, dict[str, Any]] = {
         "allow_bgm": False,
         "allow_horror_music": False,
         "allow_sfx": False,
-        "allow_action_narration": True,
-        "lip_sync_required": False,
-        "prefer_native_clip_audio": False,
-        "multi_dialogue_tts": True,
+        "allow_action_narration": False,
+        "lip_sync_required": True,
+        "prefer_native_clip_audio": True,
+        "multi_dialogue_tts": False,
         "burn_subtitles": False,
         "cover_intro_s": 0.0,
         "voice_cast": {
@@ -102,7 +102,7 @@ PRODUCTION_PROFILES: dict[str, dict[str, Any]] = {
         "stages": [
             "story_approval_gate",
             "cast_reference_sheet_lock",
-            "multi_character_clean_dub",
+            "native_ai_single_speaker_audio",
             "clean_frame_series_poster",
         ],
     },

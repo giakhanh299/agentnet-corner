@@ -11,13 +11,16 @@ Biến từng ảnh `scene_XX.jpg` thành clip AI Image-to-Video **diễn xuất
 - Task `muse_make_videos` (tối đa 6 cảnh/lượt), ảnh `scene_XX.jpg` và `episode.json` tại `https://muse.alltool.pro/media/<slug>/`.
 - Đọc cho mỗi cảnh: `motion`, `action`, `reaction`, `dialogue[]` (`speaker`, `line`, `delivery`), `beat_pause`, `shot.move`.
 
-## 3. Cách tạo clip (Cấu hình 2 — Thoại Trực Tiếp Đa Vai)
+## 3. Cách tạo clip (Cấu hình 2 — Giữ Giọng Gốc AI `native_audio: true`)
 1. **Prompt diễn trước, máy sau:**
    `<nhân vật> <hành động vật lý rõ nét> → <phản ứng khuôn mặt/cơ thể người nghe> → <chuyển động môi trường tiền cảnh> ; camera: <chuyển động có động cơ hoặc locked steady camera>`
-2. **Cảnh có thoại (`scene_type == "doi_thoai"`):**
-   - Tập trung 100% vào **chuyển động cơ thể, khẩu hình nói tự nhiên theo nhịp thoại, ánh mắt đối đáp và phản ứng người nghe** (chớp mắt giật mình, quay phắt đầu, lùi bước, siết chặt tay) dựa trên hình ảnh `scene_XX.jpg` — giữ mặt 100% khớp ảnh nguồn.
-   - Phần lời thoại đa vai và giọng dẫn đã do bộ hậu kỳ Cấu hình 2 lồng tiếng chuẩn tiếng Việt đồng bộ đúng từng cảnh ở local (tránh lỗi công cụ AI nói trượt cảnh).
-3. **Chống đứng hình / zoompan giả:**
+2. **Cảnh có thoại (`scene_type == "doi_thoai"`) — BẮT BUỘC `native_audio: true` & TỐI ĐA 1 NGƯỜI NÓI / CLIP:**
+   - **QUY TẮC SỐ 1:** Một clip AI chỉ cho **ĐÚNG 1 NHÂN VẬT NÓI tối đa 1 câu `<= 12` chữ** (`speak clearly in natural Vietnamese: "<câu_thoại>"`), người còn lại trong khung **CHỈ im lặng nhìn/phản ứng** (tránh tuyệt đối nhồi 2 người đối đáp vào cùng 1 clip 5s làm méo thanh điệu hoặc chặt cụt câu cuối).
+   - Giữ **đúng thời lượng `duration_s`** theo `episode.json` (`5s–8s`), **KHÔNG tự ý cắt còn `5.000s`** nếu thoại cần `7–8s`.
+   - **KHÔNG nộp `native_audio: false`** ở cảnh thoại — phải kiểm âm lại clip gốc trước khi đẩy `croc`, đảm bảo nghe rõ từng dấu tiếng Việt, không bị méo mặt hay há miệng dị.
+3. **Cảnh hành động không thoại (`scene_type == "hanh_dong"`):**
+   - BẮT BUỘC thêm vào cuối prompt: `SILENT ACTION, NO SPEECH, NO DIALOGUE, NO SPOKEN WORDS, ONLY NATURAL AMBIENT SOUND (rain, footsteps, engine)`. Tuyệt đối không để AI tự bịa lời nói vào cảnh hành động.
+4. **Chống đứng hình / zoompan giả:**
    - Luôn có chuyển động chủ thể thật (nhân vật quay đầu, bước đi, giơ tay, nói chuyện, hít thở mạnh) + chuyển động môi trường sống động (đèn chớp, khói/sương cuộn, mưa rơi, lá cây/rèm cửa lay, xe chạy nền).
    - **TUYỆT ĐỐI CẤM** zoompan / Ken Burns / scale-crop từ ảnh tĩnh — cửa OpenCV sẽ tự động xóa clip.
    - **TUYỆT ĐỐI KHÔNG** làm biến dạng mặt nhân vật so với ảnh nguồn `scene_XX.jpg` (cửa so khớp ảnh gốc sẽ loại clip lệch cảnh/lệch tập).

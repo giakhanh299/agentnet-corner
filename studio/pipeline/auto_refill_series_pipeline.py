@@ -330,12 +330,14 @@ def main() -> int:
                             "spec_url": f"{HUB_MEDIA}/{ep_slug}/episode.json",
                             "image_base_url": f"{HUB_MEDIA}/{ep_slug}/",
                             "production_profile": "thoai_truc_tiep_da_vai",
-                            "objective": f"[{ep_slug}] Dung {len(batch)} clip AI I2V dien xuat + thoai truc tiep ({names})",
+                            "objective": f"[{ep_slug}] Dung {len(batch)} clip AI I2V giu giong goc AI 1 nguoi noi/clip ({names})",
                             "acceptance_criteria": (
-                                f"Follow {ROLES_BASE}/animator.md and {ROLES_BASE}/QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md (v3.0). "
+                                f"Follow {ROLES_BASE}/animator.md and {ROLES_BASE}/QUY_TRINH_SERIES_TAM_LINH_DOI_THUC.md (v3.2). "
                                 f"Read {HUB_MEDIA}/{ep_slug}/episode.json and animate ONLY {names} from {HUB_MEDIA}/{ep_slug}/scene_XX.jpg using real AI Image-to-Video (ZERO zoompan/Ken Burns). "
-                                f"Config 2 (Direct Dialogue): for doi_thoai scenes, enable native Vietnamese dialogue audio & natural lip-sync matching dialogue[].line when supported, plus clear character body action and listener reaction; keep face 100% locked to source jpg. "
-                                f"Deliver .mp4 files via croc with slug='{ep_slug}' and submit JSON summary on /portal."
+                                f"Config 2 (Native AI Audio, NO Errors): keep exact duration_s (DO NOT truncate 7.5s/8s clips to 5.000s). "
+                                f"For doi_thoai scenes: ENABLE native_audio=true with MAX 1 speaker and 1 short line <= 12 Vietnamese words per clip so tones stay crisp and never cut off. "
+                                f"For hanh_dong scenes: prompt MUST include 'SILENT ACTION, NO SPEECH, NO SPOKEN WORDS, ONLY NATURAL AMBIENT SOUND' so AI never hallucinates random speech. "
+                                f"Keep face 100% locked to source jpg, deliver .mp4 via croc with slug='{ep_slug}', and submit JSON summary on /portal."
                             ),
                         },
                     })
