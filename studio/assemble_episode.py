@@ -443,21 +443,32 @@ def _extract_native_clip_audio(src: Path | None, dst_wav: Path, min_mean_db: flo
 
 
 def _resolve_character_voice(speaker_id: str, spec: dict, prof: dict) -> str:
+    sp_key = speaker_id.strip().lower()
+    voice_cast = {str(k).strip().lower(): str(v).strip().lower() for k, v in (prof.get("voice_cast") or {}).items()}
+    remap = {str(k).strip().lower(): str(v).strip().lower() for k, v in (prof.get("legacy_voice_remap") or {}).items()}
+    banned = {str(x).strip().lower() for x in (prof.get("banned_voices") or [])}
+    narrator_fallback = str(voice_cast.get("narrator") or prof.get("story_narrator_voice") or "phonui").strip().lower()
+
+    if sp_key in voice_cast and voice_cast[sp_key] in voice_mod.VOICES:
+        return voice_cast[sp_key]
+
     bible_chars = (spec.get("character_bible") or {}).get("characters") or []
     for c in bible_chars:
-        if str(c.get("id") or "").strip().lower() == speaker_id.strip().lower():
+        if str(c.get("id") or "").strip().lower() == sp_key:
             vid = str(c.get("voice_id") or c.get("voice") or "").strip().lower()
             age = int(c.get("age") or 0) if str(c.get("age") or "").isdigit() else 0
-            if age >= 55 and vid == "kiemhiep_nam":
-                return "phimma"
-            if vid in voice_mod.VOICES:
+            if vid in remap:
+                vid = remap[vid]
+            if age >= 55 and vid in ("kiemhiep_nam", "nam_nghiemtuc", "nam_lichsu", "nam_cuonhut"):
+                return "nam_lon_tuoi" if "nam_lon_tuoi" not in banned else narrator_fallback
+            if vid in voice_mod.VOICES and vid not in banned:
                 return vid
             g = str(c.get("gender") or "").strip().lower()
             if g in ("female", "nu", "nữ"):
-                return "kiemhiep_nu"
+                return "nu_diudang" if "kiemhiep_nu" in banned else "kiemhiep_nu"
             if g in ("male", "nam"):
-                return "kiemhiep_nam"
-    return str((prof.get("voice_cast") or {}).get("narrator") or "phonui")
+                return narrator_fallback if "kiemhiep_nam" in banned else "kiemhiep_nam"
+    return narrator_fallback
 
 
 def _concat_dialogue_wavs(wav_paths: list[Path], out_wav: Path, pause_s: float = 0.26) -> Path:
@@ -542,9 +553,11 @@ def assemble(
                     voices_used.append("native_ai")
                 vo_by_idx[i] = (nat_wav, nat_dur, 0.0, "native_ai")
 
-    # 1b. Thoại đa vai tách theo dialogue[] cho các cảnh không có tiếng gốc (nếu bật multi_dialogue_tts)
+    # 1b. Thoại đa vai tách theo dialogue[] cho các cảnh không có tiếng gốc (batch 1 lần nạp model VieNeu cho cả tập)
     dialogue_handled: set[int] = set()
     if multi_dialogue:
+        dlg_scenes: list[tuple[int, dict, list[tuple[str, str]]]] = []
+        flat_pairs: list[tuple[str, str]] = []
         for i, sc in enumerate(scenes):
             if i in native_handled:
                 continue
@@ -555,7 +568,13 @@ def assemble(
                 (str(d["line"]).strip(), _resolve_character_voice(str(d.get("speaker") or ""), spec, prof))
                 for d in dlg
             ]
-            line_wavs = voice_mod.synth_multi(pairs, work / "voice" / f"dlg_{sc['id']:02d}")
+            dlg_scenes.append((i, sc, pairs))
+            flat_pairs.extend(pairs)
+        all_dlg_wavs = voice_mod.synth_multi(flat_pairs, work / "voice" / "dlg_all") if flat_pairs else []
+        cursor = 0
+        for i, sc, pairs in dlg_scenes:
+            line_wavs = all_dlg_wavs[cursor:cursor + len(pairs)]
+            cursor += len(pairs)
             merged = _concat_dialogue_wavs(line_wavs, work / "voice" / f"scene_dlg_{sc['id']:02d}.wav")
             for _, vk in pairs:
                 if vk not in voices_used:
@@ -629,7 +648,7 @@ def assemble(
     total = round(t_cursor, 2)
     video_silent = work / "video_silent.mp4"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", seg_list.name, "-c", "copy", video_silent.name], cwd=work)
-    voice_name = "+".join(voices_used) if voices_used else str(spec.get("voice") or "phonui")
+    voice_name = "+".join(voices_used) if voices_used else str(spec.get("voice") or prof.get("story_narrator_voice") or "phonui")
 
     # 4. Nhạc (tắt sạch nhạc Phim Ma khi allow_bgm=False hoặc allow_horror_music=False)
     music_wav: Path | None = work / "music.wav"

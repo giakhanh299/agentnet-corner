@@ -26,6 +26,11 @@ VIENEU_NU_REF = VOICE_SAMPLES / "vieneu_nu_ref.wav"
 PHIMMA_REF = VOICE_SAMPLES / "vieneu_nam_ref.wav"
 TAPLAMCONTENT_REF = VOICE_SAMPLES / "giongnucute.wav"
 TIENVADOI_REF = VOICE_SAMPLES / "giongcuakienthuctaichinh_short.wav"
+NAM_NGHIEMTUC_REF = VOICE_SAMPLES / "giongnamtnghiemtuc.wav"
+NAM_LICHSU_REF = VOICE_SAMPLES / "giongnammienbaclichsu.wav"
+NAM_CUONHUT_REF = VOICE_SAMPLES / "giongnamcuonhut.wav"
+NAM_LONTUOI_REF = VOICE_SAMPLES / "laivansam_clean_v2.wav"
+NU_DIUDANG_REF = VOICE_SAMPLES / "giongnudiudang.wav"
 
 VOICE_PROFILES: dict[str, tuple[Path, float]] = {
     "phonui": (PHONUI_REF, 1.06),
@@ -40,6 +45,11 @@ VOICE_PROFILES: dict[str, tuple[Path, float]] = {
     "maianh": (TAPLAMCONTENT_REF, 1.22),
     "tienvadoi": (TIENVADOI_REF, 1.22),
     "phimma": (PHIMMA_REF, 1.24),
+    "nam_nghiemtuc": (NAM_NGHIEMTUC_REF, 1.08),
+    "nam_lichsu": (NAM_LICHSU_REF, 1.08),
+    "nam_cuonhut": (NAM_CUONHUT_REF, 1.08),
+    "nam_lon_tuoi": (NAM_LONTUOI_REF, 1.06),
+    "nu_diudang": (NU_DIUDANG_REF, 1.08),
 }
 
 VOICES = {
@@ -51,6 +61,11 @@ VOICES = {
     "maianh": "Alias -> taplamcontent",
     "tienvadoi": "VieNeu v3turbo · Nam trầm 100Hz chuẩn Tiền Và Đời KENH_001 (atempo=1.22)",
     "phimma": "VieNeu v3turbo · Nam review nhanh (atempo=1.24)",
+    "nam_nghiemtuc": "VieNeu v3turbo · Nam nghiêm túc kể chuyện đời thực (atempo=1.08)",
+    "nam_lichsu": "VieNeu v3turbo · Nam trầm tĩnh rõ chữ (atempo=1.08)",
+    "nam_cuonhut": "VieNeu v3turbo · Nam trung niên bề trên (atempo=1.08)",
+    "nam_lon_tuoi": "VieNeu v3turbo · Nam lớn tuổi điềm đạm (atempo=1.06)",
+    "nu_diudang": "VieNeu v3turbo · Nữ truyền cảm rõ chữ (atempo=1.08)",
     "edge_nam": "edge-tts vi-VN-NamMinhNeural",
     "edge_nu": "edge-tts vi-VN-HoaiMyNeural",
 }

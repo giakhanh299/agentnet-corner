@@ -58,12 +58,12 @@
 
 ---
 
-## 4. Âm thanh, Thoại Trực Tiếp & Hậu kỳ Cấu hình 2 (`thoai_truc_tiep_da_vai`)
+## 4. Âm thanh, Lồng Giọng Sạch & Hậu kỳ Cấu hình 2 (`thoai_truc_tiep_da_vai`)
 
-- **Giữ nguyên giọng nói & âm thanh hiện trường gốc từ clip AI (`native_ai`):**
-  - Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`, `"prefer_native_clip_audio": true`, `"allow_bgm": false`, `"allow_horror_music": false`, `"allow_sfx": false`) **giữ 100% giọng thoại gốc tự nhiên và âm thanh hiện trường thật (mưa, gara, động cơ, phòng bệnh)** của từng clip AI theo đúng tỷ lệ `1:1` khung hình (không tua ngược ping-pong làm lệch khẩu hình).
-  - **Cấm tuyệt đối** trộn nhạc synth Phim Ma (`horror_music.py`), **cấm** dùng kho SFX của `phim-ma-dan-gian`, và **không** ghép 4 giọng TTS đa vai nhảy lộn xộn.
-  - Chỉ dùng **duy nhất 1 giọng kể gốc `phonui`** để bù cho cảnh `doi_thoai` nếu clip gốc AI bị câm hoàn toàn (`mean_volume <= -44 dB`); các cảnh `hanh_dong` giữ nguyên âm thanh hiện trường tự nhiên theo clip.
+- **Lồng giọng rõ chữ tiếng Việt hiện đại — TUYỆT ĐỐI KHÔNG dùng giọng `phonui` (Phố Núi) hay giọng hài/kiếm hiệp:**
+  - Cấu hình 2 (`production_profile: "thoai_truc_tiep_da_vai"`, `"prefer_native_clip_audio": false`, `"multi_dialogue_tts": true`, `"allow_action_narration": true`, `"allow_bgm": false`, `"allow_horror_music": false`, `"allow_sfx": false`) **lồng tiếng 100% rõ chữ** bằng bộ giọng Việt hiện đại đồng bộ tốc độ (`nam_nghiemtuc` dẫn truyện & thanh niên, `nam_lichsu` nam chính trầm tĩnh, `nam_cuonhut` trung niên bề trên, `nam_lon_tuoi` bảo vệ/lớn tuổi, `nu_diudang` nữ chính).
+  - **Cấm tuyệt đối** dùng giọng `phonui`, `chautinhtri`, `kiemhiep_nam`, `kiemhiep_nu`, `phimma`, **cấm** trộn nhạc synth Phim Ma (`horror_music.py`), và **cấm** dùng kho SFX của `phim-ma-dan-gian`.
+  - Cảnh `doi_thoai` dùng thoại nhân vật theo `dialogue[]`, cảnh `hanh_dong` dùng lời dẫn `voiceover` của `nam_nghiemtuc` để câu chuyện liền mạch từ đầu tới cuối, không cắt chữ giữa câu.
 - **Khung hình sạch điện ảnh:**
   - **KHÔNG đốt phụ đề karaoke chữ to che mặt nhân vật** (`burn_subtitles: false`).
   - Đóng **dấu tròn thương hiệu bán trong suốt gọn góc dưới-phải** (`VŨ TRỤ CÀY PHIM`).
