@@ -182,7 +182,29 @@ class TestBoChay(unittest.TestCase):
                                       "thu_muc": str(k.kenh), "tab": "K_DO_VUI", "trang_thai": "dang_chay"}])
         lich = json.loads(chay.LICH.read_text(encoding="utf-8"))
         lich["lenh_test"] = k.test
-        return chay.BoChay(so, repo=k.nm, lich=lich, that=that, bay_gio=bay_gio)
+        self.tin = getattr(self, "tin", [])
+        return chay.BoChay(so, repo=k.nm, lich=lich, that=that, bay_gio=bay_gio,
+                           gui_tin=lambda s: self.tin.append(s) or True)
+
+    def test_telegram_bao_cao_va_bao_loi_khong_lap(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            bc = self._bo(t, k, dt.datetime(2026, 12, 2, 21, 5))
+            kq = bc.chay_nhom("ban_giam_doc")
+            self.assertIn("đã gửi Telegram", str(kq[0]))
+            self.assertIn("NHÀ MÁY", self.tin[-1])
+            self.assertIn("chạy thử", self.tin[-1])
+            # tạo lỗi: kênh có commit riêng xung đột với công cụ
+            k.commit_cong_cu(noi_dung="ben cong cu\n")
+            (k.kenh / "chung.txt").write_text("ben kenh\n", encoding="utf-8")
+            sh(k.kenh, "commit", "-q", "-am", "kenh sua")
+            bc_that = self._bo(t, k, dt.datetime(2026, 12, 2, 21, 10), that=True)
+            truoc = len(self.tin)
+            bc_that.chay_nhom("xuong")
+            self.assertEqual(len(self.tin), truoc + 1)
+            self.assertIn("gặp lỗi", self.tin[-1])
+            self._bo(t, k, dt.datetime(2026, 12, 2, 21, 25), that=True).chay_nhom("xuong")
+            self.assertEqual(len(self.tin), truoc + 1)  # cùng lỗi, cùng ngày: không báo lặp
 
     def test_trigger_va_nhat_ky(self):
         with tempfile.TemporaryDirectory() as t:

@@ -104,6 +104,10 @@ powershell -ExecutionPolicy Bypass -File nha_may/tu_dong/cai_nhip_tim.ps1      #
 
 **Chế độ:** `lich.json` → `"che_do": "thu"` chỉ ghi "sẽ làm gì" vào tab `TU_DONG`; đổi thành `"that"` mới merge/push/gọi Hub thật.
 
+**Theo dõi qua Telegram** (`ban_giam_doc/bao_telegram.py`): báo cáo 1 trang lúc 07:00 và 21:00, cộng tin 🔴 ngay khi worker gặp lỗi
+(mỗi lỗi chỉ báo 1 lần/ngày). Bật/tắt ở `lich.json` → `"telegram"`. Chat nhận = `nha_may_chat_id` trong `telegram_council.json`
+nếu có, không thì nhóm phòng họp (`group_chat_id`). Thử: `python nha_may/ban_giam_doc/bao_telegram.py --thu-gui`.
+
 **Luật git (`git_an_toan.py`):** không push `main`/`feat/core-shared`, không `--force`; chỉ push nhánh trong `BAN_GIAM_DOC`, `feat/nha-may`, `wf/*`;
 thư mục có file sửa dở thì bỏ qua; xung đột thì hủy merge; test trượt thì quay về, không push. Lỗi hiện ở báo cáo Ban Giám đốc.
 

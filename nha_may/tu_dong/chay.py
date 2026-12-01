@@ -21,6 +21,7 @@ from typing import Any, Callable
 NM = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(NM / "tu_dong"), str(NM), str(NM / "theo_doi"), str(NM / "ban_giam_doc"), str(NM / "xuong")]
 import git_an_toan as g  # noqa: E402
+import bao_telegram as bt  # noqa: E402
 import sua_wf  # noqa: E402
 from so_chung import SoChung, khoi_tao  # noqa: E402
 
@@ -32,13 +33,15 @@ TRE_TOI_DA = dt.timedelta(hours=3)
 
 class BoChay:
     def __init__(self, so: SoChung, repo: pathlib.Path = REPO, lich: dict | None = None, that: bool | None = None,
-                 bay_gio: dt.datetime | None = None, fetch: bool = True):
+                 bay_gio: dt.datetime | None = None, fetch: bool = True, gui_tin: Callable[[str], bool] | None = None):
         self.so = so
         self.repo = repo
         self.lich = lich or json.loads(LICH.read_text(encoding="utf-8"))
         self.that = (self.lich.get("che_do") == "that") if that is None else that
         self.bay_gio = bay_gio or dt.datetime.now()
         self.fetch = fetch
+        self.gui_tin = gui_tin or bt.gui
+        self.tg = self.lich.get("telegram", {})
         self.f_state = so.thu_muc / "tu_dong_state.json"
         self.state = json.loads(self.f_state.read_text(encoding="utf-8")) if self.f_state.exists() else {}
         self.state.setdefault("lan_chay", {})
@@ -155,7 +158,10 @@ class BoChay:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(bc.dung_trang(t), encoding="utf-8")
         (self.so.thu_muc / "dashboard" / "bao_cao.txt").write_text(bc.bao_cao_chu(t), encoding="utf-8")
-        return [g.KetQua("báo cáo tổng", "ok", [f"{len(t['can_quyet'])} việc cần quyết", str(out)])]
+        kq = g.KetQua("báo cáo tổng", "ok", [f"{len(t['can_quyet'])} việc cần quyết", str(out)])
+        if self.tg.get("bao_cao"):
+            kq.ghi("đã gửi Telegram" if self.gui_tin(bt.tin_bao_cao(bc.bao_cao_chu(t), self.that)) else "gửi Telegram không được")
+        return [kq]
 
     def ap_sua_wf(self) -> list[g.KetQua]:
         return sua_wf.ap_duyet(self.so, self.repo, self.cho_phep(), self.lich["lenh_test"], self.that)
@@ -221,9 +227,18 @@ class BoChay:
                 self.state["da_thay"].setdefault(ten, {})[b] = g.sha(self.repo, f"origin/{b}")
             self.f_state.write_text(json.dumps(self.state, ensure_ascii=False, indent=2), encoding="utf-8")
             self._ghi_so(ten, out)
+            self._bao_loi(ten, out)
         finally:
             khoa.unlink(missing_ok=True)
         return out
+
+    def _bao_loi(self, ten: str, kqs: list[g.KetQua]) -> None:
+        if not self.tg.get("bao_loi"):
+            return
+        loi = [{"doi_tuong": k.doi_tuong, "chi_tiet": "; ".join(k.chi_tiet)} for k in kqs if k.ket_qua == "loi"]
+        moi = bt.ChongLap(self.so.thu_muc).moi(ten, loi, bay_gio_ngay(self.bay_gio)) if loi else []
+        if moi:
+            self.gui_tin(bt.tin_loi(ten, moi))
 
     def _ghi_so(self, ten: str, kqs: list[g.KetQua]) -> None:
         luc = self.bay_gio.strftime("%Y-%m-%d %H:%M")

@@ -6,6 +6,7 @@
       "viec": "Nhìn 1 trang tổng, quyết mở/đóng dây chuyền, duyệt bài 1 chạm",
       "cong_cu": {
         "bao_cao_tong": "nha_may/ban_giam_doc/bao_cao_tong.py",
+        "bao_telegram": "nha_may/ban_giam_doc/bao_telegram.py",
         "duyet_telegram": "auto99/telegram_gate.py",
         "phong_hop_muse": "bridges/muse_telegram_council.py",
         "nghe_telegram": "bridges/muse_mtproto_listener.py",
