@@ -249,7 +249,14 @@ def bay_gio_ngay(t: dt.datetime) -> str:
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if sys.stdout is None or sys.stderr is None:  # chạy bằng pythonw (tác vụ Windows): ghi ra file nhật ký
+        d = khoi_tao().thu_muc / "logs"
+        d.mkdir(exist_ok=True)
+        f = open(d / f"nhip_tim_{dt.date.today():%Y%m}.log", "a", encoding="utf-8")  # noqa: SIM115
+        f.write(f"\n===== {dt.datetime.now():%Y-%m-%d %H:%M:%S} =====\n")
+        sys.stdout = sys.stderr = f
+    else:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--xem", action="store_true")
     ap.add_argument("--tu-dong", action="store_true")
