@@ -8,21 +8,25 @@
   "kenh_mau": {
     "ten": "Mimi ngủ quên",
     "link": "https://www.facebook.com/share/r/18yTeAToqb/?mibextid=wwXIfr",
-    "ghi_nhan": "Ảnh chụp tab Reels đạt 42,4T / 10,1T / 3,9T / 570K / 287K lượt xem"
+    "video_id": "2219362118931358",
+    "ghi_nhan": "1.6M views · 40K reactions · 31.55s (720x1280) · lắp dựng sa bàn như thật + câu thư giãn giữa clip; tab Reels đạt tới 42,4T"
   },
   "fanpage": "",
   "thu_muc_fb_cho_duyet": "",
   "dinh_dang": {
     "kho": "1080x1920",
-    "do_dai_s": 40,
-    "so_shot": 8,
-    "giong": "phonui",
+    "do_dai_s": 30,
+    "so_shot": 10,
+    "thoi_luong_shot_s": 3.0,
+    "phong_cach": "AI photorealistic người thật lắp dựng mô hình mini + thế giới thu nhỏ sống",
+    "giong": "taplamcontent",
     "mau": "vivid_doc",
     "nhac": "curiosity",
+    "phu_de": "không đốt phụ đề dày; tối đa 1 câu thoại nữ nhẹ thư giãn ở giữa clip",
     "aigc_label": false,
     "kieu_chuyen_dong": "ai_i2v_only"
   },
-  "lich_dang": ["06:30", "11:30", "17:30", "20:30"],
+  "lich_dang": ["08:45", "11:40", "17:45", "20:15"],
   "so_bai_moi_ngay": 4,
   "kho_toi_thieu_ngay": 7,
   "hashtag_co_dinh": [

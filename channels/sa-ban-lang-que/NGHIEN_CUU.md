@@ -4,9 +4,12 @@
 
 - **Kênh tham khảo:** **Mimi ngủ quên** (Facebook Reels)
 - **Link mẫu:** https://www.facebook.com/share/r/18yTeAToqb/?mibextid=wwXIfr
-- **Dữ liệu quan sát trực tiếp từ ảnh chụp tab Reels bạn gửi:**
-  - Các tập ghim & nổi bật đạt lượt xem rất cao: **42,4T (42,4 triệu)**, **10,1T (10,1 triệu)**, **3,9T (3,9 triệu)**, **570K**, **287K**, **54,8K**, **33,2K**, **22,8K**, **21,6K**.
-  - **Lưu ý trung thực (`L016`):** Trình duyệt tự động trên máy bị kẹt hộp thoại xác nhận Chrome Remote Debugging nên chưa mở phát trực tiếp link Reel để nghe âm thanh gốc của tập đó; toàn bộ phân tích hình ảnh dưới đây dựa trên **9 ảnh thumbnail Reels thực tế trong ảnh chụp** và quy trình sản xuất sa bàn AI đã kiểm chứng.
+- **Dữ liệu đo thật từ video `18yTeAToqb.mp4` (`D:\AI_AGENT\nha_may_so_chung\rd_videos\`):**
+  - Video ID `2219362118931358` — *"Mô hình xóm quê, rơm khô nhuộm vàng cả con đường"* — **1.6M views · 40K reactions**, `31.55s`, `720×1280`, `30fps` (và các tập ghim trên tab Reels đạt `42,4T`, `10,1T`, `3,9T` lượt xem).
+  - **Cấu trúc thật đo từ 16 khung hình & audio:**
+    - **10–12 cảnh cắt nhanh (~2.5–3s/cảnh):** Liên tục quay cảnh **người thật lắp dựng mô hình mini** — đặt người gánh rơm, chấm cọ lên mái ngói, đặt xe đạp, đặt chó vàng cạnh đống rơm, thả thuyền gỗ xuống ao bèo hoa súng, quét đường rơm vàng, đặt ông lão câu cá, có cả cột điện bê tông làng quê VN.
+    - **Âm thanh & chữ:** Không đốt phụ đề dày; nhạc nền thư giãn + 1 câu thoại nữ nhẹ ở giây `11–17s` mời xem mô hình & thả tim.
+    - **Kỹ thuật tái tạo bằng AI:** Dùng AI vẽ ảnh **photorealistic như người thật lắp dựng mô hình mini** (`artist`) + AI I2V tạo chuyển động tay lắp đặt & nước/rơm sống động (`animator`). Khác hẳn kênh 3D hoạt hình `goc-nhin-cuoc-song-3d`.
 
 ## 2. Giải mã công thức hút view (từ 9 thumbnail mẫu)
 

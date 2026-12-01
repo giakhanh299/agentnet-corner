@@ -5,7 +5,8 @@ Bản đầy đủ có ngày nằm trong tab `K_SA_BAN_LANG_QUE` (`loai = luat`)
 
 ## Luật cứng
 
-1. **Hook 0–3s bắt buộc có tương tác bàn tay / góc nhìn xưởng thật:** Cảnh 1 phải thấy người thợ (áo thun trắng, kính mảnh, phòng trắng sáng) hoặc cận cảnh bàn tay đặt chi tiết tí hon xuống sa bàn đang chuyển động.
+1. **Nhịp lắp dựng mô hình mini & người lắp như thật (`30–32s`, `10 cảnh × 3s`):** Photorealistic 100% (không 3D hoạt hình). Cảnh 1–2 và phần lớn cảnh phải thấy rõ **bàn tay / cọ / nhíp của người thợ thật** (áo thun trắng, kính mảnh, phòng trắng sáng) đang **lắp dựng, quét, chấm sơn, đặt từng chi tiết tí hon** lên sa bàn Việt đang sống.
+2. **Không nhồi phụ đề hay lời dẫn triết lý:** Giữ nền sạch như bản gốc `18yTeAToqb.mp4`; dùng nhạc thư giãn + tiếng động lắp đặt/thiên nhiên, tối đa **1 câu giọng nữ nhẹ** ở giữa clip (11–17s) mời xem thư giãn & thả tim.
 2. **Khóa đồng nhất 100% (`character_bible.json`):** Không đổi kiểu tóc, không đổi áo thun trắng, không biến thành phòng tối hoặc xưởng gỗ cổ trang.
 3. **Chặn lỗi bàn tay & nhân thể:** Tay đặt mô hình phải đúng 5 ngón tự nhiên; cảnh nào méo ngón phải vẽ/tạo lại ngay.
 4. **Thuần Việt 100%:** Chỉ dùng nhà mái ngói ta/tranh, lũy tre, nón lá, áo bà ba, xuồng ba lá, ruộng bậc thang/đồng bằng. Cấm tuyệt đối mái cong Trung Quốc, đèn lồng đỏ, Hán phục, chữ Hán.
