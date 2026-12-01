@@ -1,0 +1,52 @@
+{
+  "_ghi_chu": "Lịch worker tự chạy. che_do: \"thu\" = chỉ ghi sẽ làm gì (không merge, không push, không gọi Hub); \"that\" = làm thật. Trigger: moi_phut (cứ N phút), luc (giờ cố định HH:MM, chạy trễ tối đa 3 tiếng nếu máy tắt), su_kien.commit_moi (nhánh trên GitHub có commit mới), su_kien.sheet_duyet (tab có dòng trạng thái 'duyet').",
+  "che_do": "thu",
+  "nhanh_cong_cu": "feat/core-shared",
+  "nhanh_khuon": "feat/nha-may",
+  "lenh_test": [
+    ["python", "-m", "unittest", "discover", "-s", "nha_may/tests"],
+    ["python", "-m", "unittest", "discover", "-s", "bridges/tests"]
+  ],
+  "nhom": {
+    "kho": {
+      "tang": "5 · Kho & Máy móc",
+      "viec": ["dong_bo_kho"],
+      "trigger": {"moi_phut": 30}
+    },
+    "xuong": {
+      "tang": "4 · Xưởng",
+      "viec": ["cap_nhat_khuon", "cap_nhat_day_chuyen"],
+      "trigger": {"luc": ["06:00"], "su_kien": {"commit_moi": ["feat/core-shared", "feat/nha-may"]}}
+    },
+    "xuong_vong_gui": {
+      "tang": "4 · Xưởng",
+      "viec": ["vong_gui"],
+      "trigger": {"luc": ["05:30"]}
+    },
+    "xuong_vong_thu": {
+      "tang": "4 · Xưởng",
+      "viec": ["vong_thu"],
+      "trigger": {"moi_phut": 30}
+    },
+    "rd_qc": {
+      "tang": "3 · R&D + QC",
+      "viec": ["rd_thu", "qc_thu"],
+      "trigger": {"moi_phut": 30}
+    },
+    "theo_doi": {
+      "tang": "2 · Theo dõi",
+      "viec": ["theo_doi"],
+      "trigger": {"moi_phut": 60}
+    },
+    "ban_giam_doc": {
+      "tang": "1 · Ban Giám đốc",
+      "viec": ["bao_cao_tong"],
+      "trigger": {"luc": ["07:00", "21:00"]}
+    },
+    "sua_wf": {
+      "tang": "Sửa quy trình",
+      "viec": ["ap_sua_wf"],
+      "trigger": {"su_kien": {"sheet_duyet": "SUA_WF"}}
+    }
+  }
+}

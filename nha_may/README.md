@@ -82,4 +82,36 @@ Sổ luôn ghi bản trên máy trước (`D:\AI_AGENT\nha_may_so_chung\*.csv`, 
 1 Minh (tổng quản lý) → 2 Tuệ (trinh sát thị trường) → 3 Mỹ (sản xuất, khuôn `episode.json` của Tập Làm Content)
 → 4 Phát (xin duyệt & đăng) → 5 Mẫn (đo lường, viết luật). Mỗi đề bài tự kèm 20 luật mới nhất của kênh.
 
+## 🤖 Worker tự chạy theo nhóm (`tu_dong/`)
+
+Một tác vụ Windows `NhaMay-NhipTim` cứ 15 phút gõ 1 nhịp. Mỗi nhịp, `chay.py` xem nhóm nào đến lượt thì chạy nhóm đó.
+
+| Nhóm | Việc | Trigger |
+| :-- | :-- | :-- |
+| `kho` | pull `feat/core-shared`, `feat/nha-may` (chỉ đi tới, không push) | 30 phút |
+| `xuong` | merge `core-shared` → `nha-may` → test → push; rồi từng dây chuyền: pull → merge (kênh mới nhận `nha-may`, kênh cũ nhận `core-shared`) → test → push | 06:00 + khi `core-shared`/`nha-may` có commit mới |
+| `xuong_vong_gui` / `xuong_vong_thu` | giao 5 việc/ngày; gom kết quả, commit `channels/<slug>/` rồi push | 05:30 / 30 phút |
+| `rd_qc` | gom kết quả R&D và QC | 30 phút |
+| `theo_doi` | chấm đèn | 60 phút |
+| `ban_giam_doc` | báo cáo 1 trang (`nha_may_so_chung/dashboard/bao_cao.txt` + HTML) | 07:00, 21:00 |
+| `sua_wf` | áp đề xuất sửa quy trình đã duyệt | khi tab `SUA_WF` có dòng `duyet` |
+
+```powershell
+python nha_may/tu_dong/chay.py --xem            # nhóm nào đến lượt
+python nha_may/tu_dong/chay.py --nhom xuong     # chạy tay
+powershell -ExecutionPolicy Bypass -File nha_may/tu_dong/cai_nhip_tim.ps1      # cài nhịp tim (-Go để gỡ)
+```
+
+**Chế độ:** `lich.json` → `"che_do": "thu"` chỉ ghi "sẽ làm gì" vào tab `TU_DONG`; đổi thành `"that"` mới merge/push/gọi Hub thật.
+
+**Luật git (`git_an_toan.py`):** không push `main`/`feat/core-shared`, không `--force`; chỉ push nhánh trong `BAN_GIAM_DOC`, `feat/nha-may`, `wf/*`;
+thư mục có file sửa dở thì bỏ qua; xung đột thì hủy merge; test trượt thì quay về, không push. Lỗi hiện ở báo cáo Ban Giám đốc.
+
+**Sửa quy trình (`sua_wf.py`):** đề xuất (`--de-xuat`) → duyệt (đổi ô `trang_thai` thành `duyet` trên Sheet, hoặc `--duyet MA`) → worker làm trên
+nhánh tạm `wf/<mã>`, test đạt mới đưa vào nhánh đích và push. Chỉ sửa được `channels/*/luat.md`, `channels/*/kenh.json`,
+`nha_may/xuong/nhan_vien.json`, `nha_may/xuong/khuon_kenh/*`.
+
+> Lệnh `gsheets` chỉ có khi agent chạy. Tác vụ Windows chạy một mình thì ghi sổ trên máy; lần sau agent chạy sẽ đồng bộ lên Sheet
+> (`python nha_may/so_chung.py --day-het`). Vì vậy khi worker tự chạy, nên duyệt sửa quy trình bằng `sua_wf.py --duyet`.
+
 Test: `python -m unittest discover -s nha_may/tests -v`

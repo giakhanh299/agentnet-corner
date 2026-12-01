@@ -47,6 +47,12 @@ def tong_hop(so: SoChung, hom_nay: str | None = None, gio: int | None = None) ->
     for r in rd:
         if r.get("trang_thai") == "dat_qc":
             can_quyet.append({"muc": "mo", "noi_dung": f"R&D {r['ma']} «{r['chu_de']}» đã qua QC, chờ bạn mở dây chuyền"})
+    for r in so.doc("TU_DONG"):
+        if r.get("ket_qua") == "loi" and r.get("luc", "").startswith(hom_nay):
+            can_quyet.append({"muc": "do", "noi_dung": f"Worker {r['nhom']}: {r['doi_tuong']} lỗi: {r['chi_tiet'][:150]}"})
+    for r in so.doc("SUA_WF"):
+        if r.get("trang_thai") == "cho_duyet":
+            can_quyet.append({"muc": "luat", "noi_dung": f"Sửa quy trình {r['ma']} ({r['file']}) chờ duyệt: {r['ly_do'][:100]}"})
     thu_tu = {"do": 0, "mo": 1, "duyet": 2, "luat": 3}
     can_quyet.sort(key=lambda x: thu_tu.get(x["muc"], 9))
     dem_tang = {

@@ -1,0 +1,232 @@
+import datetime as dt
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+NM = pathlib.Path(__file__).resolve().parents[1]
+for p in ["", "tu_dong", "xuong", "theo_doi", "ban_giam_doc"]:
+    sys.path.insert(0, str(NM / p))
+
+import chay  # noqa: E402
+import git_an_toan as g  # noqa: E402
+import sua_wf  # noqa: E402
+from so_chung import SoChung, khoi_tao  # noqa: E402
+
+TEST_OK = """import pathlib, unittest
+class T(unittest.TestCase):
+    def test_khong_hong(self):
+        self.assertFalse(pathlib.Path(__file__).resolve().parents[1].joinpath("HONG").exists())
+"""
+
+
+def sh(cwd, *a):
+    return subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True, text=True).stdout.strip()
+
+
+class Kho:
+    """origin (bare) + thư mục khuôn feat/nha-may + thư mục kênh feat/kenh-do-vui."""
+
+    def __init__(self, t):
+        t = pathlib.Path(t)
+        self.origin = t / "origin.git"
+        sh(t, "init", "-q", "--bare", "-b", "main", str(self.origin))
+        seed = t / "seed"
+        sh(t, "clone", "-q", str(self.origin), str(seed))
+        self.cau_hinh(seed)
+        (seed / "t_tests").mkdir()
+        (seed / "t_tests/test_ok.py").write_text(TEST_OK, encoding="utf-8")
+        (seed / "channels/do-vui").mkdir(parents=True)
+        (seed / "channels/do-vui/luat.md").write_text("# Luật\n", encoding="utf-8")
+        (seed / "channels/do-vui/kenh.json").write_text('{"dinh_dang": {"do_dai_s": 60}}', encoding="utf-8")
+        (seed / "chung.txt").write_text("1\n", encoding="utf-8")
+        sh(seed, "checkout", "-q", "-b", "feat/core-shared")
+        sh(seed, "add", ".")
+        sh(seed, "commit", "-q", "-m", "goc")
+        for b in ["feat/core-shared", "feat/nha-may", "feat/kenh-do-vui", "main"]:
+            sh(seed, "push", "-q", "origin", f"HEAD:refs/heads/{b}")
+        self.seed = seed
+        self.nm = t / "nm"
+        sh(t, "clone", "-q", "-b", "feat/nha-may", str(self.origin), str(self.nm))
+        self.cau_hinh(self.nm)
+        self.kenh = t / "kenh"
+        sh(self.nm, "worktree", "add", "-q", "-b", "feat/kenh-do-vui", str(self.kenh), "origin/feat/kenh-do-vui")
+        sh(self.kenh, "branch", "-q", "--set-upstream-to", "origin/feat/kenh-do-vui")
+        self.test = [[sys.executable, "-m", "unittest", "discover", "-s", "t_tests"]]
+        self.cho_phep = {"feat/nha-may", "feat/kenh-do-vui"}
+
+    @staticmethod
+    def cau_hinh(d):
+        sh(d, "config", "user.email", "t@t")
+        sh(d, "config", "user.name", "t")
+
+    def commit_cong_cu(self, file="chung.txt", noi_dung="2\n"):
+        sh(self.seed, "checkout", "-q", "feat/core-shared")
+        (self.seed / file).write_text(noi_dung, encoding="utf-8")
+        sh(self.seed, "add", file)
+        sh(self.seed, "commit", "-q", "-m", "cong cu moi")
+        sh(self.seed, "push", "-q", "origin", "HEAD:refs/heads/feat/core-shared")
+
+    def tren_origin(self, b):
+        return sh(self.origin, "rev-parse", b)
+
+
+class TestLuatChan(unittest.TestCase):
+    def test_duoc_push(self):
+        cp = {"feat/kenh-a", "main", "feat/core-shared"}
+        self.assertFalse(g.duoc_push("main", cp))
+        self.assertFalse(g.duoc_push("feat/core-shared", cp))
+        self.assertFalse(g.duoc_push("feat/la", cp))
+        self.assertTrue(g.duoc_push("feat/kenh-a", cp))
+        self.assertTrue(g.duoc_push("wf/wf-1", set()))
+
+    def test_file_duoc_sua(self):
+        self.assertTrue(sua_wf.file_duoc_sua("channels/do-vui/luat.md"))
+        self.assertTrue(sua_wf.file_duoc_sua("nha_may/xuong/nhan_vien.json"))
+        self.assertFalse(sua_wf.file_duoc_sua("channels/do-vui/x.py"))
+        self.assertFalse(sua_wf.file_duoc_sua("channels/../bridges/qc_engine.py"))
+        self.assertFalse(sua_wf.file_duoc_sua("bridges/README.md"))
+
+
+class TestGitAnToan(unittest.TestCase):
+    def test_thu_roi_that_roi_push(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            k.commit_cong_cu()
+            dau = g.sha(k.kenh, "HEAD")
+            kq = g.cap_nhat_nhanh(k.kenh, "feat/kenh-do-vui", ["feat/core-shared"], k.cho_phep, k.test, that=False)
+            self.assertEqual(kq.ket_qua, "thu")
+            self.assertIn("sẽ merge feat/core-shared (1 commit)", str(kq))
+            self.assertEqual(g.sha(k.kenh, "HEAD"), dau)  # chạy thử không đổi gì
+
+            kq = g.cap_nhat_nhanh(k.kenh, "feat/kenh-do-vui", ["feat/core-shared"], k.cho_phep, k.test, that=True)
+            self.assertEqual(kq.ket_qua, "ok", str(kq))
+            self.assertIn("đã push", str(kq))
+            self.assertEqual(k.tren_origin("feat/kenh-do-vui"), g.sha(k.kenh, "HEAD"))
+
+    def test_bo_qua_khi_sua_do(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            k.commit_cong_cu()
+            (k.kenh / "chung.txt").write_text("dang sua\n", encoding="utf-8")
+            kq = g.cap_nhat_nhanh(k.kenh, "feat/kenh-do-vui", ["feat/core-shared"], k.cho_phep, k.test, that=True)
+            self.assertEqual(kq.ket_qua, "bo_qua")
+            self.assertEqual((k.kenh / "chung.txt").read_text(encoding="utf-8"), "dang sua\n")
+
+    def test_xung_dot_thi_huy(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            k.commit_cong_cu(noi_dung="ben cong cu\n")
+            (k.kenh / "chung.txt").write_text("ben kenh\n", encoding="utf-8")
+            sh(k.kenh, "commit", "-q", "-am", "kenh sua")
+            dau = g.sha(k.kenh, "HEAD")
+            kq = g.cap_nhat_nhanh(k.kenh, "feat/kenh-do-vui", ["feat/core-shared"], k.cho_phep, k.test, that=True)
+            self.assertEqual(kq.ket_qua, "loi")
+            self.assertIn("xung đột", str(kq))
+            self.assertEqual(g.sha(k.kenh, "HEAD"), dau)
+            self.assertTrue(g.sach(k.kenh))
+            self.assertNotEqual(k.tren_origin("feat/kenh-do-vui"), dau)  # không push
+
+    def test_test_truot_thi_quay_ve(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            k.commit_cong_cu(file="HONG", noi_dung="x")
+            dau = g.sha(k.kenh, "HEAD")
+            kq = g.cap_nhat_nhanh(k.kenh, "feat/kenh-do-vui", ["feat/core-shared"], k.cho_phep, k.test, that=True)
+            self.assertEqual(kq.ket_qua, "loi")
+            self.assertIn("test trượt", str(kq))
+            self.assertEqual(g.sha(k.kenh, "HEAD"), dau)
+            self.assertFalse((k.kenh / "HONG").exists())
+
+    def test_khong_push_main(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            sh(k.kenh, "checkout", "-q", "-b", "main-tam")
+            kq = g.KetQua("x")
+            (k.kenh / "a.txt").write_text("a", encoding="utf-8")
+            sh(k.kenh, "add", "a.txt")
+            sh(k.kenh, "commit", "-q", "-m", "a")
+            g.push(k.kenh, "main", {"main"}, True, kq)
+            self.assertIn("không được push main", str(kq))
+
+
+class TestSuaWf(unittest.TestCase):
+    def test_de_xuat_duyet_ap(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            so = khoi_tao(SoChung(thu_muc=pathlib.Path(t) / "so", sheet_id="", dung_gsheets=False))
+            with self.assertRaises(PermissionError):
+                sua_wf.de_xuat(so, "feat/kenh-do-vui", "bridges/qc_engine.py", "thay_toan_bo", "x", "")
+            ma = sua_wf.de_xuat(so, "feat/kenh-do-vui", "channels/do-vui/luat.md", "them_dong", "Hook dưới 3 giây", "lướt nhiều")
+            ma2 = sua_wf.de_xuat(so, "feat/kenh-do-vui", "channels/do-vui/kenh.json", "json_dat",
+                                 json.dumps({"duong_dan": "dinh_dang.do_dai_s", "gia_tri": 45}), "ngắn hơn")
+            self.assertEqual(sua_wf.ap_duyet(so, k.nm, k.cho_phep, k.test, True), [])  # chưa duyệt thì không làm gì
+            so.cap_nhat("SUA_WF", ma, trang_thai="duyet")
+            so.cap_nhat("SUA_WF", ma2, trang_thai="duyet")
+            kq = sua_wf.ap_duyet(so, k.nm, k.cho_phep, k.test, that=True)
+            self.assertEqual([x.ket_qua for x in kq], ["ok", "ok"], [str(x) for x in kq])
+            self.assertIn("- Hook dưới 3 giây", (k.kenh / "channels/do-vui/luat.md").read_text(encoding="utf-8"))
+            self.assertEqual(json.loads((k.kenh / "channels/do-vui/kenh.json").read_text(encoding="utf-8"))["dinh_dang"]["do_dai_s"], 45)
+            self.assertEqual(k.tren_origin("feat/kenh-do-vui"), g.sha(k.kenh, "HEAD"))
+            self.assertEqual({r["trang_thai"] for r in so.doc("SUA_WF")}, {"da_ap"})
+            self.assertNotIn("wf/", sh(k.nm, "branch", "--list", "wf/*"))  # dọn nhánh tạm
+
+
+class TestBoChay(unittest.TestCase):
+    def _bo(self, t, k, bay_gio, that=False):
+        so = khoi_tao(SoChung(thu_muc=pathlib.Path(t) / "so", sheet_id="", dung_gsheets=False))
+        if not so.doc("BAN_GIAM_DOC"):
+            so.them("BAN_GIAM_DOC", [{"slug": "do-vui", "ten_kenh": "Đố Vui", "tang": "xuong", "nhanh": "feat/kenh-do-vui",
+                                      "thu_muc": str(k.kenh), "tab": "K_DO_VUI", "trang_thai": "dang_chay"}])
+        lich = json.loads(chay.LICH.read_text(encoding="utf-8"))
+        lich["lenh_test"] = k.test
+        return chay.BoChay(so, repo=k.nm, lich=lich, that=that, bay_gio=bay_gio)
+
+    def test_trigger_va_nhat_ky(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            sau_6h = dt.datetime(2026, 12, 2, 6, 10)
+            bc = self._bo(t, k, sau_6h)
+            cfg = bc.lich["nhom"]
+            self.assertIn("đến giờ 06:00", bc.den_luot("xuong", cfg["xuong"]))
+            self.assertIn("chu kỳ", bc.den_luot("kho", cfg["kho"]))
+            self.assertEqual(bc.den_luot("ban_giam_doc", cfg["ban_giam_doc"]), "")
+            self.assertEqual(bc.den_luot("sua_wf", cfg["sua_wf"]), "")
+
+            kq = bc.chay_nhom("xuong")
+            self.assertTrue(all(x.ket_qua in {"thu", "ok", "bo_qua"} for x in kq), [str(x) for x in kq])
+            self.assertTrue(bc.so.doc("TU_DONG"))
+            self.assertEqual(bc.so.doc("TU_DONG")[0]["che_do"], "thu")
+
+            # chạy rồi thì không chạy lại cùng mốc; có commit mới thì sự kiện bắn
+            bc2 = self._bo(t, k, sau_6h + dt.timedelta(minutes=15))
+            self.assertEqual(bc2.den_luot("xuong", cfg["xuong"]), "")
+            k.commit_cong_cu()
+            g.git(k.nm, "fetch", "-q", "origin")
+            self.assertIn("có commit mới", bc2.den_luot("xuong", cfg["xuong"]))
+
+    def test_chay_that_merge_va_push_day_chuyen(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            k.commit_cong_cu()
+            bc = self._bo(t, k, dt.datetime(2026, 12, 2, 6, 10), that=True)
+            kq = bc.chay_nhom("xuong")
+            chu = " | ".join(str(x) for x in kq)
+            self.assertNotIn("[loi]", chu, chu)
+            self.assertEqual(k.tren_origin("feat/nha-may"), g.sha(k.nm, "HEAD"))
+            self.assertEqual(k.tren_origin("feat/kenh-do-vui"), g.sha(k.kenh, "HEAD"))
+            self.assertEqual(k.tren_origin("feat/core-shared"), sh(k.seed, "rev-parse", "HEAD"))  # core-shared không bị đụng
+
+    def test_khoa_nhom(self):
+        with tempfile.TemporaryDirectory() as t:
+            k = Kho(t)
+            bc = self._bo(t, k, dt.datetime(2026, 12, 2, 6, 10))
+            (bc.so.thu_muc / "locks").mkdir(exist_ok=True)
+            (bc.so.thu_muc / "locks" / "kho.lock").write_text("1", encoding="utf-8")
+            self.assertEqual(bc.chay_nhom("kho")[0].ket_qua, "bo_qua")
+
+
+if __name__ == "__main__":
+    unittest.main()

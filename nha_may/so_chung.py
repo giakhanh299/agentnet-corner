@@ -28,8 +28,13 @@ COT_THEO_DOI = ["ma", "ngay", "kenh", "da_dang", "muc_tieu", "kho", "luot_xem_7_
 COT_RD = ["ma", "ngay", "chu_de", "dinh_dang", "doi_tuong", "ly_do", "video_mau", "diem", "de_xuat_ten", "trang_thai"]
 COT_QC = ["ma", "ngay", "doi_tuong", "ma_goc", "kenh", "tieu_de", "diem", "ket_qua", "nguoi_cham", "ghi_chu"]
 COT_KENH = ["ma", "ngay", "gio", "nhan_vien", "loai", "tieu_de", "trang_thai", "link", "luot_xem", "diem", "ghi_chu"]
+COT_TU_DONG = ["ma", "luc", "nhom", "viec", "doi_tuong", "ket_qua", "chi_tiet", "che_do"]
+COT_SUA_WF = ["ma", "ngay", "nguoi_de_xuat", "nhanh_dich", "file", "kieu", "noi_dung", "ly_do", "trang_thai", "ket_qua"]
 
-TAB_CO_DINH = {"BAN_GIAM_DOC": COT_BAN_GIAM_DOC, "THEO_DOI": COT_THEO_DOI, "RD": COT_RD, "QC": COT_QC}
+TAB_CO_DINH = {
+    "BAN_GIAM_DOC": COT_BAN_GIAM_DOC, "THEO_DOI": COT_THEO_DOI, "RD": COT_RD, "QC": COT_QC,
+    "TU_DONG": COT_TU_DONG, "SUA_WF": COT_SUA_WF,
+}
 
 TRANG_THAI_DAY_CHUYEN = {"rd", "dang_chay", "tam_dung", "dong"}
 TRANG_THAI_RD = {"cho", "dang_thu", "dat_qc", "truot_qc", "da_mo", "bo"}
@@ -157,6 +162,26 @@ class SoChung:
             self._gs("mutate", "batch", self.sheet_id, "-f", ten)
         finally:
             os.unlink(ten)
+
+    def keo_ve(self, tab: str) -> int:
+        """Kéo tab từ Google Sheet đè lên bản trên máy (dùng khi bạn sửa tay trên Sheet, vd. duyệt SUA_WF).
+        Không có gsheets thì giữ nguyên bản trên máy, trả -1."""
+        if not self.dung_gsheets:
+            return -1
+        cot = cot_cua_tab(tab)
+        out = self._gs("readonly", "read", self.sheet_id, f"{tab}!A1:Z", "--json", bo_qua_loi=True)
+        try:
+            hang = json.loads(out or "[]")
+        except json.JSONDecodeError:
+            return -1
+        if not hang or [str(x) for x in hang[0][: len(cot)]] != cot:
+            return -1
+        with self._file(tab).open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(cot)
+            for h in hang[1:]:
+                w.writerow([str(x) for x in h] + [""] * (len(cot) - len(h)))
+        return len(hang) - 1
 
     def day_len_sheet(self, tab: str) -> int:
         """Đẩy lại toàn bộ tab từ bản trên máy lên Google Sheet (dùng khi mới nối sheet)."""
