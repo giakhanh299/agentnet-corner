@@ -17,3 +17,4 @@ flowchart LR
 ```
 
 Chi tiết từng vai và bảng chọn model xem trong [cau_hinh_agent.json](cau_hinh_agent.json).
+Giao thức phối hợp với Muse Chính & Muse Phụ (v4.0): [giao_thuc_muse.md](giao_thuc_muse.md) · Gửi trao đổi lên Hub: `python nha_may/doi_agent/trao_doi_muse.py --gui`.
