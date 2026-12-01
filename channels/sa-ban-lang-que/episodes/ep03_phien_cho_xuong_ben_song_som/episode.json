@@ -1,0 +1,113 @@
+{
+  "series": "Sa Bàn Làng Quê",
+  "episode_code": "ep03_phien_cho_xuong_ben_song_som",
+  "slug": "ep03_phien_cho_xuong_ben_song_som",
+  "channel": "sa-ban-lang-que",
+  "episode": 3,
+  "title": "Phiên Chợ Xuồng Buổi Sớm Trên Sa Bàn Sông Nước",
+  "cover_text": "CHỢ SÔNG SỚM MAI TRONG MÔ HÌNH",
+  "hook": "Chiếc xuồng chở đầy hoa cúc vàng vừa chạm mặt nước, cả bến sông tí hon liền rộn ràng buổi sớm.",
+  "voice": "phonui",
+  "tight_pacing": true,
+  "color_grade": "vivid_doc",
+  "cover_theme": "knowledge",
+  "aigc_label": false,
+  "kieu_chuyen_dong": "ai_i2v_only",
+  "music": {
+    "generator": "curiosity",
+    "gain_db": -6
+  },
+  "hashtags": [
+    "#SaBanLangQue",
+    "#MienTaySongNuoc",
+    "#MiniatureVietnam",
+    "#ChoNoi",
+    "#reels"
+  ],
+  "total_duration_s": 40,
+  "shot_count": 8,
+  "language": "vi",
+  "character_ref": "character_bible.json#tho_sa_ban",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Shot 01 · Hook bàn tay thả xuồng hoa cúc",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 photo in a bright sunlit white room, a young Vietnamese woman around 24 years old with dark half-up ponytail, thin round glasses and plain white crew-neck t-shirt leaning over a wooden tabletop river diorama, her natural five-fingered hand lowering a tiny wooden sampan boat loaded with bright yellow chrysanthemums onto the glistening miniature river beside bamboo stilt huts, morning sunlight, no text, no watermark",
+      "motion": "Real AI I2V: her fingers gently set the tiny yellow-flower boat onto the water, the boat bobs naturally creating crisp ripples as morning mist drifts above the river",
+      "voiceover": "Thả chiếc xuồng hoa, mở phiên chợ sớm bên sông.",
+      "vo_at": 0.3,
+      "sfx": [{"tag": "water/water_paddle_splashing_rowing_in_a_canoe", "at": 1.0, "gain_db": -16}]
+    },
+    {
+      "id": 2,
+      "label": "Shot 02 · Chùm xuồng nhỏ tụ họp giữa sông",
+      "duration_s": 5.0,
+      "image_prompt": "Extreme macro vertical 9:16 miniature Vietnamese Mekong river market diorama, five tiny wooden sampan boats filled with colorful miniature fruits, watermelons, pineapples and yellow marigolds clustered gently on calm jade-brown river water, tiny vendors in conical hats (nón lá) and bà ba shirts, morning mist, no text, no watermark",
+      "motion": "Real AI I2V: tiny boats rock softly side by side on gentle river currents while a vendor in a conical hat raises a small wooden oar",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "water/water_river_splashing_smooth", "at": 0.0, "gain_db": -16}]
+    },
+    {
+      "id": 3,
+      "label": "Shot 03 · Cận cảnh mái chèo khua nước",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 close-up of a miniature wooden boat prow painted with traditional Vietnamese boat eyes slicing gently through sunlit river water, tiny droplets sparkling around a miniature wooden paddle, woven bamboo baskets full of fresh greens, no text, no watermark",
+      "motion": "Real AI I2V: the miniature oar dips and pushes water smoothly backward creating sparkling silver ripples in morning sunlight",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "water/water_paddle_splashing_rowing_in_a_canoe", "at": 0.0, "gain_db": -15}]
+    },
+    {
+      "id": 4,
+      "label": "Shot 04 · Nhà sàn gỗ ven bờ & cây hoàng yến vàng",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 miniature wooden stilt houses perched along the riverbank under a vibrant blooming yellow cassia (hoàng yến) tree and coconut palms, tiny wooden dock steps descending into the river, warm morning sunshine, no text, no watermark",
+      "motion": "Real AI I2V: bright yellow cassia blossoms sway gently in the morning breeze dropping two tiny petals onto the water below",
+      "voiceover": "Bến nhà sàn rợp sắc vàng hoa buổi sớm.",
+      "vo_at": 0.3,
+      "sfx": [{"tag": "leaves_wind/leavesrustling08", "at": 0.0, "gain_db": -20}]
+    },
+    {
+      "id": 5,
+      "label": "Shot 05 · Gánh hàng nhỏ trên cầu gỗ",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 miniature rustic wooden footbridge crossing a side creek where tiny villagers in nón lá walk past small baskets of flowers and terracotta pots, lush fern and water hyacinth drifting beside the bridge pillars, no text, no watermark",
+      "motion": "Real AI I2V: clusters of miniature green water hyacinth float slowly past the wooden bridge pillars in the gentle current",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "water/water_river_splashing_smooth", "at": 0.0, "gain_db": -18}]
+    },
+    {
+      "id": 6,
+      "label": "Shot 06 · Chiếc xuồng hủ tiếu nhỏ nghi ngút khói",
+      "duration_s": 5.0,
+      "image_prompt": "Extreme macro vertical 9:16 close-up of a tiny river vendor sampan with a steaming miniature aluminum broth pot, tiny glass condiment jars and hanging wooden lantern, wispy morning steam rising over the calm river, no text, no watermark",
+      "motion": "Real AI I2V: delicate white steam rises softly from the tiny noodle pot while the boat rocks barely perceptibly on the water",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "water/bubbles_001_wav", "at": 0.2, "gain_db": -24}]
+    },
+    {
+      "id": 7,
+      "label": "Shot 07 · Nắng mai rọi thẳng dòng sông thu nhỏ",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 low-angle view down the miniature village river as golden morning sunbeams cut through light water mist, illuminating dozens of tiny flower and fruit boats drifting past green coconut banks, serene nostalgic mood, no text, no watermark",
+      "motion": "Real AI I2V: morning mist slowly clears across the river revealing sparkling golden reflections between the drifting miniature boats",
+      "voiceover": "Cả khúc sông quê bừng tỉnh trong nắng mai.",
+      "vo_at": 0.3,
+      "sfx": [{"tag": "water/water_river_splashing_smooth", "at": 0.0, "gain_db": -18}]
+    },
+    {
+      "id": 8,
+      "label": "Shot 08 · Bàn tay thợ ngắm trọn bến sông",
+      "duration_s": 5.0,
+      "image_prompt": "Vertical 9:16 high-angle shot inside the bright white room showing the full tabletop Vietnamese riverbank diorama with yellow cassia tree, stilt houses and floating market boats, the young Vietnamese woman in plain white t-shirt and thin glasses gently framing the table in natural window light, no text, no watermark",
+      "motion": "Real AI I2V: smooth upward reveal from the bustling tiny boats to the entire handcrafted riverbank scene sitting peacefully on the studio table",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "leaves_wind/leavesrustling08", "at": 0.0, "gain_db": -22}]
+    }
+  ]
+}

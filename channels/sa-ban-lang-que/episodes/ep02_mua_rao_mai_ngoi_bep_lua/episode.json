@@ -1,0 +1,116 @@
+{
+  "series": "Sa Bàn Làng Quê",
+  "episode_code": "ep02_mua_rao_mai_ngoi_bep_lua",
+  "slug": "ep02_mua_rao_mai_ngoi_bep_lua",
+  "channel": "sa-ban-lang-que",
+  "episode": 2,
+  "title": "Cơn Mưa Rào Chiều Quê Trên Mái Ngói Sa Bàn",
+  "cover_text": "MƯA CHIỀU TRÊN MÁI NGÓI THU NHỎ",
+  "hook": "Khi bàn tay đặt chiếc nón lá nhỏ lên hiên nhà, cơn mưa rào thật sự trút xuống ngôi làng tí hon.",
+  "voice": "phonui",
+  "tight_pacing": true,
+  "color_grade": "vivid_doc",
+  "cover_theme": "knowledge",
+  "aigc_label": false,
+  "kieu_chuyen_dong": "ai_i2v_only",
+  "music": {
+    "generator": "curiosity",
+    "gain_db": -8
+  },
+  "hashtags": [
+    "#SaBanLangQue",
+    "#MuaChieuQue",
+    "#ASMRVietnam",
+    "#LangQueThuNho",
+    "#reels"
+  ],
+  "total_duration_s": 40,
+  "shot_count": 8,
+  "language": "vi",
+  "character_ref": "character_bible.json#tho_sa_ban",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Shot 01 · Hook bàn tay đặt cụ bà & chú chó",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 photo in a bright clean white minimalist room, a young Vietnamese woman around 24 years old with dark half-up hair, thin round glasses and a plain white crew-neck t-shirt gently placing a tiny miniature elderly Vietnamese woman and a tiny yellow village dog under the wooden porch of a traditional terracotta-tiled countryside house diorama, soft overcast daylight from the window, no text, no watermark",
+      "motion": "Real AI I2V: her natural five-fingered hand places the tiny figures softly onto the porch step and pulls back, first tiny rain droplets begin tapping the tile roof",
+      "voiceover": "Trời chuyển mây đen, kịp đưa bà và cún con vào hiên.",
+      "vo_at": 0.3,
+      "sfx": [{"tag": "rain/light_rain_loop", "at": 1.5, "gain_db": -18}]
+    },
+    {
+      "id": 2,
+      "label": "Shot 02 · Hạt mưa rơi xuống ao bèo",
+      "duration_s": 5.0,
+      "image_prompt": "Extreme macro vertical 9:16 miniature diorama of a small village pond beside the house covered with tiny green duckweed and two terracotta water jars catching rainwater off the thatched eave, glistening wet moss and pebbles, soft moody daylight, no text, no watermark",
+      "motion": "Real AI I2V: steady fine raindrops strike the pond surface creating dozens of tiny concentric rings while water trickles off the roof eaves into the clay jar",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "rain/forest_rain_loop", "at": 0.0, "gain_db": -16}]
+    },
+    {
+      "id": 3,
+      "label": "Shot 03 · Mái ngói ẩm ướt & rêu phong",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 close-up of weathered miniature terracotta roof tiles glistening wet in the rain with green moss patches, bamboo gutter draining clear rainwater, warm amber glow peeking through the wooden lattice window below, no text, no watermark",
+      "motion": "Real AI I2V: rainwater streams smoothly down the tiny terracotta roof grooves and drips in steady rhythmic beads from the eaves",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "rain/heavy_rain_over_metal_roof", "at": 0.0, "gain_db": -20}]
+    },
+    {
+      "id": 4,
+      "label": "Shot 04 · Bếp củi nhỏ hồng lửa dưới mái hiên",
+      "duration_s": 5.0,
+      "image_prompt": "Extreme macro vertical 9:16 looking inside the open miniature rural kitchen porch, tiny glowing orange firewood embers under a small soot-blackened clay pot, miniature bamboo stool and clay teapot nearby while rain falls outside the courtyard, cozy warm vs cool contrast, no text, no watermark",
+      "motion": "Real AI I2V: tiny orange embers flicker warmly beneath the clay pot while faint steam rises from the lid and rain falls steadily beyond the porch",
+      "voiceover": "Ngoài hiên mưa rào, trong bếp hồng ánh lửa ấm.",
+      "vo_at": 0.4,
+      "sfx": [
+        {"tag": "fire_lamp/campfire_crackles", "at": 0.0, "gain_db": -18},
+        {"tag": "rain/light_rain_loop", "at": 0.0, "gain_db": -22}
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Shot 05 · Lũy tre nghiêng trong gió mưa",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 miniature green bamboo grove beside a wet muddy village path and small wooden shrine, rain droplets hanging on slender bamboo leaves, misty atmospheric miniature depth, no text, no watermark",
+      "motion": "Real AI I2V: slender miniature bamboo stalks bend gently in the rain breeze shaking fine droplets off their leaves",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "leaves_wind/leavesrustling08", "at": 0.0, "gain_db": -18}]
+    },
+    {
+      "id": 6,
+      "label": "Shot 06 · Con đường đất nhỏ sau cơn mưa",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 of the wet red-brown dirt village road with tiny puddles reflecting the clearing evening sky, a miniature water buffalo standing calmly under a giant banyan tree near the village gate, fresh green grass, no text, no watermark",
+      "motion": "Real AI I2V: rain slows to a light drizzle, the last drops ripple in the tiny mud puddle while the banyan leaves glisten",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "rain/light_rain_loop", "at": 0.0, "gain_db": -22}]
+    },
+    {
+      "id": 7,
+      "label": "Shot 07 · Mưa tạnh, khói lam chiều bay lên",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 miniature Vietnamese hamlet at dusk right after rain, soft golden sunbeam breaking through onto wet roofs, thin pale blue smoke curling gently from the kitchen roof into cool evening air, peaceful atmosphere, no text, no watermark",
+      "motion": "Real AI I2V: soft evening sunbeams warm the wet tiles while blue-white kitchen smoke drifts upward and tiny crickets begin to stir",
+      "voiceover": "Mưa vừa tạnh, mùi đất ẩm quyện khói lam chiều.",
+      "vo_at": 0.3,
+      "sfx": [{"tag": "night_creatures/crickets_and_insects_in_the_wild_ambience", "at": 0.0, "gain_db": -20}]
+    },
+    {
+      "id": 8,
+      "label": "Shot 08 · Toàn cảnh sa bàn ướt mưa trên bàn",
+      "duration_s": 5.0,
+      "image_prompt": "Vertical 9:16 wider tabletop view inside the bright white room, showing the glistening wet miniature Vietnamese village diorama on the wooden table with the creator in plain white t-shirt and thin glasses gently wiping a tiny drop off the table edge, natural daylight, no text, no watermark",
+      "motion": "Real AI I2V: camera pulls back smoothly across the glistening miniature roofs and pond while the creator's hand rests gently at the edge of the table",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "night_creatures/crickets_and_insects_in_the_wild_ambience", "at": 0.0, "gain_db": -24}]
+    }
+  ]
+}

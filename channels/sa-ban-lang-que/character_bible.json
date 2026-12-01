@@ -1,0 +1,24 @@
+{
+  "channel": "sa-ban-lang-que",
+  "version": "1.0",
+  "visual_dna": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "style": "Hyper-realistic tabletop miniature diorama in a bright sunlit Vietnamese home studio, macro tilt-shift depth of field, natural window daylight, authentic handmade craft feel, zero CGI plastic look",
+    "negative_prompt": "text, watermark, logo, AIGC label, Chinese pagoda, hanfu, red Chinese lanterns, anime, cartoon, 3d render plastic texture, distorted fingers, six fingers, extra limbs, dark horror lighting"
+  },
+  "cast": [
+    {
+      "id": "tho_sa_ban",
+      "name": "Cô thợ sa bàn",
+      "role": "Người tạo và tương tác với thế giới thu nhỏ (xuất hiện ở cảnh 1–2 và cảnh kết)",
+      "appearance_lock": "Young Vietnamese woman around 24 years old, dark hair tied back in a neat half-up ponytail, thin-framed round glasses, plain white crew-neck cotton t-shirt, calm focused expression, leaning over a large wooden worktable in a clean bright white minimalist room with soft natural window daylight from the side/back.",
+      "hand_lock": "Natural slender Vietnamese female hand with five well-proportioned fingers, clean bare nails, gently pinching or placing tiny 1:50 miniature figurines onto the damp soil or grass of the diorama."
+    }
+  ],
+  "environment_lock": {
+    "architecture": "Traditional Northern/Southern Vietnamese countryside houses with terracotta tile roofs or weathered thatch roofs, low brick walls, bamboo fences, small wooden/bamboo bridges over winding streams.",
+    "nature_props": "Golden ripe rice paddies with muddy embankments, lush green bamboo clumps, ancient banyan tree or bright yellow cassia (hoàng yến) tree, realistic rippling stream water, tiny ceramic water jars, straw haystacks.",
+    "miniature_life": "Tiny water buffaloes wading or grazing, flocks of white ducks paddling, miniature wooden sampan boats, tiny Vietnamese farmers in conical hats (nón lá) and brown/dark bà ba clothes."
+  }
+}

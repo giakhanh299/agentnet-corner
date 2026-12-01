@@ -5,20 +5,92 @@
   "nhanh": "feat/kenh-sa-ban-lang-que",
   "tab_so_chung": "K_SA_BAN_LANG_QUE",
   "ngay_tao": "2026-12-01",
+  "kenh_mau": {
+    "ten": "Mimi ngủ quên",
+    "link": "https://www.facebook.com/share/r/18yTeAToqb/?mibextid=wwXIfr",
+    "ghi_nhan": "Ảnh chụp tab Reels đạt 42,4T / 10,1T / 3,9T / 570K / 287K lượt xem"
+  },
   "fanpage": "",
   "thu_muc_fb_cho_duyet": "",
   "dinh_dang": {
     "kho": "1080x1920",
-    "do_dai_s": 60,
-    "so_shot": 11,
-    "giong": "",
+    "do_dai_s": 40,
+    "so_shot": 8,
+    "giong": "phonui",
     "mau": "vivid_doc",
     "nhac": "curiosity",
-    "aigc_label": false
+    "aigc_label": false,
+    "kieu_chuyen_dong": "ai_i2v_only"
   },
-  "lich_dang": ["06:00", "09:00", "14:00", "16:00", "19:00"],
-  "so_bai_moi_ngay": 5,
+  "lich_dang": ["06:30", "11:30", "17:30", "20:30"],
+  "so_bai_moi_ngay": 4,
   "kho_toi_thieu_ngay": 7,
-  "hashtag_co_dinh": [],
-  "nhan_vien": {}
+  "hashtag_co_dinh": [
+    "#SaBanLangQue",
+    "#LangQueThuNho",
+    "#MiniatureVietnam",
+    "#ChuaLanh",
+    "#reels"
+  ],
+  "phong_ban": {
+    "1_ban_giam_doc": {
+      "bot_duyet": "@Box_man1_bot",
+      "quy_tac": "Chỉ đăng khi chủ page bấm Duyệt (L012/L056)"
+    },
+    "2_theo_doi": {
+      "nguong_kho_toi_thieu": 28,
+      "muc_tieu_ngay": 4
+    },
+    "3_rd": {
+      "ma_ung_vien": "NC-MIMI-01",
+      "ho_so": "channels/sa-ban-lang-que/NGHIEN_CUU.md"
+    },
+    "3_qc": {
+      "nguong_diem": 80,
+      "yeu_cau": "Khóa mặt thợ làm sa bàn, tay 5 ngón, không zoompan giả, không chữ rác, đúng chất Việt"
+    },
+    "4_xuong": {
+      "vong": ["minh", "tue", "my", "phat", "man"],
+      "character_bible": "channels/sa-ban-lang-que/character_bible.json"
+    },
+    "5_kho_may_moc": {
+      "sfx": ["water", "rain", "leaves_wind", "night_creatures", "footsteps"],
+      "music_generator": "curiosity",
+      "voice": "phonui"
+    }
+  },
+  "nhan_vien": {
+    "minh": {
+      "nhiem_vu": [
+        "Đọc sổ K_SA_BAN_LANG_QUE 7 ngày gần nhất, kiểm tra kho bài chờ (cần >= 28 bài cho 7 ngày).",
+        "Kiểm tra danh sách bối cảnh đã làm để không trùng lặp (ruộng lúa, bến sông, chợ quê, nhà ngói, mưa chiều, đêm trăng...).",
+        "Giao chỉ tiêu 4 bài/ngày cho Tuệ, Mỹ, Phát, Mẫn."
+      ]
+    },
+    "tue": {
+      "nhiem_vu": [
+        "Soi trend sa bàn thu nhỏ, làng quê Việt Nam, ASMR chữa lành trên FB Reels / TikTok / Shorts (theo chuẩn kênh mẫu Mimi ngủ quên).",
+        "Ghi lại 5 ý tưởng bối cảnh mới kèm chi tiết 'bàn tay khổng lồ' tương tác ở 3 giây đầu (thả vịt, đặt con trâu, che mái lá, đặt thuyền hoa...)."
+      ]
+    },
+    "my": {
+      "nhiem_vu": [
+        "Viết episode.json 8 cảnh (40s) theo đúng character_bible.json (thợ nữ áo thun trắng kính mảnh trong phòng sáng + sa bàn làng quê Việt).",
+        "Cảnh 1-2 bắt buộc có bàn tay người thật tương tác vào sa bàn sống; cảnh 3-8 zoom vào đời sống bên trong sa bàn.",
+        "Gắn SFX thiên nhiên từ assets/sfx/ (nước, mưa, gió lá, dế đêm) và giữ lời dẫn mộc <= 12 chữ/cảnh hoặc để trống cho cảnh ASMR thuần."
+      ]
+    },
+    "phat": {
+      "nhiem_vu": [
+        "Soát video đã dựng qua bridges/qc_engine.py và auto99/qc_verify.py (khổ 1080x1920, -15 LUFS, không khung đen/zoompan giả).",
+        "Gửi Telegram cho chủ page duyệt 1 chạm (Duyệt / Đổi khung / Tạo lại). Tuyệt đối KHÔNG tự đăng khi chưa được duyệt."
+      ]
+    },
+    "man": {
+      "nhiem_vu": [
+        "Kéo số liệu 24-48h của từng tập sa bàn (tỉ lệ giữ chân 3s đầu của cảnh bàn tay, lượt xem, chia sẻ).",
+        "Chấm điểm, rút ra 1-3 luật mới vào channels/sa-ban-lang-que/luat.md và tab K_SA_BAN_LANG_QUE."
+      ]
+    }
+  }
 }

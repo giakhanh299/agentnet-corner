@@ -1,0 +1,113 @@
+{
+  "series": "Sa Bàn Làng Quê",
+  "episode_code": "ep01_chieu_tha_dan_vit_dong_que",
+  "slug": "ep01_chieu_tha_dan_vit_dong_que",
+  "channel": "sa-ban-lang-que",
+  "episode": 1,
+  "title": "Chiều Thả Đàn Vịt Xuống Mương Lúa Chín Trên Bàn Sa Bàn",
+  "cover_text": "THẢ ĐÀN VỊT VÀO LÀNG QUÊ THU NHỎ",
+  "hook": "Khoảnh khắc bàn tay nhẹ nhàng thả chú vịt con cuối cùng xuống dòng mương nhỏ giữa cánh đồng lúa chín thu nhỏ.",
+  "voice": "phonui",
+  "tight_pacing": true,
+  "color_grade": "vivid_doc",
+  "cover_theme": "knowledge",
+  "aigc_label": false,
+  "kieu_chuyen_dong": "ai_i2v_only",
+  "music": {
+    "generator": "curiosity",
+    "gain_db": -6
+  },
+  "hashtags": [
+    "#SaBanLangQue",
+    "#LangQueThuNho",
+    "#MiniatureVietnam",
+    "#ChuaLanh",
+    "#reels"
+  ],
+  "total_duration_s": 40,
+  "shot_count": 8,
+  "language": "vi",
+  "character_ref": "character_bible.json#tho_sa_ban",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Shot 01 · Hook bàn tay",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 photo in a bright sunlit white minimalist room, a young Vietnamese woman around 24 years old with dark half-up hair, thin round glasses and a plain white crew-neck t-shirt leaning over a large wooden table, her slender natural five-fingered hand delicately placing a tiny miniature white duckling into a realistic miniature countryside canal beside golden rice paddies and bamboo clumps, soft natural window daylight, tilt-shift depth of field, no text, no watermark",
+      "motion": "Real AI I2V: her hand lowers smoothly to release the tiny white duck onto the glistening water, gentle ripples spread outward while tiny rice stalks sway in the breeze",
+      "voiceover": "Chiều quê bắt đầu từ một chú vịt con trên mặt mương.",
+      "vo_at": 0.3,
+      "sfx": [{"tag": "water/water_splash_in_lake_05_wav", "at": 1.2, "gain_db": -16}]
+    },
+    {
+      "id": 2,
+      "label": "Shot 02 · Nhìn từ góc xưởng",
+      "duration_s": 5.0,
+      "image_prompt": "Vertical 9:16 medium shot from across the white studio table, the same young Vietnamese woman in plain white t-shirt and thin glasses carefully adjusting miniature clay mud embankments along a winding countryside stream surrounded by lush green rice fields and a thatched bamboo hut on the tabletop diorama, soft window light, hyper-realistic craft texture, no text, no watermark",
+      "motion": "Real AI I2V: she leans slightly and taps the tiny embankment lightly with her fingertip, water in the miniature canal flows gently downstream past miniature reeds",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "water/water_river_splashing_smooth", "at": 0.0, "gain_db": -18}]
+    },
+    {
+      "id": 3,
+      "label": "Shot 03 · Đàn vịt bơi theo bờ lúa",
+      "duration_s": 5.0,
+      "image_prompt": "Extreme macro vertical 9:16 diorama photography inside the Vietnamese countryside miniature, a flock of tiny white ducks paddling in a line along a narrow winding stream bordered by golden ripe rice paddies and muddy footpath, warm afternoon sunlight, natural water reflections, tilt-shift bokeh, no text, no watermark",
+      "motion": "Real AI I2V: tiny white ducks paddle forward creating soft V-shaped ripples on the water surface as golden rice ears sway gently",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "water/water_river_splashing_smooth", "at": 0.0, "gain_db": -16}]
+    },
+    {
+      "id": 4,
+      "label": "Shot 04 · Người chăn vịt đầu bờ",
+      "duration_s": 5.0,
+      "image_prompt": "Extreme macro vertical 9:16 tabletop diorama view of a tiny Vietnamese farmer wearing a conical hat (nón lá) and dark brown bà ba clothes holding a thin bamboo pole on a muddy dike beside two grazing miniature water buffaloes and rice stalks, warm golden hour glow, no text, no watermark",
+      "motion": "Real AI I2V: the miniature farmer slightly raises the bamboo pole guiding the flock while a water buffalo flicks its tail and chews slowly",
+      "voiceover": "Nắng chiều trải vàng trên từng ngọn lúa uốn cong.",
+      "vo_at": 0.3,
+      "sfx": [{"tag": "leaves_wind/leavesrustling08", "at": 0.0, "gain_db": -22}]
+    },
+    {
+      "id": 5,
+      "label": "Shot 05 · Căn nhà mái ngói bên lũy tre",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 miniature Vietnamese village house with weathered terracotta tile roof, bamboo fence, tiny ceramic water jar in the courtyard, and a tall green bamboo grove behind it, thin wisp of white cooking smoke rising from the small kitchen eaves, golden sunlight filtering through bamboo leaves, no text, no watermark",
+      "motion": "Real AI I2V: thin white smoke drifts lazily upward from the kitchen roof while bamboo leaves rustle softly in the afternoon breeze",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "leaves_wind/leavesrustling08", "at": 0.0, "gain_db": -20}]
+    },
+    {
+      "id": 6,
+      "label": "Shot 06 · Cầu khỉ bắc qua mương",
+      "duration_s": 5.0,
+      "image_prompt": "Close-up macro vertical 9:16 of a tiny handcrafted bamboo footbridge arching over the miniature village canal, clear shallow water flowing over mossy pebbles below, tiny lotus pads and wild grass along the banks, soft sunlight sparkle on water, no text, no watermark",
+      "motion": "Real AI I2V: sunlight shimmers on the flowing canal water under the bamboo bridge while tiny dragonflies hover briefly",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "water/water_river_splashing_smooth", "at": 0.0, "gain_db": -18}]
+    },
+    {
+      "id": 7,
+      "label": "Shot 07 · Chạng vạng ấm đèn dầu",
+      "duration_s": 5.0,
+      "image_prompt": "Macro vertical 9:16 miniature countryside diorama as warm golden dusk settles, tiny warm amber oil-lamp glow shining from inside the terracotta-roofed village house onto the courtyard, silhouettes of two water buffaloes resting near a straw haystack, serene nostalgic atmosphere, no text, no watermark",
+      "motion": "Real AI I2V: the warm miniature lamp flickers gently inside the doorway while evening mist begins to drift lightly across the rice field",
+      "voiceover": "Hoàng hôn buông xuống, góc quê nhỏ lên đèn.",
+      "vo_at": 0.4,
+      "sfx": [{"tag": "night_creatures/crickets_and_insects_in_the_wild_ambience", "at": 0.0, "gain_db": -22}]
+    },
+    {
+      "id": 8,
+      "label": "Shot 08 · Toàn cảnh sa bàn hoàn thiện",
+      "duration_s": 5.0,
+      "image_prompt": "Vertical 9:16 high-angle tabletop overview inside the bright white room showing the full completed Vietnamese countryside miniature diorama with golden rice paddies, winding canal, tile-roof house, banyan tree and bamboo grove, the young Vietnamese woman in plain white t-shirt and thin glasses standing softly out of focus in the background admiring her finished work, no text, no watermark",
+      "motion": "Real AI I2V: gentle pullback revealing the entire living miniature village glowing softly on the wooden table as the creator smiles slightly in the background",
+      "voiceover": "",
+      "vo_at": 0.0,
+      "sfx": [{"tag": "night_creatures/crickets_and_insects_in_the_wild_ambience", "at": 0.0, "gain_db": -24}]
+    }
+  ]
+}
