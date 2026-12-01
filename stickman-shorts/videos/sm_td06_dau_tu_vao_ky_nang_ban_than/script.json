@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td06_dau_tu_vao_ky_nang_ban_than",
+  "title": "Khoản Đầu Tư Sinh Lời Cao Nhất",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td06_dau_tu_vao_ky_nang_ban_than",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "ĐẦU TƯ VÀO ĐÂU?",
+      "spoken": "Bạn có bao giờ tự hỏi khoản đầu tư nào vẫn ở lại với mình khi tiền trong ví đã hết? Kỹ năng trong đầu, không ai có thể lấy mất.",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "KỸ NĂNG Ở LẠI VỚI BẠN",
+      "spoken": "Đầu tư vào mình, lời cao nhất chẳng cần vốn. Một giờ học mỗi ngày, một năm sau khác hẳn. Sách mở thế giới, kỹ năng mở ra tương lai.",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "HỌC VÀ THỰC HÀNH",
+      "spoken": "Học nấu ăn ngon, học nói hay, học quản tiền. Tiền mất kiếm lại được, tri thức mất khó tìm. Đầu tư sức khỏe, là đầu tư dài hạn nhất.",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "DÀNH THỜI GIAN CHO MÌNH",
+      "spoken": "Mỗi kỹ năng mới, là một cánh cửa mới mở. Học từ người giỏi, đi nhanh hơn tự mò mẫm. Đừng tiếc tiền học, tiếc nhất là đứng yên chỗ.",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "TÍCH LŨY NĂNG LỰC",
+      "spoken": "Đầu tư vào mình, lời theo ta suốt cả đời.",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "8cb157db1dd3e786097e3b5f514a2a5c7efa55ec82104e6aeb89d67327561115"
+}

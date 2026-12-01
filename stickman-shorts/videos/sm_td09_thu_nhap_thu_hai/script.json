@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td09_thu_nhap_thu_hai",
+  "title": "Đừng Đứng Trên Một Chân Thu Nhập",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td09_thu_nhap_thu_hai",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "NẾU CHỈ CÓ MỘT NGUỒN THU?",
+      "spoken": "Bạn có bao giờ tự hỏi chuyện gì xảy ra nếu nguồn thu nhập duy nhất của mình dừng lại? Kỹ năng phụ từ một giờ rảnh mỗi tối thôi.",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "CHUẨN BỊ THÊM LỰA CHỌN",
+      "spoken": "Đứng một chân thu nhập, ngã lúc nào chẳng hay. Lương chính là nền, thu nhập phụ là mái che. Một giờ rảnh mỗi tối, đủ học kỹ năng mới.",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "BẮT ĐẦU TỪ KỸ NĂNG",
+      "spoken": "Bán hàng, viết lách, dạy học đều bắt đầu nhỏ. Đừng bỏ việc vội, hãy thử phụ trước rồi tính. Thu nhập thứ hai nhỏ, nhưng an tâm rất lớn.",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "TẬN DỤNG GIỜ RẢNH",
+      "spoken": "Mỗi tối một giờ, một năm thành chuyên gia nhỏ. Hai nguồn thu nhập, biến cố cũng chẳng làm khó. Kiên trì từng ngày, kỹ năng phụ thành thu nhập.",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "ĐI TỪNG BƯỚC VỮNG VÀNG",
+      "spoken": "Hai nguồn thu nhập, đời vững vàng hơn mỗi ngày.",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "12e14099a517bf920a6394f9f11f38b4ae42341c2448732eee7e867f670679f5"
+}

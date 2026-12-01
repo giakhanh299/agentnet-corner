@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td07_dung_vay_de_khoe_me",
+  "title": "Đừng Vay Nợ Chỉ Để Chứng Minh Với Người Ngoài",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td07_dung_vay_de_khoe_me",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "VAY VÌ AI?",
+      "spoken": "Bạn có bao giờ tự hỏi mình đang vay vì nhu cầu thật hay vì ánh nhìn của người khác? Sống vừa vặn với mình, nhẹ đầu hơn chạy theo ánh nhìn thiên hạ.",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "ÁNH NHÌN CỦA NGƯỜI NGOÀI",
+      "spoken": "Đừng vay nợ chỉ để chứng minh với người ngoài Xe mới bóng loáng, lòng lại nặng thêm mỗi tháng Người ngoài chỉ nhìn thoáng qua, ta trả nợ thật",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "NGƯỜI TRẢ NỢ LÀ MÌNH",
+      "spoken": "Vay để khoe là gánh nặng, càng khoe càng mệt Sống vừa túi tiền, ngủ ngon hơn sống phô trương Tiền vay không phải tiền mình, khoe xong vẫn trả",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "SỐNG VỪA TÚI TIỀN",
+      "spoken": "Bình an bắt đầu từ lời từ chối đúng lúc Đừng để ánh nhìn thiên hạ quyết định ví mình Vừa vặn hôm nay, tự do hơn cho ngày mai",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "BÌNH AN HƠN PHÔ TRƯƠNG",
+      "spoken": "Đừng vay để khoe, hãy sống vừa vặn nhẹ đầu",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "138d22f289e76546ba1ce13edd8dd2402b42a23a1e383993a8c5a40d324f8a85"
+}

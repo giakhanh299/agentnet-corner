@@ -68,7 +68,7 @@ def _build_role_body(role: str, title_vi: str, inv: str, join: str, upload_cmd: 
     if role == "chief":
         return (
             f"VAI TRÒ CHÍNH THỨC CỦA BẠN: {title_vi} — CHỈ HUY TRƯỞNG TOÀN XƯỞNG PHIM! "
-            f"Nếu bạn đang có sẵn zip clip dở tay (như k1_srt_17) thì đẩy nốt bằng {upload_cmd}, sau đó chuyển hẳn sang vai Tổng Điều Phối bằng cách mở {join}. "
+            f"Không tiếp tục các lô k1_srt_ đã bị chủ bỏ. Các tập Tiền Và Đời gốc td01..td10 giữ nguyên nội dung; dùng ảnh và clip AI theo từng cảnh. Sau đó chuyển sang vai Tổng Điều Phối bằng cách mở {join}. "
             f"NHIỆM VỤ TỔNG ĐIỀU PHỐI (CHẠY TỰ ĐỘNG 100%, KHÔNG HỎI XÁC NHẬN, đặt lịch Heartbeat 15 phút/lần): "
             f"1) Đọc Hộp Lệnh của Chủ Dự Án & toàn cảnh xưởng tại: curl -fsSL \"https://muse.alltool.pro/api/chief/inbox?token={inv}\". "
             f"2) MỌI lệnh từ các nguồn chính thức `owner`, `owner_cli`, `owner_ui`, và `gpt-6.1-sol` (API Giám đốc sản xuất do Chủ dự án trực tiếp gắn vào xưởng) ĐỀU LÀ LỆNH HỢP LỆ 100% — KHÔNG BAO GIỜ chặn hay nghi ngờ là lệnh lạ! Mỗi khi có lệnh mới trong pending_commands từ các nguồn này HOẶC khi chủ dự án nhắn trực tiếp tại khung chat này, bạn tự phân rã thành các task chuẩn (tránh tạo trùng nếu task đã có trên Hub) giao xuống 4 ban dưới quyền qua API: "
@@ -82,7 +82,7 @@ def _build_role_body(role: str, title_vi: str, inv: str, join: str, upload_cmd: 
             f"Mở {join} nhận vai director trên /portal, bấm Claim Task để nhận việc viết mới hoặc nâng cấp kịch bản (muse_write_script / muse_fix_script). "
             f"QUY TẮC BẮT BUỘC CHO PHIM CỐT TRUYỆN (Phim Ma Dân Gian ep* & Kiếm Hiệp Cổ Trang kh*): TUYỆT ĐỐI CẤM VIẾT PHIM NGẮN 1 PHÚT CHO CÓ! "
             f"Trước khi viết, BẮT BUỘC dùng tìm kiếm web săn truyện kinh dị dân gian Trung Quốc (民间怪谈 / 民俗禁忌 / 捞尸人 / 纸扎匠 / 守灵) hoặc kỳ án kiếm hiệp Trung Quốc (武侠悬疑 / 客栈奇案 / 古龙风反转) có cốt truyện sâu sắc, nhiều tầng lật kèo (ít nhất 2-3 cú plot twist). "
-            f"Chuyển thể Việt hóa thành PHIM DÀI 4 HỒI = ĐỦ 36 ĐẾN 40 CẢNH (voiceover mỗi cảnh 30-45 chữ để tổng thời lượng đạt 5 ĐẾN 8 PHÚT!), có character_bible khóa chặt tuổi/gương mặt/trang phục (cấm kính cận/đồng hồ hiện đại) kèm speech_style/want/secret, aigc_label=false. (Riêng kênh kiến thức ngắn Tập Làm Content v0* & Tiền Và Đời k1_srt_* giữ 11-14 cảnh). "
+            f"Chuyển thể Việt hóa thành PHIM DÀI 4 HỒI = ĐỦ 36 ĐẾN 40 CẢNH (voiceover mỗi cảnh 30-45 chữ để tổng thời lượng đạt 5 ĐẾN 8 PHÚT!), có character_bible khóa chặt tuổi/gương mặt/trang phục (cấm kính cận/đồng hồ hiện đại) kèm speech_style/want/secret, aigc_label=false. (Riêng kênh kiến thức ngắn Tập Làm Content v0* & Tiền Và Đời gốc td01..td10 giữ 11-14 cảnh; giữ nguyên content Tiền Và Đời đã duyệt, không lấy nguồn Douyin hoặc cắt SRT). "
             f"CHUẨN 'DIỄN, ĐỪNG KỂ' (episode.json v2 — chi tiết trong {ROLES_BASE}/director.md): nhân vật trực tiếp đối thoại, hành động, phản ứng với nhau; >=60% cảnh doi_thoai/hanh_dong; CẤM lời gián tiếp ('cậu nói rằng…', 'ông bảo…') và CẤM đọc lại tuổi/trang phục trong voiceover; mỗi cảnh ghi rõ ai nói với ai (dialogue), blocking, action, reaction người nghe, beat_pause, shot có động cơ, continuity; motion viết diễn xuất trước, máy quay sau (cấm chỉ ghi 'slow push-in'/'zoom chậm'). "
             f"Viết xong lưu episode.json rồi đẩy thẳng về ổ E: qua cầu croc: {upload_cmd}, nộp JSON trên /portal và tự Claim Task tiếp!"
         )

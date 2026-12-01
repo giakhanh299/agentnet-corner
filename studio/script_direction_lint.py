@@ -26,7 +26,7 @@ MAX_NARRATION_RATIO = 0.30
 SERIES_MIN_ACTED_RATIO = 0.75
 SERIES_MAX_NARRATION_RATIO = 0.20
 SERIES_MIN_SCENES = 12
-SERIES_MAX_SCENES = 22
+SERIES_MAX_SCENES = 28
 MAX_LINE_WORDS = 20
 SHOT_KEYS = ("size", "angle", "subject", "purpose", "move")
 
@@ -235,7 +235,9 @@ def lint_episode(spec: dict) -> dict:
     reported_scenes: list[int] = []
     age_dump_scenes: list[int] = []
     confront_by_act: dict[int, int] = {}
+    last_dlg_speaker: dict[int, str] = {}
     acts_seen: set[int] = set()
+    is_native_voice_profile = str(spec.get("production_profile") or "").strip() == "thoai_truc_tiep_da_vai"
 
     for idx, sc in enumerate(scenes, 1):
         sid = int(sc.get("id") or idx)
@@ -331,8 +333,17 @@ def lint_episode(spec: dict) -> dict:
             rx = sc.get("reaction")
             if not (isinstance(rx, dict) and str(rx.get("what") or "").strip()) and not (isinstance(rx, str) and rx.strip()):
                 add(MAJOR, "REACTION_MISSING", "Cảnh thoại thiếu reaction của người nghe", sid)
-            if len({s for s in speakers if s}) >= 2:
+            clean_speakers = {s for s in speakers if s}
+            if len(clean_speakers) >= 2:
                 confront_by_act[act] = confront_by_act.get(act, 0) + 1
+                if is_native_voice_profile:
+                    add(MAJOR, "MULTI_SPEAKER_CLIP", "Mỗi clip thoại trực tiếp chỉ được 1 người nói (<=12 chữ) để giọng AI rõ", sid)
+            elif len(clean_speakers) == 1:
+                sp_only = next(iter(clean_speakers))
+                prev_sp = last_dlg_speaker.get(act)
+                if prev_sp and prev_sp != sp_only:
+                    confront_by_act[act] = confront_by_act.get(act, 0) + 1
+                last_dlg_speaker[act] = sp_only
 
     if n:
         acted_ratio = (type_counts["doi_thoai"] + type_counts["hanh_dong"]) / n

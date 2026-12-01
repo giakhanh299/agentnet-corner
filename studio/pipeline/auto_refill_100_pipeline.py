@@ -211,7 +211,7 @@ def discover_all_local_specs() -> dict[str, tuple[str, Path, dict]]:
     scan_roots: list[tuple[str, Path]] = [
         ("phim-ma-dan-gian", pm.REPO_MA / "phim-ma-dan-gian"),
         ("kiem-hiep-co-trang", pm.REPO_MA / "kiem-hiep-co-trang"),
-        ("tien-va-doi-srt", pm.REPO_MA / "tien-va-doi-srt"),
+        ("tien-va-doi", pm.REPO_MA / "tien-va-doi"),
         ("tap-lam-content", pm.REPO_K08),
     ]
     for ch_key, root in scan_roots:

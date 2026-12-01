@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td04_lai_kep_ky_quan_thu_tam",
+  "title": "Sức Mạnh Của Tích Lũy Đều Đặn",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td04_lai_kep_ky_quan_thu_tam",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "MỘT KHOẢN NHỎ THÌ SAO?",
+      "spoken": "Bạn có bao giờ tự hỏi một khoản nhỏ để dành đều đặn có thể thay đổi điều gì? Để dành mỗi tuần, mười năm sau lớn cỡ nào?",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "ĐỀU ĐẶN THEO THỜI GIAN",
+      "spoken": "Bí quyết không nằm ở số tiền lớn ban đầu. Bí quyết nằm ở đều đặn mỗi tuần. Tiền nhỏ gom lại, lúc nào cũng thành khoản lớn.",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "TÍCH LŨY TỪ VIỆC NHỎ",
+      "spoken": "Lãi kép giúp tiền sinh thêm tiền mỗi năm. Năm đầu ít, năm sau nhiều hơn năm trước. Người giàu không phải người kiếm nhiều nhất.",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "GIỮ THÓI QUEN",
+      "spoken": "Người giàu là người giữ tiền đều đặn nhất. Bắt đầu hôm nay, dù chỉ một khoản rất nhỏ. Mười năm sau, bạn sẽ cảm ơn mình hôm nay.",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "KIÊN NHẪN VỚI KẾ HOẠCH",
+      "spoken": "Tuần này bạn để dành được bao nhiêu?",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "ae766aa98315f9ea385d4061cc1aa34c7cdc08c62ee84f4da2aa7e87ab5c581b"
+}

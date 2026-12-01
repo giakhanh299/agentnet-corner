@@ -5,6 +5,7 @@
 - Với bộ ảnh (01_muse_images), tự đồng bộ bản .jpg nhẹ (~180KB) lên /var/lib/agentnet-media/<slug>/ để Muse làm bước tạo video sau đó có link ảnh đầu vào; còn file video .mp4 nặng đi thẳng 100% về ổ E: không tốn 1 byte ổ cứng VPS!
 """
 from __future__ import annotations
+import csv
 
 import concurrent.futures
 import json
@@ -69,8 +70,8 @@ def _canonical_channel(slug: str, fallback: str) -> str:
         return "kiem-hiep-co-trang"
     if low.startswith("ep"):
         return "phim-ma-dan-gian"
-    if low.startswith("k1_"):
-        return "tien-va-doi-srt"
+    if low.startswith("td") and re.match(r"^td\d{2}_", low):
+        return "tien-va-doi"
     if low.startswith("v0"):
         return "tap-lam-content"
     return fallback
@@ -107,6 +108,9 @@ def _mirror_files_to_vps(remote_subdir: str, files: list[Path]) -> None:
 
 
 def ingest_received_files(slug: str, src_dir: Path) -> tuple[int, int]:
+    if slug.startswith("k1_srt_"):
+        log(f"RETIRED_SRT_IGNORED slug={slug}")
+        return 0, 0
     found = pm.find_spec(slug)
     ch_key = _canonical_channel(slug, found[0] if found else "misc")
     ep_dir = MEDIA_ROOT / ch_key / slug
@@ -146,10 +150,13 @@ def ingest_received_files(slug: str, src_dir: Path) -> tuple[int, int]:
                 log(f"WARN ingest series_bible.json for {slug}: {e}")
             continue
         if low == "episode.json":
+            if re.fullmatch(r"td\d{2}_[a-z0-9_]+", slug):
+                log(f"ORIGINAL_SCRIPT_PRESERVED slug={slug}: receive media only")
+                continue
             try:
                 spec_obj = json.loads(f.read_text(encoding="utf-8"))
                 ch_hint = _canonical_channel(slug, str(spec_obj.get("channel") or ch_key))
-                if ch_hint in ("phim-tam-linh-doi-thuc", "phim-ma-dan-gian", "kiem-hiep-co-trang", "tien-va-doi-srt", "tap-lam-content"):
+                if ch_hint in ("phim-tam-linh-doi-thuc", "phim-ma-dan-gian", "kiem-hiep-co-trang", "tien-va-doi", "tap-lam-content"):
                     ch_key = ch_hint
                     ep_dir = MEDIA_ROOT / ch_key / slug
                     ep_dir.mkdir(parents=True, exist_ok=True)
@@ -257,8 +264,9 @@ def handle_offer(offer: dict, token: str) -> None:
 def pid_alive(pid: int) -> bool:
     if pid <= 0:
         return False
-    out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True)
-    return str(pid) in out.stdout
+    out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"], capture_output=True, text=True)
+    return any(len(row) > 1 and row[1].strip() == str(pid)
+               for row in csv.reader(out.stdout.splitlines()))
 
 
 def main() -> int:

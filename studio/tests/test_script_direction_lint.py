@@ -221,6 +221,47 @@ class ScriptDirectionLintTests(unittest.TestCase):
         self.assertIn("DUPLICATE_SCENE_BEAT", codes)
         self.assertIn("SCENE_ORDER_CORRUPT", codes)
 
+    def test_shot_reverse_shot_single_speaker_per_clip_passes(self):
+        ep = good_episode()
+        ep["channel"] = "phim-tam-linh-doi-thuc"
+        ep["format"] = "series_doi_thuc"
+        ep["production_profile"] = "thoai_truc_tiep_da_vai"
+        ep["cliffhanger"] = "Cánh cửa bật mở."
+        ep["character_bible"] = {"characters": [
+            {"id": "minh_thu", "name": "Minh Thư", "cast_ref": "00_cast_sheets/cast_minh_thu.jpg", "speech_style": "ngắn", "want": "che giấu", "secret": "chìa khóa"},
+            {"id": "lam_khanh", "name": "Lâm Khánh", "cast_ref": "00_cast_sheets/cast_lam_khanh.jpg", "speech_style": "thẳng", "want": "tìm sự thật", "secret": "bằng chứng"},
+        ]}
+        ep["scenes"][0]["scene_type"] = "hanh_dong"
+        ep["scenes"][0]["beat"] = "Lâm Khánh đẩy cửa bước vào hành lang tối."
+        ep["scenes"][0]["blocking"] = "Lâm Khánh đứng trước cửa gỗ"
+        ep["scenes"][0]["action"] = "Lâm Khánh đẩy cánh cửa bật mở trong đêm mưa"
+        ep["scenes"][0]["voiceover"] = ""
+        distinct_lines = [
+            ("Minh Thư giật chìa khóa đồng → giấu sau lưng", "Cô khóa phòng từ mấy giờ?", "Cửa hỏng nên đóng tạm."),
+            ("Lâm Khánh soi đèn pin khe sàn → thấy vết bùn", "Dép ai dính sình đen?", "Khách xem nhà hôm qua."),
+            ("Tiếng bước chân vang trên gác → đèn vụt tắt", "Ai đi lại trên tầng ba?", "Gió lùa sập cánh chớp."),
+            ("Khánh nhặt phiếu thuốc rơi góc tủ → đọc ngày", "Hộp thuốc mới mua đêm qua.", "Bà cụ để quên tuần trước."),
+            ("Thư giật xấp giấy trên bàn → xé nửa trang", "Chị giấu di chúc của ai?", "Đừng xía chuyện nhà người."),
+            ("Ổ khóa đồng tự xoay tách → cửa bật hé", "Tôi chưa hề chạm tay vào.", "Lùi lại ngay lập tức!"),
+            ("Mùi nước lạnh tràn hành lang → kính mờ sương", "Sao hơi nước bám dày thế?", "Mưa tạt qua khe ngói vỡ."),
+            ("Khánh đẩy cửa bước vào → thấy hộp thiếc rỗng", "Kỷ vật bên trong đâu mất?", "Người thân mang về quê rồi."),
+            ("Thư quỳ sụp xuống thềm → giọng run hẳn", "Cảnh sát sắp tới đầu ngõ.", "Tôi chỉ sợ mất căn nhà."),
+            ("Chuông cửa reo gấp gáp → ánh đèn xanh chớp", "Mở cổng đón đoàn kiểm tra.", "Cho tôi thêm năm phút!"),
+            ("Khánh đặt chiếc hộp lên bàn → trời hửng sáng", "Mọi chuyện kết thúc tại đây.", "Tôi xin nhận lỗi với chú."),
+        ]
+        for i, sc in enumerate(ep["scenes"][1:], 1):
+            sp = "minh_thu" if i % 2 == 1 else "lam_khanh"
+            to = "lam_khanh" if sp == "minh_thu" else "minh_thu"
+            bt, l1, l2 = distinct_lines[i - 1]
+            sc["beat"] = bt
+            sc["action"] = bt.split("→")[0].strip()
+            sc["dialogue"] = [{"speaker": sp, "to": to, "line": l1 if sp == "lam_khanh" else l2, "intent": "đối chất"}]
+            sc["reaction"] = {"who": to, "what": "siết chặt quai đèn nín thở"}
+            sc["voiceover"] = ""
+        rep = lint.lint_episode(ep)
+        self.assertTrue(rep["passed"], rep["issues"])
+        self.assertNotIn("MULTI_SPEAKER_CLIP", rep["issue_counts"])
+
 
 if __name__ == "__main__":
     unittest.main()

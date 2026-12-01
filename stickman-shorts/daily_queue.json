@@ -1,0 +1,63 @@
+{
+  "enabled": true,
+  "daily_limit": 1,
+  "local_time": "20:30",
+  "timezone": "Asia/Bangkok",
+  "episodes": [
+    {
+      "slug": "ep001-cam-dau-lam-viec",
+      "title": "Cùng làm 10 tiếng, sao người giàu, người nghèo?",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\2026-11-15_ep001-cam-dau-lam-viec\\script.yaml"
+    },
+    {
+      "slug": "sm_td01_quy_tac_ba_chiec_lo",
+      "title": "Quy Tắc Ba Chiếc Lọ Giữ Tiền",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td01_quy_tac_ba_chiec_lo\\script.json"
+    },
+    {
+      "slug": "sm_td02_chi_tieu_cam_xuc",
+      "title": "Cái Bẫy Mua Sắm Khi Đang Buồn",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td02_chi_tieu_cam_xuc\\script.json"
+    },
+    {
+      "slug": "sm_td03_quy_du_phong_sau_thang",
+      "title": "Quỹ Dự Phòng Sáu Tháng Sinh Hoạt",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td03_quy_du_phong_sau_thang\\script.json"
+    },
+    {
+      "slug": "sm_td04_lai_kep_ky_quan_thu_tam",
+      "title": "Sức Mạnh Của Tích Lũy Đều Đặn",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td04_lai_kep_ky_quan_thu_tam\\script.json"
+    },
+    {
+      "slug": "sm_td05_phan_biet_tai_san_tieu_san",
+      "title": "Tài Sản Hay Tiêu Sản Trong Nhà Bạn",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td05_phan_biet_tai_san_tieu_san\\script.json"
+    },
+    {
+      "slug": "sm_td06_dau_tu_vao_ky_nang_ban_than",
+      "title": "Khoản Đầu Tư Sinh Lời Cao Nhất",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td06_dau_tu_vao_ky_nang_ban_than\\script.json"
+    },
+    {
+      "slug": "sm_td07_dung_vay_de_khoe_me",
+      "title": "Đừng Vay Nợ Chỉ Để Chứng Minh Với Người Ngoài",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td07_dung_vay_de_khoe_me\\script.json"
+    },
+    {
+      "slug": "sm_td08_ghi_chep_dong_tien_7_ngay",
+      "title": "Thử Ghi Chép Chi Tiêu Đúng Bảy Ngày",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td08_ghi_chep_dong_tien_7_ngay\\script.json"
+    },
+    {
+      "slug": "sm_td09_thu_nhap_thu_hai",
+      "title": "Đừng Đứng Trên Một Chân Thu Nhập",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td09_thu_nhap_thu_hai\\script.json"
+    },
+    {
+      "slug": "sm_td10_tien_la_phuong_tien",
+      "title": "Tiền Là Công Cụ Không Phải Ông Chủ",
+      "spec": "D:\\AI_AGENT\\agentnet-corner-core\\stickman-shorts\\videos\\sm_td10_tien_la_phuong_tien\\script.json"
+    }
+  ]
+}

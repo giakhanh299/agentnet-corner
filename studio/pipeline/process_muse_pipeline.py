@@ -8,6 +8,7 @@ import base64
 import http.cookiejar
 import json
 import os
+import os
 import re
 import subprocess
 import sys
@@ -107,10 +108,13 @@ print(added)
 
 
 def find_spec(slug: str) -> tuple[str, Path, str] | None:
+    # Retired SRT batch: never resume it from cached media/specs.
+    if slug.startswith("k1_srt_"):
+        return None
     p_series = MEDIA_ROOT / "phim-tam-linh-doi-thuc" / slug / "episode.json"
     if p_series.is_file():
         return "phim-tam-linh-doi-thuc", p_series, f"https://muse.alltool.pro/media/{slug}/episode.json"
-    for ch in ("phim-tam-linh-doi-thuc", "tien-va-doi-srt", "phim-ma-dan-gian", "kiem-hiep-co-trang"):
+    for ch in ("phim-tam-linh-doi-thuc", "tien-va-doi", "phim-ma-dan-gian", "kiem-hiep-co-trang"):
         p = REPO_MA / ch / slug / "episode.json"
         if p.is_file():
             return ch, p, f"{RAW_MA}/{ch}/{slug}/episode.json"
@@ -419,7 +423,37 @@ def sync_vps_media_to_E() -> dict:
     return {"synced_slugs": pulled, "vps_cleaned_mb": round(cleaned_mb, 1), "vps_df": df_line}
 
 
+def original_clip_batches(slug: str, missing: list[int], tasks: list[dict]) -> list[list[int]]:
+    """Do not reschedule scenes still owned by an active animator task."""
+    busy = set()
+    for task in tasks:
+        if task.get("status") not in ("QUEUED", "RUNNING"):
+            continue
+        payload = task.get("payload") or {}
+        if slug not in str(task.get("dedup") or "") and payload.get("slug") != slug:
+            continue
+        if payload.get("scene_ids"):
+            busy.update(int(s) for s in payload["scene_ids"])
+        else:
+            match = re.search(r"-s(\d+)_(\d+)-", str(task.get("dedup") or ""))
+            if match:
+                busy.update(range(int(match[1]), int(match[2]) + 1))
+    available = set(missing) - busy
+    if not available:
+        return []
+    return [ids for start in range(1, max(available) + 1, 6)
+            if (ids := sorted(available.intersection(range(start, start + 6))))]
+
+
 def main():
+    # This child process is started fresh every daemon tick, so the original
+    # workflow is refreshed without stopping an in-flight render/Muse session.
+    try:
+        from auto_refill_tien_va_doi import refill_original_workflow
+        original_refill = {"ok": True, **refill_original_workflow()}
+    except Exception as exc:
+        # A finance-only refill failure must not stop other channels harvesting.
+        original_refill = {"ok": False, "error_type": type(exc).__name__}
     vps_sync = sync_vps_media_to_E()
     tasks = fetch_hub_tasks()
     draw_done = [t for t in tasks if t.get("kind") == "muse_draw_images" and t.get("status") == "SUBMITTED"]
@@ -514,6 +548,8 @@ def main():
         if not missing_all:
             continue
         batches = [missing_all[i:i + 6] for i in range(0, len(missing_all), 6)]
+        if ch_key == "tien-va-doi":
+            batches = original_clip_batches(slug, missing_all, vid_tasks)
         # Dùng trực tiếp URL trên alltool.pro (luôn có sẵn, không bao giờ dính 404 GitHub!)
         vps_spec_url = f"https://muse.alltool.pro/media/{slug}/episode.json"
 
@@ -538,6 +574,8 @@ def main():
                 "assigned_to": "animator",
                 "kind": "muse_make_videos",
                 "payload": {
+                    "slug": slug,
+                    "scene_ids": sc_ids,
                     "objective": f"[{slug}] {act_label} — Animate {len(sc_ids)} real AI clips ({sc_ids[0]:02d}-{sc_ids[-1]:02d}) for '{title}'",
                     "acceptance_criteria": criteria,
                 },
@@ -546,6 +584,7 @@ def main():
     enqueued = enqueue_hub_tasks(new_vid_tasks)
     print(json.dumps({
         "media_root": str(MEDIA_ROOT),
+        "original_refill": original_refill,
         "vps_sync": vps_sync,
         "draw_submitted_on_hub": len(draw_done),
         "enqueued_muse_make_videos": enqueued,

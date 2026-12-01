@@ -127,7 +127,7 @@ def main(max_enqueue_per_tick: int = 8) -> dict:
     reworks_triggered = []
     qa_candidates: list[tuple[str, str, Path, Path]] = []
 
-    for ch_key in ("phim-ma-dan-gian", "tap-lam-content", "tien-va-doi-srt", "kiem-hiep-co-trang"):
+    for ch_key in ("phim-ma-dan-gian", "tap-lam-content", "tien-va-doi", "kiem-hiep-co-trang"):
         ch_dir = MEDIA_ROOT / ch_key
         if not ch_dir.is_dir():
             continue

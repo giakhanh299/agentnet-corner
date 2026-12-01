@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td10_tien_la_phuong_tien",
+  "title": "Tiền Là Công Cụ Không Phải Ông Chủ",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td10_tien_la_phuong_tien",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "AI ĐANG LÀM CHỦ?",
+      "spoken": "Bạn có bao giờ tự hỏi mình đang dùng tiền để sống hay đang sống chỉ để kiếm tiền? Kiếm tiền để tự do, đừng đánh đổi sức khỏe.",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "KIẾM TIỀN VÀ CUỘC SỐNG",
+      "spoken": "Tiền là công cụ, không phải ông chủ đời ta. Làm chủ đồng tiền, là làm chủ cuộc đời mình. Tiền phục vụ ta, đừng để ta phục vụ tiền.",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "SỨC KHỎE CŨNG QUAN TRỌNG",
+      "spoken": "Làm đến kiệt sức, tiền nhiều mà lòng trống rỗng. Sức khỏe là vốn, mất rồi tiền nào mua lại. Dành thời gian cho gia đình, cho giấc ngủ ngon.",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "GIỮ ĐIỀU MÌNH TRÂN TRỌNG",
+      "spoken": "Tiền đủ sống an yên, hơn nhiều mà bất an. Mỗi đồng kiếm được, hỏi nó phục vụ điều gì. Ngủ đủ, ăn ngon, cười nhiều, tiền mới ý nghĩa.",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "TIỀN LÀ PHƯƠNG TIỆN",
+      "spoken": "Làm chủ đồng tiền, sống tự do và an yên.",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "e98e01c8af16e80c554448bdbbf0532582afb38d1c348e03815f93be63189f9f"
+}

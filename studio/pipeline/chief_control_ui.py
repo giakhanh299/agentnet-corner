@@ -230,7 +230,7 @@ def _scan_featured_movies() -> list[dict]:
     """Tự động quét TẤT CẢ phim dài 4 Hồi (>=32 cảnh) từ repo & ổ E: tiến tới mốc 100 tập."""
     out = []
     seen_slugs: set[str] = set()
-    channels = ("phim-ma-dan-gian", "kiem-hiep-co-trang", "tap-lam-content", "tien-va-doi-srt", "")
+    channels = ("phim-ma-dan-gian", "kiem-hiep-co-trang", "tap-lam-content", "tien-va-doi", "")
     repo_ma = Path(r"D:\AI_AGENT\agentnet-corner-phim-ma\channels")
     discovered: list[tuple[str, str, int]] = []
     for ch_key, label_pref in (("phim-ma-dan-gian", "Phim Ma"), ("kiem-hiep-co-trang", "Kiếm Hiệp")):

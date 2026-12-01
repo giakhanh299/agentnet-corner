@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td03_quy_du_phong_sau_thang",
+  "title": "Quỹ Dự Phòng Sáu Tháng Sinh Hoạt",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td03_quy_du_phong_sau_thang",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "NẾU THU NHẬP DỪNG LẠI?",
+      "spoken": "Bạn có bao giờ tự hỏi mình sẽ xoay xở thế nào nếu bất ngờ mất thu nhập? Có khoản tiền này, bạn không còn sợ biến cố.",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "BIẾN CỐ BẤT NGỜ",
+      "spoken": "Quỹ dự phòng sáu tháng, tấm khiên của gia đình. Mỗi tháng trích một phần, nhỏ thôi nhưng đều đặn. Ốm đau hay mất việc, quỹ này giúp ta thở.",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "CHUẨN BỊ KHOẢN DỰ PHÒNG",
+      "spoken": "Để riêng một tài khoản, chưa cần thì đừng động. Quỹ sáu tháng sinh hoạt, tính theo chi tiêu thật. Tích dần từng tháng, quỹ đầy lúc nào không hay.",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "BẮT ĐẦU TỪNG CHÚT",
+      "spoken": "Không có quỹ dự phòng, biến cố thành khủng hoảng. Bắt đầu hôm nay, dù chỉ một khoản rất nhỏ. An tâm làm việc, vì sau lưng có điểm tựa.",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "CHỦ ĐỘNG HƠN TRƯỚC BIẾN CỐ",
+      "spoken": "Quỹ dự phòng sáu tháng, ngủ ngon mỗi đêm dài.",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "cca6afd5d08342bb92898cd586fa0bcc96290069f730d6d15e4f272d79ace2d9"
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td08_ghi_chep_dong_tien_7_ngay",
+  "title": "Thử Ghi Chép Chi Tiêu Đúng Bảy Ngày",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td08_ghi_chep_dong_tien_7_ngay",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "TIỀN ĐÃ ĐI ĐÂU?",
+      "spoken": "Bạn có bao giờ tự hỏi tiền đã đi đâu dù mình chẳng mua món gì lớn? Bạn sẽ giật mình khi thấy tiền chảy đi đâu.",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "NHỮNG KHOẢN CHI NHỎ",
+      "spoken": "Bảy ngày ghi chép đủ để nhìn rõ thói quen. Mỗi đồng đi ra đều có một lý do riêng. Cà phê sáng nhỏ thôi, cộng lại thành lớn.",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "GHI LẠI MỖI NGÀY",
+      "spoken": "Tiền lẻ rơi vãi nhiều hơn ta vẫn tưởng. Ghi lại không phải để tiếc, mà để hiểu mình. Nhìn con số xong, ta bắt đầu chọn khác đi.",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "NHÌN LẠI MỘT TUẦN",
+      "spoken": "Cắt một khoản nhỏ, ví mình thở nhẹ hơn. Tiền còn lại không nhiều, nhưng mình làm chủ. Bảy ngày qua rồi, thói quen tốt ở lại.",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "HIỂU TIỀN CỦA MÌNH",
+      "spoken": "Ghi chép bảy ngày, tiền mình đi đúng hướng.",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "de92830bf4823ac03eb5a0c0e5618282dab2bd1e0396f82b4ab174778c755913"
+}

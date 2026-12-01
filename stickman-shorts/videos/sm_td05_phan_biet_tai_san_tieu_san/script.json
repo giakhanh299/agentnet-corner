@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td05_phan_biet_tai_san_tieu_san",
+  "title": "Tài Sản Hay Tiêu Sản Trong Nhà Bạn",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td05_phan_biet_tai_san_tieu_san",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "TÀI SẢN HAY TIÊU SẢN?",
+      "spoken": "Bạn có bao giờ tự hỏi món đồ vừa mua đang giúp mình kiếm tiền hay chỉ tốn thêm tiền? Thứ bỏ tiền vào túi mới là tài sản thật.",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "NHÌN VÀO DÒNG TIỀN",
+      "spoken": "Tiêu sản lấy tiền ra khỏi túi, âm thầm từng ngày. Xe sang nằm garage, mỗi tháng vẫn tốn tiền nuôi. Nhà cho thuê, tiền về đều mới là tài sản.",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "CÂN NHẮC TRƯỚC KHI MUA",
+      "spoken": "Đồ hiệu mua về, giá trị rơi theo từng ngày. Hỏi trước khi mua, thứ này có sinh lời không? Sách hay khóa học, tài sản nằm trong đầu bạn.",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "HIỂU KHOẢN CHI CỦA MÌNH",
+      "spoken": "Một chiếc xe cũ, chạy tốt vẫn là tài sản. Đừng mua để khoe, hãy mua để tiền sinh sôi. Kiểm kê nhà mình, tài sản hay tiêu sản nhiều?",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "TIÊU TIỀN CÓ CHỦ ĐÍCH",
+      "spoken": "Tài sản thật sự nuôi sống tương lai của bạn.",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "6e17d5e64f9100717f7672ba82efccccb07fe1bdd5556c077184478799c424e6"
+}

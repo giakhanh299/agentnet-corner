@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td02_chi_tieu_cam_xuc",
+  "title": "Cái Bẫy Mua Sắm Khi Đang Buồn",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td02_chi_tieu_cam_xuc",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "BUỒN LÀ MUỐN MUA?",
+      "spoken": "Bạn có bao giờ tự hỏi vì sao càng buồn, mình càng muốn mua sắm? Chờ hai mươi bốn giờ trước khi bấm thanh toán.",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "CẢM XÚC DẪN LỐI",
+      "spoken": "Buồn không phải lý do để ví mỏng từng ngày. Cảm xúc lên cao, lý trí thường đi vắng mất. Giỏ hàng đầy ắp, lòng vẫn trống rỗng như cũ.",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "DỪNG TRƯỚC KHI MUA",
+      "spoken": "Một món đồ mới, vui được bao lâu rồi chán? Đặt điện thoại xuống, uống ngụm nước rồi suy nghĩ. Hỏi mình ba câu, có cần thật hay chỉ thích?",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "NIỀM VUI KHÔNG CẦN MUA",
+      "spoken": "Tiền tiết kiệm được, là tiền cho ước mơ lớn. Buồn thì đi dạo, gọi bạn, viết nhật ký nhé. Ngày mai tỉnh táo, bạn sẽ cảm ơn chính mình.",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "MUA TỈNH TÁO HƠN",
+      "spoken": "Mua sắm theo cảm xúc, ví mỏng, lòng chẳng vui.",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "3a5d5a9d83e048ed11dd4e1b4b961db88feb168b689806743fec3141487c3d27"
+}

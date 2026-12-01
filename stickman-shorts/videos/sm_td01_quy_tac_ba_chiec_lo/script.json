@@ -1,0 +1,54 @@
+{
+  "slug": "sm_td01_quy_tac_ba_chiec_lo",
+  "title": "Quy Tắc Ba Chiếc Lọ Giữ Tiền",
+  "template": "stickman",
+  "target_channel": "KENH_001",
+  "source_episode": "td01_quy_tac_ba_chiec_lo",
+  "voice": "mms",
+  "duration_target_s": 50,
+  "beats": [
+    {
+      "id": "beat_1",
+      "card_title": "TIỀN ĐI ĐÂU?",
+      "spoken": "Bạn có bao giờ tự hỏi vì sao lương vừa về, chưa hết tháng ví đã cạn? Lương vừa về, chưa cuối tháng tiền đã cạn dần",
+      "action": "surprised_center",
+      "props": []
+    },
+    {
+      "id": "beat_2",
+      "card_title": "CHI TIÊU THIẾU KẾ HOẠCH",
+      "spoken": "Thiếu một bước nhỏ, chi tiêu cứ trôi không phanh Ba chiếc lọ trên bàn, mọi thứ bỗng rõ ràng Lọ đầu giữ tiền ăn uống và sinh hoạt",
+      "action": "walk_in_sad",
+      "props": [
+        "clock_wall"
+      ]
+    },
+    {
+      "id": "beat_3",
+      "card_title": "BA CHIẾC LỌ",
+      "spoken": "Lọ hai dành tiết kiệm, dù chỉ một ít thôi Lọ ba giữ tiền dự phòng lúc bất ngờ Mỗi lần nhận lương, chia tiền trước khi tiêu xài",
+      "action": "think_to_point",
+      "props": [
+        "laptop",
+        "coin_stack"
+      ]
+    },
+    {
+      "id": "beat_4",
+      "card_title": "CHIA TIỀN CÓ CHỦ ĐÍCH",
+      "spoken": "Ghi từng khoản nhỏ, bạn sẽ thấy tiền đi đâu Cuối tháng nhìn lại, ba lọ vẫn còn đủ đầy Tiền không tự giữ mình, chính bạn giữ tiền lại",
+      "action": "side_by_side",
+      "props": [
+        "money_bag"
+      ]
+    },
+    {
+      "id": "beat_5",
+      "card_title": "GIỮ TIỀN TỪ VIỆC NHỎ",
+      "spoken": "Bắt đầu từ tháng này, hãy chia ba chiếc lọ",
+      "action": "wave_payoff",
+      "props": []
+    }
+  ],
+  "source_spec_sha256": "56a3ac1f987434e6fa06ff5f5342e1fdec082a10eb70ed533ddf0e5cc64a9171"
+}

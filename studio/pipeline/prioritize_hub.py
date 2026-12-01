@@ -3,8 +3,8 @@
 2) Finish-closest-first for muse_make_videos: movies that ALREADY have real AI clips on disk (`clips > 0`, not yet rendered)
    are ALWAYS pinned at the very front (`created_at = 100..900`, highest clip count first!) so animators finish 1 full
    6-8 min movie completely (38/38) before spreading thin across 70+ movies.
-3) Remaining muse_make_videos: Phim Ma (ep*) -> Kiếm Hiệp (kh*) -> Tập Làm Content (v0*) -> Tiền Và Đời SRT (k1_srt_*).
-4) muse_draw_images: Phim Ma -> Kiếm Hiệp -> Tập Làm Content -> Tiền Và Đời SRT.
+3) Remaining muse_make_videos: Phim Ma (ep*) -> Kiếm Hiệp (kh*) -> Tập Làm Content (v0*) -> Tiền Và Đời gốc (td*).
+4) muse_draw_images: Phim Ma -> Kiếm Hiệp -> Tập Làm Content -> Tiền Và Đời gốc.
 """
 from __future__ import annotations
 
@@ -136,7 +136,7 @@ for i, (tid, kind, dedup, pay) in enumerate(rows):
             base = 1500.0
         elif 'v0' in (dedup or '') or '[v0' in pay:
             base = 2000.0
-        elif 'k1_srt_' in hay:
+        elif re.search(r'\\btd\\d{{2}}_', hay):
             base = 2500.0
         else:
             base = 3000.0
