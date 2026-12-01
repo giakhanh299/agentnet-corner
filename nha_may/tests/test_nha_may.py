@@ -13,6 +13,7 @@ for p in ["", "rd", "qc", "xuong", "theo_doi", "ban_giam_doc"]:
 
 import bang_dieu_khien  # noqa: E402
 import bao_cao_tong  # noqa: E402
+import cau_noi_giakhanh  # noqa: E402
 import cua_qc  # noqa: E402
 import kiem_soat_kenh  # noqa: E402
 import nghien_cuu_kenh  # noqa: E402
@@ -192,6 +193,23 @@ class TestXuongTheoDoiBanGiamDoc(unittest.TestCase):
             self.assertEqual(kq["kenh"][0]["muc_do"], "do")  # KENH_010 rỗng kho 03_CHUAN_BI_UP
             self.assertIn("quiet_hours", kq["kenh"][0]["canh_bao"])
             self.assertEqual(kq["kenh"][1]["muc_do"], "xanh")  # KENH_008 đủ 7 bài và không đụng quiet_hours
+
+    def test_cau_noi_giakhanh_loc_sach(self):
+        with tempfile.TemporaryDirectory() as t:
+            tp = pathlib.Path(t)
+            op = tp / "online_snapshot.json"
+            an = tp / "analytics_snapshot.json"
+            op.write_text(json.dumps({"snapshot": {
+                "date_local": "2026-12-01", "automation_score": 72,
+                "channels": [{"channel_id": "KENH_008", "name": "Tập Làm", "ready_count": 7, "access_token": "EAAsecret"}],
+            }}), encoding="utf-8")
+            an.write_text(json.dumps({
+                "status": "UNAVAILABLE", "observed_at": "2026-12-01T15:30:00Z",
+                "pages": [{"name": "Page A", "status": "UNAVAILABLE", "error_code": 190, "error_subcode": 467}],
+            }), encoding="utf-8")
+            gk = cau_noi_giakhanh.doc_snapshot(url="http://127.0.0.1:1/khong_co", op_file=op, an_file=an)
+            self.assertEqual((gk["automation_score"], gk["page_loi_meta"], gk["tong_page"]), (72, 1, 1))
+            self.assertNotIn("EAAsecret", json.dumps(gk))
 
 
 if __name__ == "__main__":

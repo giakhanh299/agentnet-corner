@@ -138,13 +138,48 @@ def spec_phan_tich_gio_dang_va_kiem_soat(ngay: str, bao_cao: dict) -> tuple[str,
     return chief_cmd, specs
 
 
-def gui(che_do_giodang: bool = False) -> dict:
+def spec_giakhanh_va_chia_vung(ngay: str, gk: dict) -> tuple[str, list[dict]]:
+    """Gửi ảnh chụp đã lọc sạch của giakhanh.xyz + sơ đồ chia 4 vùng kiểm soát để Muse Chính & Muse Phụ phối hợp."""
+    chief_cmd = (
+        "[CẢI TIẾN WORKFLOW v4.2 · NỐI GIAKHANH.XYZ + CHIA 4 VÙNG KIỂM SOÁT] "
+        f"Đã nối trang giakhanh.xyz (cổng 3456 / outbox snapshot, ngày {gk.get('date_local')}, score={gk.get('automation_score')}). "
+        f"Phát hiện ngay: {gk.get('page_loi_meta')}/{gk.get('tong_page')} fanpage đang lỗi Meta Graph ({gk.get('analytics_status')}, error 190/467 -> cần chủ gia hạn token) và cổng 3456 hiện đang tắt. "
+        "Từ nay chia 4 vùng rõ ràng: (1) giakhanh.xyz theo dõi tồn kho FB & Meta; (2) ban_giam_doc.html + @Box_man1_bot duyệt & báo đèn đỏ; "
+        "(3) Muse Chính + Muse Phụ lo khảo sát, viết content, tối ưu giờ đăng & kiểm soát kho 12 kênh cũ + 2 kênh mới (KHÔNG tạo video); "
+        "(4) Antigravity lo code/git/QC 0-token. Hãy xác nhận và nhận snapshot mới nhất để phân công kiểm soát từng nhóm kênh."
+    )
+    specs = [
+        {
+            "dedup": f"nhamay:giakhanh:{ngay}:research",
+            "project": "research",
+            "assigned_to": "research",
+            "kind": "nha_may_chia_vung_giakhanh",
+            "auto_verify": False,
+            "payload": {
+                "che_do": "CẢI TIẾN WF CÙNG GIAKHANH.XYZ — KHÔNG TẠO VIDEO",
+                "giakhanh_snapshot_sach": gk,
+                "hoi_muse": "Dựa vào dữ liệu thật từ giakhanh.xyz vừa nối (12 kênh, automation_score, lỗi Meta 190/467), đề xuất cách chia 12 kênh cũ + 2 kênh mới thành 3-4 cụm kiểm soát nhỏ (theo nhóm chủ đề hoặc khung giờ) để dễ giao mỗi cụm cho 1-2 Muse phụ trách?",
+                "nop_ve": {"cum_kiem_soat": [{"ten_cum": "...", "cac_kenh": ["..."], "muse_phu_trach": "...", "gio_chinh": "..."}]},
+            },
+        }
+    ]
+    return chief_cmd, specs
+
+
+def gui(che_do_giodang: bool = False, che_do_gk: bool = False) -> dict:
     import chief_llm_commander as clc  # nạp khi cần
 
     ngay = dt.date.today().isoformat()
     so = khoi_tao()
     ket_qua: dict = {"chief": None, "hub_tasks": []}
-    if che_do_giodang:
+    if che_do_gk:
+        sys.path.insert(0, str(NM / "theo_doi"))
+        import cau_noi_giakhanh as cgk
+
+        gk = cgk.doc_snapshot()
+        cgk.xuat_tong_hop(so, gk)
+        chief_txt, specs = spec_giakhanh_va_chia_vung(ngay, gk)
+    elif che_do_giodang:
         sys.path.insert(0, str(NM / "theo_doi"))
         import kiem_soat_kenh as ks
 
@@ -187,10 +222,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gui", action="store_true")
     ap.add_argument("--gio-dang", action="store_true", help="gửi nhiệm vụ phân tích giờ đăng & kiểm soát 12 kênh")
+    ap.add_argument("--giakhanh", action="store_true", help="gửi cải tiến wf nối giakhanh.xyz & chia cụm kiểm soát")
     ap.add_argument("--thu", action="store_true")
     a = ap.parse_args()
     if a.gui:
-        print(json.dumps(gui(che_do_giodang=a.gio_dang), ensure_ascii=False, indent=2))
+        print(json.dumps(gui(che_do_giodang=a.gio_dang, che_do_gk=a.giakhanh), ensure_ascii=False, indent=2))
     elif a.thu:
         print(json.dumps(thu(), ensure_ascii=False, indent=2))
     else:

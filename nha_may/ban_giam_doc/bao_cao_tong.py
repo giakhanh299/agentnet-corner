@@ -19,6 +19,11 @@ sys.path[:0] = [
 import theo_doi  # noqa: E402
 from so_chung import SoChung, khoi_tao  # noqa: E402
 
+try:
+    import cau_noi_giakhanh as gk  # noqa: E402
+except Exception:  # noqa: BLE001
+    gk = None  # type: ignore[assignment]
+
 KHUON = pathlib.Path(__file__).resolve().parent / "khuon_tong.html"
 
 
@@ -53,6 +58,12 @@ def tong_hop(so: SoChung, hom_nay: str | None = None, gio: int | None = None) ->
     for r in so.doc("SUA_WF"):
         if r.get("trang_thai") == "cho_duyet":
             can_quyet.append({"muc": "luat", "noi_dung": f"Sửa quy trình {r['ma']} ({r['file']}) chờ duyệt: {r['ly_do'][:100]}"})
+    gk_info = gk.doc_snapshot() if gk else {}
+    if gk_info.get("page_loi_meta"):
+        can_quyet.append({
+            "muc": "do",
+            "noi_dung": f"giakhanh.xyz: {gk_info['page_loi_meta']}/{gk_info['tong_page']} page lỗi Meta ({gk_info['analytics_status']}) — cần làm mới token kéo view",
+        })
     thu_tu = {"do": 0, "mo": 1, "duyet": 2, "luat": 3}
     can_quyet.sort(key=lambda x: thu_tu.get(x["muc"], 9))
     dem_tang = {

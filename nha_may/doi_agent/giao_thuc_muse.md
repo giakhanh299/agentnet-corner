@@ -39,4 +39,13 @@ Tách riêng với `db93da63` (đang điều phối xưởng phim dài cũ), nh�
   - **2 Muse Phụ Họa sĩ 9:16** (`artist`: 1 chuyên Sa bàn làng quê, 1 chuyên 3D CGI)
   - **4 Muse Phụ Dựng clip I2V** (`animator`: gánh ~72 clip/ngày, mỗi lượt 5–6 clip)
   - **1 Muse Phụ QC & Đo lường** (`verify/qa_critic`: chấm ≥ 80đ + rút luật vào `luat.md`)
-- **Xin thêm mức tiết kiệm (tận dụng ~8 hồ sơ còn trống trong 25 hồ sơ cũ):** **4–5 Muse** (1 Muse Chính kiểm soát + 3–4 `animator`).
+## 4. Chia 4 vùng kiểm soát gắn với `giakhanh.xyz` (v4.2)
+
+Trang web hiện có `giakhanh.xyz` (`serve_dashboard.py` cổng `3456` / `online_snapshot.json` + `analytics_snapshot.json`) được nối trực tiếp vào Nhà máy qua `nha_may/theo_doi/cau_noi_giakhanh.py` để chia ranh giới kiểm soát rõ ràng:
+
+| Vùng | Trang / Công cụ | Chuyên kiểm soát gì | Ai phụ trách |
+| :-- | :-- | :-- | :-- |
+| **1. Vận hành FB & Meta** | `giakhanh.xyz` (`online_snapshot` + `analytics_snapshot`) | Tồn kho `03_CHUAN_BI_UP`, trạng thái publish, token Meta Graph (`error 190/467`), `BitBrowser` | Chủ dự án + `cau_noi_giakhanh.py` (chỉ đọc) |
+| **2. Tổng chỉ huy & Duyệt** | `ban_giam_doc.html` + `@Box_man1_bot` | Đèn 🟢🟡🔴 của cả **12 kênh cũ + 2 kênh mới**, báo lỗi đỏ, duyệt bài & `SUA_WF` | Chủ dự án + Muse Chính |
+| **3. Nghiên cứu, Content & Soát lịch** | Hub `:8110` (`vong_lam_viec.py`, `trao_doi_muse.py`) | Khảo sát trend, phân tích video mẫu, viết kho kịch bản, tối ưu giờ đăng (tách khỏi `quiet_hours`), rà lỗi `td05/td08/ep50` | Muse Chính + Muse Phụ (chưa tạo video) |
+| **4. Kỹ thuật & Code** | Git worktrees + `chay.py` (15p) + cron 4 lần/ngày | Merge/test/push an toàn, chạy `qc_engine` 0-token, sửa code/workflow khi chủ duyệt | Antigravity |

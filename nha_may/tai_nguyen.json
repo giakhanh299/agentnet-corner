@@ -24,6 +24,7 @@
       "cong_cu": {
         "theo_doi": "nha_may/theo_doi/theo_doi.py",
         "kiem_soat_kenh": "nha_may/theo_doi/kiem_soat_kenh.py",
+        "cau_noi_giakhanh": "nha_may/theo_doi/cau_noi_giakhanh.py",
         "phan_tich_gio_dang": "nha_may/theo_doi/phan_tich_gio_dang.md",
         "ket_qua_hub": "studio/hub_results.py",
         "gui_lai_viec_ket": "studio/pipeline/requeue_stalled_and_partial.py",
