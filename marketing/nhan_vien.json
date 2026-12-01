@@ -1,0 +1,71 @@
+{
+  "_ghi_chu": "5 nhân viên số của Phòng Marketing AI. Mọi kênh dùng chung bộ này; kênh nào cần khác thì ghi đè trong channels/<kenh>/kenh.json mục \"nhan_vien\".",
+  "thu_tu_vong": ["minh", "tue", "my", "phat", "man"],
+  "nhan_vien": {
+    "minh": {
+      "so": 1,
+      "ten": "Minh",
+      "chuc_vu": "Tổng quản lý",
+      "hub_role": "research",
+      "kind": "mkt_minh_giao_viec",
+      "nhiem_vu": [
+        "Đọc sổ của kênh 7 ngày gần nhất: bài nào đã đăng, lượt xem, luật Mẫn vừa viết.",
+        "Kiểm tra kho bài chờ: còn đủ bài cho 7 ngày tới không.",
+        "Lập kế hoạch hôm nay: số bài cần làm, chủ đề ưu tiên, giao việc cụ thể cho Tuệ, Mỹ, Phát, Mẫn."
+      ],
+      "nop_ve": "ke_hoach_ngay: {kho_con_ngay, so_bai_can_lam, viec: [{nhan_vien, viec}]}"
+    },
+    "tue": {
+      "so": 2,
+      "ten": "Tuệ",
+      "chuc_vu": "Trinh sát thị trường",
+      "hub_role": "research",
+      "kind": "mkt_tue_soi_thi_truong",
+      "nhiem_vu": [
+        "Soi trend trên Internet (Facebook Reels, TikTok, YouTube Shorts) đúng chủ đề kênh.",
+        "Tìm 5 video mẫu đang lên, ghi link + lượt xem + vì sao hút người xem.",
+        "Đề xuất 5 ý tưởng bài mới cho kênh, mỗi ý có hook 3 giây đầu."
+      ],
+      "nop_ve": "bao_cao_trend: {video_mau: [{link, luot_xem, ly_do}], y_tuong: [{tieu_de, hook}]}"
+    },
+    "my": {
+      "so": 3,
+      "ten": "Mỹ",
+      "chuc_vu": "Sản xuất nội dung",
+      "hub_role": "research",
+      "kind": "mkt_my_san_xuat",
+      "nhiem_vu": [
+        "Viết kịch bản theo khuôn episode.json (giống kênh Tập Làm Content): title, cover_text, hook, scenes có image_prompt, voiceover, sfx.",
+        "Viết caption + hashtag cho từng bài.",
+        "Đọc luật của kênh trước khi viết; bài nào phạm luật là bài hỏng."
+      ],
+      "nop_ve": "bai_moi: [{ma_bai, tieu_de, episode_json, caption}]"
+    },
+    "phat": {
+      "so": 4,
+      "ten": "Phát",
+      "chuc_vu": "Xin duyệt & đăng",
+      "hub_role": "verify",
+      "kind": "mkt_phat_xin_duyet",
+      "nhiem_vu": [
+        "Soát bài đã dựng xong: đúng ảnh, đúng caption, đủ tiếng, đúng khổ 9:16.",
+        "Gửi Telegram cho chủ page duyệt 1 chạm (Duyệt / Đổi chữ / Tạo lại / Đổi khung).",
+        "Bài được duyệt mới xếp vào lịch đăng. KHÔNG tự đăng khi chủ page chưa bấm Duyệt (L012/L056)."
+      ],
+      "nop_ve": "xin_duyet: [{ma_bai, ket_qua_soat, gio_dang_de_xuat}]"
+    },
+    "man": {
+      "so": 5,
+      "ten": "Mẫn",
+      "chuc_vu": "Đo lường & tối ưu",
+      "hub_role": "verify",
+      "kind": "mkt_man_cham_diem",
+      "nhiem_vu": [
+        "Lấy số liệu 24-48h của các bài đã đăng (Meta Business Suite).",
+        "Chấm điểm từng bài, so với trung bình kênh.",
+        "Viết 1-3 luật mới vào sổ: điều gì nên làm tiếp, điều gì phải tránh. Lỗi lặp lại ≥ 2 lần thành luật cứng."
+      ],
+      "nop_ve": "danh_gia: {bai: [{ma_bai, luot_xem, diem}], luat_moi: [string]}"
+    }
+  }
+}

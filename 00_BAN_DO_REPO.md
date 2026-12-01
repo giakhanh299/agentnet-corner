@@ -8,7 +8,9 @@ Repo này là **tầng chung** của đội quân Muse: Hub giao việc, cầu n
 main                    ← Torque (VPS) tự lưu STATUS.md mỗi 30 phút
 └─ feat/core-shared     ← TÀI NGUYÊN DÙNG CHUNG (nhánh này)
    ├─ feat/phim-ma-dan-gian   → channels/phim-ma-dan-gian/
-   └─ feat/tap-lam-content    → channels/tap-lam-content-k08/   (KENH_008 · Tập Làm Content)
+   ├─ feat/tap-lam-content    → channels/tap-lam-content-k08/   (KENH_008 · Tập Làm Content)
+   └─ feat/phong-marketing-muse → marketing/  (KHUÔN Phòng Marketing AI, xem marketing/README.md)
+      └─ feat/kenh-<slug>     → channels/<slug>/  · mỗi kênh 1 tab K_<SLUG> trong Google Sheet
 ```
 
 Quy tắc: sửa công cụ dùng chung ở `feat/core-shared` → các nhánh kênh `git merge feat/core-shared` để nhận bản mới. Không sửa thư mục của kênh khác trên nhánh mình.

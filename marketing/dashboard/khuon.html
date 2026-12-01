@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phòng Marketing AI</title>
+<style>
+  :root { --bg:#0b0d1a; --card:#12152a; --line:#262a4a; --txt:#e8eaff; --mut:#8a90b8;
+          --tim:#a78bfa; --xanh:#22d3ee; --hong:#f472b6; --cam:#fb923c; --la:#4ade80; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(circle at 50% 0,#1a1f45 0,var(--bg) 60%); color:var(--txt);
+         font:14px/1.45 "Segoe UI",system-ui,sans-serif; padding:16px; min-height:100vh; }
+  header { display:flex; align-items:center; gap:16px; margin-bottom:14px; flex-wrap:wrap; }
+  .logo { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; font-weight:800;
+          background:linear-gradient(135deg,var(--tim),var(--xanh)); color:#0b0d1a; }
+  h1 { font-size:20px; letter-spacing:.5px; }
+  .sub { color:var(--mut); font-size:12px; }
+  .pill { border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:12px; color:var(--mut); }
+  .pill b { color:var(--cam); }
+  .spacer { flex:1; }
+  .clock { font:700 26px Consolas,monospace; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi .t { color:var(--mut); font-size:11px; text-transform:uppercase; letter-spacing:.6px; }
+  .kpi .v { font-size:26px; font-weight:800; margin-top:2px; }
+  .kpi .n { color:var(--mut); font-size:11px; }
+  .main { display:grid; grid-template-columns:2fr 1fr; gap:12px; }
+  @media (max-width:1000px) { .main { grid-template-columns:1fr; } }
+  .sec { font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; margin-bottom:10px; }
+  .steps { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .steps span { font-size:11px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--mut); }
+  .so-do { position:relative; height:520px; }
+  .vong { position:absolute; inset:60px 90px; border:1px dashed #3a3f6e; border-radius:50%; }
+  .tam { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:130px; height:130px;
+         border-radius:50%; border:1px solid var(--la); display:grid; place-items:center; text-align:center;
+         box-shadow:0 0 40px #4ade8033; font-size:11px; }
+  .tam b { display:block; font-size:12px; }
+  .nv { position:absolute; width:220px; transform:translate(-50%,-50%); border-radius:12px; padding:10px 12px;
+        background:#151937ee; border:1px solid var(--c); box-shadow:0 0 24px color-mix(in srgb,var(--c) 30%,transparent); }
+  .nv .so { position:absolute; top:-10px; left:-10px; width:22px; height:22px; border-radius:50%; background:var(--c);
+            color:#0b0d1a; font-weight:800; display:grid; place-items:center; font-size:12px; }
+  .nv h3 { font-size:15px; } .nv .cv { color:var(--mut); font-size:11px; }
+  .nv .tt { position:absolute; top:10px; right:10px; font-size:10px; border:1px solid var(--c); color:var(--c);
+            border-radius:6px; padding:1px 6px; }
+  .nv .vi { margin-top:6px; font-size:12px; background:#0b0d1a; border-radius:8px; padding:6px 8px; min-height:34px; }
+  .list .row { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+  .list .row:last-child { border:0; }
+  .gio { font:700 15px Consolas,monospace; width:52px; }
+  .badge { margin-left:auto; font-size:10px; border-radius:6px; padding:2px 8px; background:#4ade8022; color:var(--la); white-space:nowrap; }
+  .badge.cho { background:#fb923c22; color:var(--cam); }
+  .muted { color:var(--mut); font-size:12px; }
+  .side { display:flex; flex-direction:column; gap:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AI</div>
+  <div><h1>PHÒNG MARKETING AI</h1><div class="sub" id="sub"></div></div>
+  <div class="pill">AI THỰC THI · <b>CON NGƯỜI QUYẾT ĐỊNH</b></div>
+  <div class="spacer"></div>
+  <div><div class="clock" id="clock"></div><div class="sub" id="cap-nhat"></div></div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<div class="main">
+  <div class="card">
+    <div class="sec">Sơ đồ phòng · Dòng chảy công việc</div>
+    <div class="steps"><span>1 Minh giao việc</span><span>2 Tuệ soi thị trường</span><span>3 Mỹ sản xuất</span><span>4 Phát xin duyệt &amp; đăng</span><span>5 Mẫn chấm điểm, viết luật</span></div>
+    <div class="so-do" id="so-do">
+      <div class="vong"></div>
+      <div class="tam"><div><b>GOOGLE SHEET</b>sổ chung duy nhất<br><span id="tab-ten"></span></div></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="card"><div class="sec">Lịch đăng hôm nay</div><div class="list" id="lich"></div></div>
+    <div class="card"><div class="sec">Chờ chủ page duyệt (Telegram)</div><div class="list" id="duyet"></div></div>
+    <div class="card"><div class="sec">Luật mới nhất</div><div class="list" id="luat"></div></div>
+  </div>
+</div>
+
+<script>
+const D = /*__DATA__*/{};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tick = () => $("clock").textContent = new Date().toLocaleTimeString("vi-VN");
+tick(); setInterval(tick, 1000);
+
+$("sub").innerHTML = `Kênh <b>${esc(D.kenh.ten_kenh)}</b> · ${esc(D.kenh.chu_de)} · 5 nhân viên số`;
+$("cap-nhat").textContent = "Cập nhật sổ: " + D.tao_luc;
+$("tab-ten").textContent = "tab " + D.tab;
+
+const k = D.kpi;
+$("kpis").innerHTML = [
+  ["Lượt xem · 7 ngày", k.luot_xem_7_ngay.toLocaleString("vi-VN"), "từ dòng số liệu của Mẫn"],
+  ["Bài đăng hôm nay", `${k.da_dang_hom_nay}/${k.muc_tieu_ngay}`, "mục tiêu theo kenh.json"],
+  ["Bài trong kho", k.kho, `cần ≥ ${k.muc_tieu_ngay * k.kho_toi_thieu_ngay} bài (${k.kho_toi_thieu_ngay} ngày)`],
+  ["Việc AI hôm nay", k.viec_hom_nay, `${k.viec_xong_hom_nay} đã xong`],
+  ["Luật của kênh", k.so_luat, "Mẫn viết, Mỹ đọc trước khi viết"],
+  ["Đội ngũ", "5 AI + 1 người", "người chỉ bấm duyệt"],
+].map(([t, v, n]) => `<div class="card kpi"><div class="t">${t}</div><div class="v">${esc(v)}</div><div class="n">${esc(n)}</div></div>`).join("");
+
+const VT = { minh:[50,12,"--tim"], tue:[86,42,"--xanh"], my:[72,86,"--hong"], phat:[28,86,"--cam"], man:[14,42,"--la"] };
+const sd = $("so-do");
+for (const nv of D.nhan_vien) {
+  const [x, y, c] = VT[nv.key];
+  const el = document.createElement("div");
+  el.className = "nv";
+  el.style.cssText = `left:${x}%;top:${y}%;--c:var(${c})`;
+  const tt = nv.viec ? ({dang_lam:"ĐANG LÀM", xong:"XONG", cho:"CHỜ"}[nv.viec.trang_thai] || nv.viec.trang_thai) : "NGHỈ";
+  el.innerHTML = `<div class="so">${nv.so}</div><div class="tt">${tt}</div><h3>${esc(nv.ten)}</h3><div class="cv">${esc(nv.chuc_vu)}</div>
+    <div class="vi">${esc(nv.viec ? nv.viec.mo_ta : "Chưa có việc hôm nay")}</div>`;
+  sd.appendChild(el);
+}
+
+const list = (id, rows, rong) => $(id).innerHTML = rows.length ? rows.join("") : `<div class="muted">${rong}</div>`;
+list("lich", D.lich.map(r => `<div class="row"><div class="gio">${esc(r.gio)}</div><div>${esc(r.tieu_de)}<div class="muted">${esc(r.ma)}</div></div>
+  <span class="badge ${r.trang_thai === "da_dang" ? "" : "cho"}">${r.trang_thai === "da_dang" ? "ĐÃ ĐĂNG" : r.trang_thai === "da_duyet" ? "ĐÃ DUYỆT" : "CHỜ DUYỆT"}</span></div>`), "Chưa có lịch đăng hôm nay");
+list("duyet", D.cho_duyet.map(r => `<div class="row"><div>${esc(r.tieu_de)}<div class="muted">${esc(r.ma)}</div></div><span class="badge cho">CHỜ</span></div>`), "Không có bài chờ duyệt");
+list("luat", D.luat.map(r => `<div class="row"><div>${esc(r.tieu_de)}<div class="muted">${esc(r.ngay)}</div></div></div>`), "Chưa có luật");
+</script>
+</body>
+</html>
