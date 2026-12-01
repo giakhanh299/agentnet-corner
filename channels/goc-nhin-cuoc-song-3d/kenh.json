@@ -19,6 +19,7 @@
     "do_dai_s": 50,
     "so_shot": 10,
     "cau_truc": "5 cặp đối lập × 2 cảnh (Cảnh lẻ: điều ta chê phiền 5s -> Cảnh chẵn: góc nhìn người khác ước mơ 5s)",
+    "ky_thuat_san_xuat": "Vẽ ảnh 3D stylized trước (artist) + chuyển động camera & biểu cảm 3D mượt (animator I2V)",
     "giong": "phonui",
     "mau": "vivid_doc",
     "nhac": "curiosity",
@@ -26,7 +27,7 @@
     "aigc_label": false,
     "kieu_chuyen_dong": "ai_i2v_only"
   },
-  "lich_dang": ["07:00", "12:00", "18:00", "21:00"],
+  "lich_dang": ["08:20", "12:15", "18:30", "21:30"],
   "so_bai_moi_ngay": 4,
   "kho_toi_thieu_ngay": 7,
   "hashtag_co_dinh": [
