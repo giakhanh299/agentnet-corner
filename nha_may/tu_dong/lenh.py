@@ -48,7 +48,12 @@ HUONG_DAN = (
 
 # ---------- cấu hình bot ----------
 def doc_cau_hinh(f: pathlib.Path = FILE_BOT) -> dict[str, Any]:
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    if not f.exists():
+        return {}
+    cfg = json.loads(f.read_text(encoding="utf-8-sig"))
+    if isinstance(cfg, dict) and isinstance(cfg.get("bot_token"), str):
+        cfg["bot_token"] = cfg["bot_token"].lstrip("\ufeff").strip()
+    return cfg
 
 
 def ghi_cau_hinh(cfg: dict[str, Any], f: pathlib.Path = FILE_BOT) -> None:
