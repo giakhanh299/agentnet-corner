@@ -1,0 +1,250 @@
+{
+  "boi_canh": "Buổi sáng trong nhà - mẹ gọi con dậy, bữa sáng",
+  "buoc": "3/5",
+  "caption": "Mẹ cằn nhằn mỗi sáng — nghe thì phiền, mà vắng một hôm mới thấy nhớ. 🤍 #GocNhinCuocSong #BaiHocCuocSong #HoatHinh3D #NhanVan #reels",
+  "character_bible": "CHƯA CÓ FILE character_bible.json kèm payload và không tìm thấy cục bộ — tổ sản xuất đối chiếu bible thật trước khi đưa animator. Neo tạm theo payload kênh: 100% stylized 3D CGI Việt hóa (Zack D. Films style), gia đình Việt: mẹ trung niên tóc búi gọn, áo bà ba; con trai/con gái trẻ, đồng phục đi học/đi làm; giữ nguyên ngoại hình, trang phục, màu da, tỉ lệ nhân vật suốt 10 cảnh; I2V thật, không zoompan giả.",
+  "episode": 1,
+  "format": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập × 2 cảnh (cảnh lẻ: điều ta chê phiền 5s -> cảnh chẵn: góc nhìn người khác ước mơ 5s)",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "ky_thuat_san_xuat": "Vẽ ảnh 3D stylized trước (artist) + chuyển động camera & biểu cảm 3D mượt (animator I2V)",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm 3-4 từ/nhịp ở 1/3 dưới khung hình, khóa phụ đề trước animator, không cắt giữa câu",
+    "so_scene": 10,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json — TẠM DỪNG tạo video/ảnh trên Muse theo luật bắt buộc. Tên file SFX là tag theo assets/sfx/ của xưởng; tổ sản xuất xác nhận tên file thực tế khi dựng. Chia animator tối đa 6 clip/lượt chat: lô A cảnh 1-6, lô B cảnh 7-10. Không tự đăng bài; chờ chủ page duyệt trên Telegram.",
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "lich_dang_goi_y": "21:30",
+  "ma_bai": "GNCS-20261202-MY-ME-CAN-NHAN",
+  "ngay": "2026-12-02",
+  "nhan_vien": "Mỹ",
+  "nhom": "gia_dinh",
+  "qc_luat_kenh": {
+    "cam_co_trang_trung_quoc_chu_rac": true,
+    "cam_zoompan_gia": true,
+    "chi_i2v_that": true,
+    "hook_0_3s_vao_thang_tinh_huong": true,
+    "khoa_ngoai_hinh_nhan_vat_theo_bible": true,
+    "moi_cap_doi_lap_co_twist_o_canh_cuoi": true,
+    "negative_prompt_o_root": true,
+    "phu_de_toi_da_15_chu_voiceover_moi_canh": true
+  },
+  "scenes": [
+    {
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "hook": true,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: early morning bedroom, young Vietnamese adult buried under blanket as alarm clock rings, mother silhouette at door calling, warm dawn light through window, no text, no watermark",
+      "motion": "Camera pushes toward the blanket as the young adult pulls it over their head; alarm clock shakes on the nightstand",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "chuong_bao_thuc"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "tieng_goi_day"
+        }
+      ],
+      "voiceover": "Sáng nào mẹ cũng gọi dậy sớm, nghe mà bực cả mình."
+    },
+    {
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: same morning, mother already up since 5am in small kitchen, stirring a pot of porridge, steam rising, apron on, gentle focused face, no text, no watermark",
+      "motion": "Mother stirs the porridge pot in a slow circle; steam curls up past her face",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "nuoc_soi"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "muong_khuay_noi"
+        }
+      ],
+      "voiceover": "Mẹ đã dậy từ năm giờ, chỉ để kịp nấu bữa sáng."
+    },
+    {
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: breakfast table, mother pointing at the clock urging hurry while the young adult eats slowly scrolling a phone, rice bowl and chopsticks, morning light, no text, no watermark",
+      "motion": "Mother taps the clock face twice; the young adult sighs and puts the phone face down",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "dua_go_bat"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "tieng_dong_ho"
+        }
+      ],
+      "voiceover": "Ăn nhanh lên, trễ giờ rồi — câu nào cũng nghe như quát."
+    },
+    {
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: same table, mother quietly slides her own untouched bowl of porridge toward the child and packs a small lunchbox, soft smile, no text, no watermark",
+      "motion": "Mother's hand slides the full bowl across the table; steam rises from the packed lunchbox",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "goi_hop_com"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "tieng_tho_nhe"
+        }
+      ],
+      "voiceover": "Mẹ nhịn phần của mình, chỉ sợ con đói bụng."
+    },
+    {
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: doorway, mother fussing over the child's collar and shirt, straightening it while the child rolls eyes, schoolbag on shoulder, no text, no watermark",
+      "motion": "Mother smooths the wrinkled collar with both hands; the child looks away impatiently",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "vai_ao"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "tieng_tho_dai"
+        }
+      ],
+      "voiceover": "Mặc thế này à, áo nhăn hết cả — mẹ soi từng ly."
+    },
+    {
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: night before, mother ironing the same shirt under a warm lamp while the house sleeps, iron steaming gently, no text, no watermark",
+      "motion": "The iron glides slowly across the shirt; a thin line of steam rises under the lamp",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "ban_la_hoi_nuoc"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "dem_khuya_yen_tinh"
+        }
+      ],
+      "voiceover": "Tối qua mẹ ủi áo đến khuya, sợ con lạnh sáng nay."
+    },
+    {
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: evening kitchen, mother waving a ladle and saying the child should not expect dinner if home late, child sulking at the door, no text, no watermark",
+      "motion": "Mother waves the ladle once and turns back to the stove; the child pouts and steps out",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "muoi_chao"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "cua_dong"
+        }
+      ],
+      "voiceover": "Về muộn thì đừng ăn cơm — nghe mà tủi thân."
+    },
+    {
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: late night kitchen, mother reheating a covered bowl of rice and soup for the returning child, warm light, gentle waiting face, no text, no watermark",
+      "motion": "Mother lifts the lid off the pot; warm steam rises as she sets the bowl down",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "noi_com_ham"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "tieng_buoc_chan"
+        }
+      ],
+      "voiceover": "Mẹ để phần cơm, hâm lại chờ con về."
+    },
+    {
+      "clip": "scene_09.mp4",
+      "duration_s": 5.0,
+      "id": 9,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: morning bedroom, young adult waking alone to a silent house, empty doorway, blanket half off, confused look, cold blue morning light, no text, no watermark",
+      "motion": "The young adult sits up slowly and stares at the empty doorway; the room stays still",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "phong_vang_lang"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "tieng_tho_dai"
+        }
+      ],
+      "voiceover": "Con tưởng mẹ là người khó tính nhất nhà."
+    },
+    {
+      "clip": "scene_10.mp4",
+      "duration_s": 5.0,
+      "id": 10,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: same morning, young adult standing in the quiet kitchen looking at the cold stove and the note on the table, eyes softening, warm light returning through the window, no text, no watermark",
+      "motion": "Camera drifts from the cold stove to the young adult's softening face as they pick up the note",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "giay_note"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "nhac_curiosity_nhe"
+        }
+      ],
+      "voiceover": "Một hôm mẹ im lặng, mới biết tiếng cằn nhằn là thương."
+    }
+  ],
+  "slug": "goc-nhin-cuoc-song-3d",
+  "tieu_de": "Mẹ Cằn Nhằn Mỗi Sáng — Nghe Thì Phiền, Vắng Một Hôm Mới Nhớ",
+  "twist": "Cặp 5 lật toàn bộ: mẹ không còn cằn nhằn nữa, con mới nhận ra đó là thương."
+}
