@@ -1,4 +1,8 @@
-# Giao thức cải tiến · Muse Chính Kiểm Soát & Đội Muse Phụ (v4.0)
+# Giao thức cải tiến · Muse Chính Kiểm Soát & Đội Muse Phụ (v4.1)
+
+> **[CẬP NHẬT TẠM THỜI] CHẾ ĐỘ KHÔNG TẠO VIDEO TRÊN MUSE (`tam_dung_tao_video_muse = true`):**
+> Công cụ tạo video/ảnh trên Muse đang lỗi nên **chưa xin thêm Muse mới** và **tạm dừng giao việc tạo clip/ảnh (`artist`, `animator`)**.
+> Dùng toàn bộ **25 hồ sơ Muse có sẵn** để làm 4 việc nhẹ, ổn định: **(1) Khảo sát thị trường**, **(2) Kiếm content & viết kịch bản `episode.json`**, **(3) Phân tích video mẫu**, **(4) Theo dõi đăng bài & kiểm soát video hiện hữu**.
 
 Bản nâng cấp rút ra từ dữ liệu thật trên Hub `:8110` (`td08`, `td05`, `ep50`) và 2 kênh mới (`sa-ban-lang-que`, `goc-nhin-cuoc-song-3d`).
 

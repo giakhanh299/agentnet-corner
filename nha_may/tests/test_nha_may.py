@@ -136,6 +136,7 @@ class TestXuongTheoDoiBanGiamDoc(unittest.TestCase):
             ngay = dt.date.today().isoformat()
             tab = "K_DO_VUI"
             specs = vong_lam_viec.de_bai_ngay("do-vui", kenh, vong_lam_viec.tom_tat_so(so, tab, ngay), ngay)
+            self.assertTrue(specs[0]["payload"]["tam_dung_tao_video_muse"])
             self.assertEqual([s["payload"]["vai"].split(" ·")[0] for s in specs], ["1. Minh", "2. Tuệ", "3. Mỹ", "4. Phát", "5. Mẫn"])
             tasks = [{"id": f"t{i}", "dedup": s["dedup"]} for i, s in enumerate(specs)]
             self.assertEqual(vong_lam_viec.ghi_viec_vao_so(so, tab, specs, tasks, ngay), 5)

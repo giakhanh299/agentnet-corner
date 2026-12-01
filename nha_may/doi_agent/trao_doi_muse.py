@@ -23,14 +23,14 @@ FILE_TASK = "trao_doi_muse_tasks.json"
 
 def noi_dung_chief() -> str:
     return (
-        "[NÂNG CẤP NHÀ MÁY 5 TẦNG · PHỐI HỢP ANTIGRAVITY ⇄ MUSE] "
-        "Chủ dự án đã lập 2 nhánh kênh mới (sa-ban-lang-que & goc-nhin-cuoc-song-3d) kèm 3 tập mẫu/kênh và bộ character_bible.json. "
-        "Yêu cầu Muse Chính cập nhật ngay 4 quy tắc kiểm soát bài đăng & video hiện hữu: "
-        "(1) Rà và dứt điểm 3 lỗi đang lặp trong recent_scores/rework_episodes: thiếu trường motion hoặc motion chung chung, video dưới ngưỡng thời lượng (td05/td08 ~25s < 55s), và mất/cắt phụ đề ở các khung hình; "
-        "(2) Khi viết hoặc nâng cấp episode.json cho 2 kênh mới, KHÔNG đặt từ phủ định (no text/no watermark/no hanfu) vào image_prompt dương — tách toàn bộ vào negative_prompt ở root; "
-        "(3) Chia nhỏ lô chống nghẽn animator: artist <= 5-9 ảnh/lô, animator <= 5-6 clip AI I2V/lượt (cấm zoompan giả); "
-        "(4) Mọi video chỉ qua QC >= 80đ mới gửi duyệt Telegram, tuyệt đối không tự đăng (L012/L056). "
-        "Hãy ưu tiên kiểm tra các tập rework (như ep50, td05, td08) và báo cáo trạng thái kho + nút thắt animator hiện tại."
+        "[CẬP NHẬT KHẨN v4.1 · CHỈ KHẢO SÁT, KIẾM CONTENT, PHÂN TÍCH & THEO DÕI — TẠM DỪNG TẠO VIDEO] "
+        "Chủ dự án chỉ thị: công cụ tạo video trên Muse đang lỗi, KHÔNG xin thêm Muse mới và TẠM DỪNG giao task tạo video/ảnh (artist/animator) cho tới khi có lệnh mở lại. "
+        "Chuyển toàn bộ đội Muse có sẵn sang 4 việc chính: "
+        "(1) Khảo sát trend & phân tích video mẫu triệu view cho các kênh (sa-ban-lang-que, goc-nhin-cuoc-song-3d, tap-lam-content-k08, phim-ma-dan-gian); "
+        "(2) Kiếm content & viết kho kịch bản episode.json + caption sạch (nhớ tách toàn bộ từ phủ định vào negative_prompt ở root, không nhét vào image_prompt dương); "
+        "(3) Theo dõi đăng bài & kiểm soát video hiện hữu: rà lỗi hệ thống đã thấy trên Hub (td05/td08 thiếu motion & dưới 55s, ep50 cắt phụ đề & kể gián tiếp), đối chiếu kho 7 ngày và lịch đăng (không tự đăng L012/L056); "
+        "(4) Đo số liệu bài đã đăng và cập nhật luat.md. "
+        "Hãy điều phối các Muse Phụ rảnh sang vai research/verify/director để phục vụ 4 việc trên và báo cáo lại tình hình video hiện hữu."
     )
 
 
@@ -51,27 +51,29 @@ def spec_trao_doi_muse_phu(ngay: str) -> list[dict]:
     }
     return [
         {
-            "dedup": f"nhamay:traodoi:{ngay}:research",
+            "dedup": f"nhamay:traodoi:{ngay}:v41:research",
             "project": "research",
             "assigned_to": "research",
-            "kind": "nha_may_cai_tien_phoi_hop",
+            "kind": "nha_may_khao_sat_content",
             "auto_verify": False,
             "payload": {
                 **chung,
-                "hoi_muse_phu": "Từ kinh nghiệm chạy các kênh trước (Tập Làm Content, Tiền và Đời, Phim Ma), các bạn góp ý gì để 2 kênh mới sa-ban-lang-que & goc-nhin-cuoc-song-3d dựng mượt, không lặp lỗi phụ đề/thời lượng và chia lô hiệu quả nhất với đội Antigravity?",
-                "nop_ve": {"xac_nhan_quy_tac": True, "gop_y_cai_tien": ["..."], "de_xuat_chia_lo": "..."},
+                "che_do": "TẠM DỪNG TẠO VIDEO/ẢNH — CHỈ KHẢO SÁT, PHÂN TÍCH VIDEO, KIẾM CONTENT & VIẾT KỊCH BẢN",
+                "hoi_muse_phu": "Tạm thời không tạo video do lỗi công cụ Muse. Các bạn tập trung 100% vào khảo sát trend, phân tích video mẫu và viết kho kịch bản sạch. Góp ý gì để kho content & phân tích đạt chuẩn ngay trước khi mở lại khâu dựng video?",
+                "nop_ve": {"xac_nhan_quy_tac": True, "gop_y_cai_tien": ["..."], "ke_hoach_content": "..."},
             },
         },
         {
-            "dedup": f"nhamay:traodoi:{ngay}:verify",
+            "dedup": f"nhamay:traodoi:{ngay}:v41:verify",
             "project": "research",
             "assigned_to": "verify",
-            "kind": "nha_may_qc_quy_chuan",
+            "kind": "nha_may_theo_doi_bai_dang",
             "auto_verify": False,
             "payload": {
                 **chung,
-                "hoi_muse_verify": "Đọc tiêu chuẩn QC của 2 kênh mới (luat.md) và phản hồi: tiêu chí nào dễ chấm nhầm hoặc cần siết thêm máy quét 0-token trước khi gửi chủ dự án duyệt?",
-                "nop_ve": {"xac_nhan_quy_tac": True, "diem_can_siet_qc": ["..."], "de_xuat_bo_sung_lint": ["..."]},
+                "che_do": "TẠM DỪNG TẠO VIDEO/ẢNH — CHỈ THEO DÕI ĐĂNG BÀI & KIỂM SOÁT VIDEO/CONTENT HIỆN HỮU",
+                "hoi_muse_verify": "Rà giúp các video/kịch bản hiện hữu (td05, td08, ep50 và kho bài các kênh), đồng thời góp ý cách theo dõi lịch đăng + siết QC 0-token trong lúc tạm dừng tạo video mới.",
+                "nop_ve": {"xac_nhan_quy_tac": True, "loi_hien_huu_can_sua": ["..."], "de_xuat_theo_doi": ["..."]},
             },
         },
     ]
