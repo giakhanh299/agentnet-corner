@@ -1,0 +1,41 @@
+{
+  "_ghi_chu": "Thiết lập đội agent phối hợp Antigravity + Muse riêng cho kênh Góc Nhìn Cuộc Sống 3D. Việc giống nhau được chia nhỏ 1 tập/agent để chạy song song.",
+  "giai_doan_dau_antigravity_va_muse": {
+    "chia_nho_theo_loai_viec": [
+      {
+        "nhom": "A1_phan_tich_va_luat",
+        "ai": "Antigravity Coordinator",
+        "model": "claude-opus-5-5-high",
+        "so_luong": 1,
+        "viec": "Phân tích video mẫu tải về, chốt cấu trúc 5 cặp 50s, character_bible.json, luật cứng"
+      },
+      {
+        "nhom": "A2_viet_kich_ban_lo_dau",
+        "ai": "Antigravity Swarm (chia nhỏ 1 tập / agent)",
+        "model": "claude-sonnet-5-5-medium",
+        "so_luong": 3,
+        "viec": "Mỗi micro-agent viết 1 kịch bản 10 cảnh (ep01, ep02, ep03) với chủ đề khác nhau nhưng cùng khuôn 5 cặp đối lập"
+      },
+      {
+        "nhom": "A3_kiem_cheo_kich_ban",
+        "ai": "Antigravity Micro-QC",
+        "model": "gemini-4-neon-low",
+        "so_luong": 1,
+        "viec": "Đọc chéo cả 3 kịch bản (tách khỏi agent viết), bắt lỗi dài chữ, lặp mô-típ, sai văn phong Việt hoặc sai định dạng"
+      },
+      {
+        "nhom": "M1_ve_3d_va_i2v_muse",
+        "ai": "Đội Muse trên Hub :8110",
+        "roles_hub": ["artist", "animator"],
+        "chia_nho": "artist vẽ theo lô 5 cảnh (cảnh 1-5 và 6-10); animator làm <= 5 clip I2V/lượt (khớp hạn mức 6 clip/lượt của Muse)"
+      },
+      {
+        "nhom": "M2_qc_thanh_pham",
+        "ai": "Python 0-token + Muse verify / Gemini Neon Low",
+        "cong_cu": ["bridges/qc_engine.py", "auto99/qc_verify.py"],
+        "viec": "Đo 1080x1920, -15 LUFS, chặn zoompan; kiểm contact sheet 3x2 trước khi gửi @Box_man1_bot duyệt"
+      }
+    ]
+  },
+  "quy_tac_chuyen_giao": "Sau khi 3 tập pilot qua cửa QC (>= 80đ) và kênh chạy ổn 5 ngày qua vong_lam_viec.py, Antigravity rút khỏi bước viết hằng ngày để đội 5 nhân viên + Muse tự vận hành; Antigravity chỉ trực lệnh treo 4 lần/ngày."
+}

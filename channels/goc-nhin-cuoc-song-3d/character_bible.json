@@ -1,0 +1,18 @@
+{
+  "channel": "goc-nhin-cuoc-song-3d",
+  "version": "1.0",
+  "visual_dna": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "style": "Clean stylized 3D CGI animation in the spirit of modern Pixar/Unreal animated emotional shorts, expressive facial acting, soft natural cinematic lighting, subtle shallow depth of field, rich Vietnamese everyday textures",
+    "negative_prompt": "text, subtitle, watermark, AIGC label, photorealistic uncanny valley, horror gore, anime 2D flat, chibi, ancient chinese hanfu, distorted extra fingers, stiff mannequin pose"
+  },
+  "color_grammar": {
+    "odd_scenes_annoyance": "Bright crisp everyday lighting, slightly saturated cool-neutral tones showing impatience or taking things for granted",
+    "even_scenes_reversal": "Soft warm-amber or cool melancholy overcast tones, intimate close-ups focusing on eyes, hands, or empty keepsakes"
+  },
+  "setting_vn": {
+    "home": "Vietnamese modest living room/dining table with wooden table, metal spoons, ceramic rice bowls, ceiling fan, altar with warm incense glow in reversal scenes",
+    "street_school": "Vietnamese schoolyard, alleyways with electric poles, motorbike helmets, street plastic stools, rain ponchos, glowing smartphone screen in quiet dark room"
+  }
+}

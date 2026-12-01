@@ -5,20 +5,68 @@
   "nhanh": "feat/kenh-goc-nhin-cuoc-song-3d",
   "tab_so_chung": "K_GOC_NHIN_CUOC_SONG_3D",
   "ngay_tao": "2026-12-01",
+  "kenh_mau": {
+    "ten": "Zack D. Films",
+    "link": "https://www.facebook.com/share/r/1BE8bu77Jc/?mibextid=wwXIfr",
+    "video_id": "2582700832157370",
+    "tieu_de_goc": "What You Have Is Someone Else’s Dream",
+    "ghi_nhan": "1.4M views · 75K reactions · 52.27s · 1080x1920 · 5 cặp đối lập ức chế -> lật cảm xúc"
+  },
   "fanpage": "",
   "thu_muc_fb_cho_duyet": "",
   "dinh_dang": {
     "kho": "1080x1920",
-    "do_dai_s": 60,
-    "so_shot": 11,
-    "giong": "",
+    "do_dai_s": 50,
+    "so_shot": 10,
+    "cau_truc": "5 cặp đối lập × 2 cảnh (Cảnh lẻ: điều ta chê phiền 5s -> Cảnh chẵn: góc nhìn người khác ước mơ 5s)",
+    "giong": "phonui",
     "mau": "vivid_doc",
     "nhac": "curiosity",
-    "aigc_label": false
+    "phu_de": "chữ trắng to đậm 3-4 từ/nhịp ở 1/3 dưới khung hình",
+    "aigc_label": false,
+    "kieu_chuyen_dong": "ai_i2v_only"
   },
-  "lich_dang": ["06:00", "09:00", "14:00", "16:00", "19:00"],
-  "so_bai_moi_ngay": 5,
+  "lich_dang": ["07:00", "12:00", "18:00", "21:00"],
+  "so_bai_moi_ngay": 4,
   "kho_toi_thieu_ngay": 7,
-  "hashtag_co_dinh": [],
-  "nhan_vien": {}
+  "hashtag_co_dinh": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "doi_agent": "channels/goc-nhin-cuoc-song-3d/doi_agent_trien_khai.json",
+  "nhan_vien": {
+    "minh": {
+      "nhiem_vu": [
+        "Kiểm kho K_GOC_NHIN_CUOC_SONG_3D (cần >= 28 bài cho 7 ngày) và danh sách chủ đề 5-lát-cắt đã làm để không trùng mô-típ.",
+        "Chia đều các lát cắt đời thường Việt Nam (gia đình, trường học, công việc, tuổi thơ, sức khỏe) thành chỉ tiêu 4 bài/ngày."
+      ]
+    },
+    "tue": {
+      "nhiem_vu": [
+        "Săn các video 3D storytelling triệu view kiểu Zack D. Films và tình huống đời thường Việt Nam gây đồng cảm mạnh.",
+        "Đề xuất 5 chủ đề mới mỗi ngày, mỗi chủ đề đủ 5 cặp đối lập (Điều ta đang chán ghét <-> Ước mơ của người khác)."
+      ]
+    },
+    "my": {
+      "nhiem_vu": [
+        "Viết episode.json 10 cảnh (50s) chia thành 5 cặp tương phản 5s+5s đúng cấu trúc 1BE8bu77Jc.",
+        "Cảnh lẻ tạo cảm giác bực bội/thờ ơ quen thuộc; cảnh chẵn lật ngược góc nhìn khiến người xem chững lại. Bám character_bible.json."
+      ]
+    },
+    "phat": {
+      "nhiem_vu": [
+        "Kiểm phụ đề ngắn 3-4 từ/nhịp, -15 LUFS, 1080x1920, không zoompan giả qua qc_engine.py + qc_verify.py.",
+        "Gửi Telegram qua @Box_man1_bot xin duyệt 1 chạm. Không tự đăng (L012/L056)."
+      ]
+    },
+    "man": {
+      "nhiem_vu": [
+        "Đo retention ở mốc 10s (cặp 1), 30s (cặp 3) và 50s (cú chốt cuối) để xem cặp nào yếu làm người xem lướt qua.",
+        "Cập nhật luật mới vào luat.md và đề xuất sửa wf nếu cần đổi thời lượng hoặc nhịp lời dẫn."
+      ]
+    }
+  }
 }
