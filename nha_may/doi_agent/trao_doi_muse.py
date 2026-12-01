@@ -79,19 +79,87 @@ def spec_trao_doi_muse_phu(ngay: str) -> list[dict]:
     ]
 
 
-def gui() -> dict:
+def spec_phan_tich_gio_dang_va_kiem_soat(ngay: str, bao_cao: dict) -> tuple[str, list[dict]]:
+    """Tạo chỉ thị cho Muse Chính + 2 task cho Muse Phụ từ số liệu kiểm kê thật của 12 kênh hiện tại."""
+    tom_tat = [
+        {
+            "id": k["channel_id"], "ten": k["ten"], "active": k["active"],
+            "slots_video": k["slots_video"], "slots_anh": k["slots_anh"],
+            "cho_up_03": k["cho_up"], "cho_duyet_02": k["cho_duyet"], "failed_99": k["failed_folder"],
+            "canh_bao": k["canh_bao"],
+        }
+        for k in bao_cao.get("kenh", [])
+    ]
+    chief_cmd = (
+        "[TRỌNG TÂM: PHÂN TÍCH GIỜ ĐĂNG & KIỂM SOÁT 12 KÊNH HIỆN TẠI — KHÔNG TẠO VIDEO] "
+        f"Kết quả kiểm kê thật ngày {ngay}: "
+        "(1) Đầu ra đăng bài bị kẹt do BitBrowser API offline (211+ lần) và file missing (167+ lần); daily_metrics chưa kéo được view thật; "
+        "(2) 11/12 kênh dồn slot video vào 11:00–13:30 và 12/12 kênh dồn ảnh vào 17:00–19:50 trong khi max_workers=3; KENH_010 slot 07:00 đụng quiet_hours 22:30–08:00; "
+        "(3) 3 kênh active nhưng rỗng kho 03_CHUAN_BI_UP=0: KENH_002 Bật Phim Lên, KENH_009 Mindset Simp, KENH_010 Người Đưa Tin 24H; KENH_007 có 15 file 99_FAILED. "
+        "Yêu cầu Muse Chính điều phối Muse Phụ tập trung kiểm soát tồn kho các kênh đang có (không tạo clip mới) và thẩm định phương án giãn giờ đăng 4 khung (08:05-09:30, 11:15-13:30, 17:15-19:30, 20:00-22:00)."
+    )
+    specs = [
+        {
+            "dedup": f"nhamay:giodang:{ngay}:research",
+            "project": "research",
+            "assigned_to": "research",
+            "kind": "nha_may_phan_tich_gio_dang",
+            "auto_verify": False,
+            "payload": {
+                "che_do": "KHÔNG TẠO VIDEO — TẬP TRUNG PHÂN TÍCH GIỜ ĐĂNG",
+                "quiet_hours": bao_cao.get("quiet_hours"),
+                "max_workers": bao_cao.get("max_workers"),
+                "kenh_hien_tai": tom_tat,
+                "yeu_cau": [
+                    "Phân tích lỗi dồn cục 11:00-13:30 (video) và 17:00-19:50 (ảnh), đề xuất lịch đăng mới cho từng kênh trong 12 kênh + 2 kênh mới (sa-ban-lang-que, goc-nhin-cuoc-song-3d).",
+                    "Mỗi slot cách nhau >= 20 phút để tránh nghẽn max_workers=3, né quiet_hours 22:30-08:00, khớp hành vi người Việt (tài chính/tin tức sáng, kiến thức trưa, chữa lành chiều, phim/tâm linh tối).",
+                ],
+                "nop_ve": {"lich_de_xuat": [{"channel_id": "...", "slots_video": ["..."], "slots_anh": ["..."], "ly_do": "..."}]},
+            },
+        },
+        {
+            "dedup": f"nhamay:kiemsoat:{ngay}:verify",
+            "project": "research",
+            "assigned_to": "verify",
+            "kind": "nha_may_kiem_soat_kenh_hien_tai",
+            "auto_verify": False,
+            "payload": {
+                "che_do": "KHÔNG TẠO VIDEO — KIỂM SOÁT KÊNH HIỆN TẠI",
+                "kenh_hien_tai": tom_tat,
+                "top_errors_db": bao_cao.get("top_errors_db"),
+                "yeu_cau": [
+                    "Lập thứ tự ưu tiên xử lý 12 kênh hiện tại: (a) 3 kênh active rỗng 03_CHUAN_BI_UP (KENH_002, KENH_009, KENH_010), (b) 9 kênh có sẵn 5-10 video chờ up nhưng kẹt BitBrowser/missing file, (c) xử lý 15 file 99_FAILED ở KENH_007.",
+                    "Đề xuất quy trình đối chiếu 03_CHUAN_BI_UP với DB để không bao giờ lặp lỗi Video file missing.",
+                ],
+                "nop_ve": {"thu_tu_uu_tien": [{"channel_id": "...", "hanh_dong": "...", "muc_khan": "cao|trung_binh"}], "checklist_chong_loi": ["..."]},
+            },
+        },
+    ]
+    return chief_cmd, specs
+
+
+def gui(che_do_giodang: bool = False) -> dict:
     import chief_llm_commander as clc  # nạp khi cần
 
     ngay = dt.date.today().isoformat()
     so = khoi_tao()
     ket_qua: dict = {"chief": None, "hub_tasks": []}
+    if che_do_giodang:
+        sys.path.insert(0, str(NM / "theo_doi"))
+        import kiem_soat_kenh as ks
+
+        bao_cao = ks.quet_hien_trang()
+        chief_txt, specs = spec_phan_tich_gio_dang_va_kiem_soat(ngay, bao_cao)
+    else:
+        chief_txt, specs = noi_dung_chief(), spec_trao_doi_muse_phu(ngay)
+
     try:
         tok = clc.get_invite_token()
-        ket_qua["chief"] = clc.send_chief_command(tok, noi_dung_chief(), source="owner_cli")
+        ket_qua["chief"] = clc.send_chief_command(tok, chief_txt, source="owner_cli")
     except Exception as e:  # noqa: BLE001
         ket_qua["chief"] = {"ok": False, "error": str(e)[:200]}
 
-    tasks = hub.gui_viec(spec_trao_doi_muse_phu(ngay))
+    tasks = hub.gui_viec(specs)
     ket_qua["hub_tasks"] = tasks
     f = so.thu_muc / FILE_TASK
     cu = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
@@ -118,10 +186,11 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gui", action="store_true")
+    ap.add_argument("--gio-dang", action="store_true", help="gửi nhiệm vụ phân tích giờ đăng & kiểm soát 12 kênh")
     ap.add_argument("--thu", action="store_true")
     a = ap.parse_args()
     if a.gui:
-        print(json.dumps(gui(), ensure_ascii=False, indent=2))
+        print(json.dumps(gui(che_do_giodang=a.gio_dang), ensure_ascii=False, indent=2))
     elif a.thu:
         print(json.dumps(thu(), ensure_ascii=False, indent=2))
     else:

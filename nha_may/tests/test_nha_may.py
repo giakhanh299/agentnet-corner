@@ -14,6 +14,7 @@ for p in ["", "rd", "qc", "xuong", "theo_doi", "ban_giam_doc"]:
 import bang_dieu_khien  # noqa: E402
 import bao_cao_tong  # noqa: E402
 import cua_qc  # noqa: E402
+import kiem_soat_kenh  # noqa: E402
 import nghien_cuu_kenh  # noqa: E402
 import tai_nguyen  # noqa: E402
 import tao_kenh  # noqa: E402
@@ -172,6 +173,25 @@ class TestXuongTheoDoiBanGiamDoc(unittest.TestCase):
             self.assertEqual(tong["dem"]["xuong"], 2)
             self.assertIn("VIỆC CẦN BẠN QUYẾT", bao_cao_tong.bao_cao_chu(tong))
             self.assertNotIn("/*__DATA__*/", bao_cao_tong.dung_trang(tong))
+
+    def test_kiem_soat_kenh_va_quiet_hours(self):
+        with tempfile.TemporaryDirectory() as t:
+            tp = pathlib.Path(t)
+            cfg_s = tp / "system.json"
+            cfg_s.write_text(json.dumps({"quiet_hours_enabled": True, "quiet_hours_start": "22:30", "quiet_hours_end": "08:00", "max_workers": 3}), encoding="utf-8")
+            cfg_c = tp / "channels.json"
+            cfg_c.write_text(json.dumps([
+                {"channel_id": "KENH_010", "name": "Tin", "active": True, "schedule_slots": ["07:00"], "image_schedule_slots": ["17:00"], "daily_quota": 3},
+                {"channel_id": "KENH_008", "name": "Content", "active": True, "schedule_slots": ["11:20"], "image_schedule_slots": ["19:15"], "daily_quota": 3},
+            ]), encoding="utf-8")
+            up = tp / "videos_upload"
+            (up / "KENH_008_ChiDepDiCau" / "03_CHUAN_BI_UP").mkdir(parents=True)
+            for i in range(7):
+                (up / "KENH_008_ChiDepDiCau" / "03_CHUAN_BI_UP" / f"v{i}.mp4").write_text("x", encoding="utf-8")
+            kq = kiem_soat_kenh.quet_hien_trang(cfg_c, cfg_s, up, tp / "missing.db")
+            self.assertEqual(kq["kenh"][0]["muc_do"], "do")  # KENH_010 rỗng kho 03_CHUAN_BI_UP
+            self.assertIn("quiet_hours", kq["kenh"][0]["canh_bao"])
+            self.assertEqual(kq["kenh"][1]["muc_do"], "xanh")  # KENH_008 đủ 7 bài và không đụng quiet_hours
 
 
 if __name__ == "__main__":
