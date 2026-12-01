@@ -250,17 +250,17 @@ def chu_de_vong_ke(ngay: str, stt: int) -> tuple[str, str, list[dict]]:
     elif vong == 1:
         ma = f"{ngay}:v2_chot_lich_gio_dang"
         chief = (
-            "[NHỊP 15P · VÒNG 2/4] Đọc phan_tich_gio_dang.md (link raw nhánh feat/nha-may), đối chiếu đề xuất từ 2083dfca và 5d1fb06a "
-            "để chốt bảng giờ đăng cuối cùng cho 12 kênh cũ + 2 kênh mới (cách >=20p, né quiet_hours 22:30-08:00)."
+            "[NHỊP 15P · VÒNG 2/4] Đọc phan_tich_gio_dang.md (link raw nhánh feat/nha-may): ưu tiên GIỜ VÀNG NHIỀU VIEW "
+            "(trưa 11:15-13:30 và tối 19:00-22:15, tránh đẩy bài chính vào 14:00-16:00, giữ đa slot cho kênh ngắn) để chốt lịch 14 kênh."
         )
         specs = [{
             "dedup": f"nhamay:15p:{ma}:research", "project": "research", "assigned_to": "research",
             "kind": "nha_may_chot_lich_14_kenh", "auto_verify": False,
             "payload": {
-                "che_do": "KHÔNG TẠO VIDEO — CHỐT GIỜ ĐĂNG 14 KÊNH",
+                "che_do": "KHÔNG TẠO VIDEO — CHỐT GIỜ ĐĂNG NHIỀU VIEW 14 KÊNH",
                 "link_phan_tich": LINK_NHANH["phan_tich_gio_dang"],
-                "yeu_cau": "Hợp nhất lịch đăng cho 14 kênh thành 1 bảng duy nhất không trùng khung giờ, phân rõ cụm A/B/C/D và ghi rõ khung nào đón giờ cao điểm VN.",
-                "nop_ve": {"bang_gio_chot": [{"channel_id": "...", "video": ["..."], "anh": ["..."], "cum": "..."}]},
+                "yeu_cau": "Tối ưu cho LƯỢT XEM CAO NHẤT (dồn vào khung vàng trưa 11:15-13:30, tan tầm 17:30-18:50, tối vàng 19:00-22:15; giãn >=15-20p; tránh bỏ bài chính vào 14:00-16:00; giữ 2-4 slot cho kênh ngắn) + gợi ý dời khung cuối tuần T7-CN.",
+                "nop_ve": {"bang_gio_chot": [{"channel_id": "...", "video": ["..."], "anh": ["..."], "cuoi_tuan": ["..."], "cum": "..."}]},
             },
         }]
     elif vong == 2:
