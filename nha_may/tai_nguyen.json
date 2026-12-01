@@ -7,6 +7,7 @@
       "cong_cu": {
         "bao_cao_tong": "nha_may/ban_giam_doc/bao_cao_tong.py",
         "bao_telegram": "nha_may/ban_giam_doc/bao_telegram.py",
+        "doi_agent": "nha_may/doi_agent/cau_hinh_agent.json",
         "duyet_telegram": "auto99/telegram_gate.py",
         "phong_hop_muse": "bridges/muse_telegram_council.py",
         "nghe_telegram": "bridges/muse_mtproto_listener.py",

@@ -1,0 +1,99 @@
+{
+  "_ghi_chu": "Bản phân công đội agent Antigravity phối hợp cùng đội Muse trong giai đoạn đầu lập kênh và khi xử lý lô lớn. Nguyên tắc: việc nặng tư duy dùng model lớn; việc lặp giống nhau (viết nhiều tập, soát nhiều cảnh) chia nhỏ thành nhiều agent song song dùng model vừa/nhẹ; việc đo đạc kỹ thuật chạy Python 0-token.",
+  "giai_doan": {
+    "0_soi_kenh_mau": {
+      "muc_tieu": "Thu thập dữ liệu thật từ link kênh/video mẫu (không đoán mò)",
+      "ai_lam": [
+        {
+          "ten": "scout_browser",
+          "nen_tang": "antigravity_subagent",
+          "type": "browser",
+          "viec": "Mở link FB/TikTok/YT, chụp ảnh tab Reels, lấy tên page, lượt xem, thời lượng, mô tả hình & âm thanh"
+        },
+        {
+          "ten": "tai_va_cat_khung",
+          "nen_tang": "python_0_token",
+          "cong_cu": "video-pipeline/analyze_video.py",
+          "viec": "Nếu tải được video mẫu: đo nhịp cắt cảnh, lấy khung 0/1/2s, tách âm thanh"
+        }
+      ]
+    },
+    "1_thiet_ke_kenh": {
+      "muc_tieu": "Chốt công thức viral, Visual DNA, character_bible.json, kenh.json, luat.md, 5 phòng ban",
+      "ai_lam": [
+        {
+          "ten": "kien_truc_kenh",
+          "nen_tang": "antigravity_coordinator",
+          "model_khuyen_nghi": ["claude-opus-5-5-high", "gemini-4-hydrogen-high"],
+          "viec": "Phân tích ảnh/dữ liệu từ scout, đối chiếu kho công cụ (studio/, assets/sfx/), tách nhánh feat/kenh-<slug> + tạo tab Sheet"
+        },
+        {
+          "ten": "chot_visual_dna_thu",
+          "nen_tang": "antigravity_subagent",
+          "type": "image-generator",
+          "viec": "Tạo thử 1-2 ảnh Master Cast / khung cảnh chuẩn ngay lúc đầu để chủ dự án duyệt gu trước khi giao Muse vẽ hàng loạt"
+        }
+      ]
+    },
+    "2_san_xuat_lo_dau_chia_nho": {
+      "muc_tieu": "Chia nhỏ các việc giống nhau để nhiều agent nhỏ chạy song song, tránh 1 agent làm 10-30 tập bị lặp ý/tràn ngữ cảnh",
+      "chia_nho": {
+        "kich_ban_song_song": {
+          "co_che": "swarm (tasks=[tap_1..tap_N]) hoặc run_workflow parallel",
+          "dinh_muc_moi_agent": "1-2 tập / agent (nếu tập dài 36-40 cảnh thì 1 tập / agent)",
+          "model_khuyen_nghi": ["claude-sonnet-5-5-medium", "gemini-4-carbon-medium"],
+          "ly_do": "Tiếng Việt mượt, bám character_bible.json, không tốn quota Opus/High cho việc lặp khuôn"
+        },
+        "ve_anh_va_clip_muse": {
+          "co_che": "Hub :8110 (nha_may/xuong/vong_lam_viec.py + studio/pipeline/)",
+          "dinh_muc_moi_luot": "Muse artist theo từng Hồi (<= 9 ảnh/lô); Muse animator <= 6 clip AI I2V/lượt",
+          "ly_do": "Khớp hạn mức 6 video AI/lượt của Muse, tránh BLOCKED"
+        }
+      }
+    },
+    "3_qc_kep": {
+      "muc_tieu": "Kiểm chéo 0-token trước, AI soi tinh sau, không tự chấm bài mình viết",
+      "ai_lam": [
+        {
+          "ten": "qc_may_0_token",
+          "nen_tang": "python_0_token",
+          "cong_cu": ["bridges/qc_engine.py", "auto99/qc_verify.py", "studio/script_direction_lint.py"],
+          "viec": "Đo độ phân giải, LUFS, khung đen, zoompan giả, lỗi chính tả/cấm kỵ"
+        },
+        {
+          "ten": "qc_cheo_theo_lo",
+          "nen_tang": "antigravity_swarm_hoac_muse_verify",
+          "dinh_muc_moi_agent": "1 tập hoặc 1 contact sheet 3x2 / agent",
+          "model_khuyen_nghi": ["gemini-4-neon-low", "claude-sonnet-5-5-low"],
+          "viec": "Soi khớp mặt nhân vật, thừa ngón tay, chữ rác, độ mượt chuyển cảnh; đọc chéo bài do agent khác viết"
+        }
+      ]
+    },
+    "4_van_hanh_va_tu_dong": {
+      "muc_tieu": "Sau khi kênh ổn định (3 mẫu >= 80đ, kho >= 7 ngày), Antigravity rút về tuyến sau",
+      "ai_lam": [
+        {
+          "ten": "nhip_tim_windows",
+          "nen_tang": "python_0_token",
+          "cong_cu": "nha_may/tu_dong/chay.py",
+          "viec": "15 phút/lần: gom kết quả Muse, merge công cụ, test, push nhánh kênh, gửi báo cáo Telegram"
+        },
+        {
+          "ten": "truc_lenh_agent",
+          "nen_tang": "antigravity_cron (08:00, 12:00, 17:00, 22:00)",
+          "model_khuyen_nghi": ["claude-sonnet-5-5-high", "gemini-4-hydrogen-medium"],
+          "viec": "Đọc lệnh treo từ @Box_man1_bot, sửa lỗi code/xung đột git, chỉnh wf khi có lệnh"
+        }
+      ]
+    }
+  },
+  "bang_chon_model_anti": {
+    "claude-opus-5-5-high": "Kiến trúc hệ thống, phân tích kênh mới khó, sửa lỗi git/code phức tạp",
+    "claude-sonnet-5-5-medium": "Viết kịch bản tiếng Việt, hook 3s, caption, chuyển thể thoại tự nhiên (chia nhỏ 1-2 tập/agent)",
+    "claude-sonnet-5-5-high": "Trực lệnh agent định kỳ, sửa lỗi pipeline Python có nhiều file",
+    "gemini-4-hydrogen-high": "Phân tích đa phương thức (đối chiếu nhiều ảnh thumbnail/contact sheet), tổng hợp tài liệu lớn",
+    "gemini-4-carbon-medium": "Sinh hàng loạt prompt ảnh/video tiếng Anh theo character_bible (chia nhỏ theo lô)",
+    "gemini-4-neon-low": "Việc nhẹ tốc độ cao: soát lỗi JSON, kiểm danh sách, chấm QC lô nhỏ song song",
+    "gemini-pro-orchestrator": "Điều phối swarm khi mở nhiều nhánh kênh song song"
+  }
+}
