@@ -1,7 +1,7 @@
 # {{TEN}} · `channels/{{SLUG}}/`
 
-Nhánh `{{NHANH}}`, tách từ khuôn `feat/phong-marketing-muse` ngày {{NGAY}}.
-Chủ đề: **{{CHU_DE}}**. Sổ chung: tab `{{TAB}}` trong Google Sheet *Phòng Marketing AI*.
+Nhánh `{{NHANH}}`, tách từ khuôn `feat/nha-may` ngày {{NGAY}}.
+Chủ đề: **{{CHU_DE}}**. Sổ chung: tab `{{TAB}}` trong Google Sheet *Nhà máy nội dung AI*.
 
 ## Vòng làm việc mỗi ngày
 
@@ -10,7 +10,7 @@ Chủ đề: **{{CHU_DE}}**. Sổ chung: tab `{{TAB}}` trong Google Sheet *Phòn
                          ↑_____________________ luật mới quay về Minh ______________________|
 ```
 
-Chạy: `python marketing/vong_lam_viec.py {{SLUG}}` (xem trước), thêm `--gui` để giao cho Muse, `--thu` để gom kết quả.
+Chạy: `python nha_may/xuong/vong_lam_viec.py {{SLUG}}` (xem trước), thêm `--gui` để giao cho Muse, `--thu` để gom kết quả.
 
 ## File trong thư mục này
 
@@ -23,5 +23,5 @@ Chạy: `python marketing/vong_lam_viec.py {{SLUG}}` (xem trước), thêm `--gu
 ## Luật chung
 
 - AI làm, người quyết: không bài nào lên page khi chủ page chưa bấm **Duyệt** trên Telegram.
-- Chỉ sửa trong `channels/{{SLUG}}/` trên nhánh này. Công cụ dùng chung sửa ở `feat/core-shared` hoặc khuôn `feat/phong-marketing-muse`, rồi `git merge` về đây.
+- Chỉ sửa trong `channels/{{SLUG}}/` trên nhánh này. Công cụ dùng chung sửa ở `feat/core-shared` hoặc khuôn `feat/nha-may`, rồi `git merge` về đây.
 - Không commit media (`.mp4/.wav/.png/.jpg`), token, cookie.

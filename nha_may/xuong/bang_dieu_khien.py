@@ -1,6 +1,6 @@
-"""Dựng trang dashboard (giống hình Phòng Marketing AI) cho 1 kênh từ sổ chung.
+"""Dựng trang dashboard (giống hình Phòng Marketing AI, tầng Xưởng) cho 1 kênh từ sổ chung.
 
-  python marketing/bang_dieu_khien.py <slug>     # ghi ra <sổ>/dashboard/<slug>.html rồi in đường dẫn
+  python nha_may/xuong/bang_dieu_khien.py <slug>     # ghi ra <sổ>/dashboard/<slug>.html rồi in đường dẫn
 """
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ import pathlib
 import sys
 from typing import Any
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parents[1])]
 from so_chung import SoChung, khoi_tao, tab_kenh  # noqa: E402
 
-REPO = pathlib.Path(__file__).resolve().parent.parent
-KHUON = REPO / "marketing" / "dashboard" / "khuon.html"
-NV = json.loads((REPO / "marketing" / "nhan_vien.json").read_text(encoding="utf-8"))
+REPO = pathlib.Path(__file__).resolve().parents[2]
+KHUON = REPO / "nha_may" / "xuong" / "dashboard" / "khuon.html"
+NV = json.loads((REPO / "nha_may" / "xuong" / "nhan_vien.json").read_text(encoding="utf-8"))
 
 
 def _so(x: str) -> int:
@@ -86,7 +86,7 @@ def main() -> None:
     if f_kenh.exists():
         kenh = json.loads(f_kenh.read_text(encoding="utf-8"))
     else:
-        r = next((x for x in so.doc("TONG") if x["slug"] == a.slug), None)
+        r = next((x for x in so.doc("BAN_GIAM_DOC") if x["slug"] == a.slug), None)
         if not r:
             sys.exit(f"không thấy kênh {a.slug}")
         kenh = {"ten_kenh": r["ten_kenh"], "chu_de": r["chu_de"]}

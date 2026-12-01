@@ -1,9 +1,11 @@
-"""Sổ chung của Phòng Marketing AI: mỗi kênh 1 tab, chung 1 file Google Sheet.
+"""Sổ chung của Nhà máy nội dung AI: chung 1 file Google Sheet, mỗi tầng/kênh 1 tab.
 
-Tab cố định:
-  TONG        danh sách kênh (mỗi kênh 1 dòng)
-  NGHIEN_CUU  ứng viên kênh mới do Tuệ nghiên cứu
-Tab của kênh:  K_<slug>  (tất cả việc / bài / số liệu / luật của kênh, chung 1 bảng)
+Tab cố định (theo tầng):
+  BAN_GIAM_DOC  Tầng 1 · danh sách dây chuyền (mỗi kênh / thử nghiệm 1 dòng)
+  THEO_DOI      Tầng 2 · số liệu + cảnh báo mỗi ngày của từng dây chuyền
+  RD            Tầng 3 · ứng viên kênh mới do Tuệ nghiên cứu
+  QC            Tầng 3 · điểm chấm mẫu R&D / bài / code
+Tab của kênh (Tầng 4):  K_<SLUG>  (việc / bài / lịch đăng / số liệu / luật, chung 1 bảng)
 
 Luôn ghi bản trên máy trước (CSV, ngoài repo), rồi mới đẩy lên Google Sheet nếu đã
 cấu hình mã sheet. Không có mạng hoặc chưa đăng nhập thì vẫn chạy bằng bản trên máy.
@@ -21,10 +23,16 @@ from typing import Iterable
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 
-COT_TONG = ["slug", "ten_kenh", "chu_de", "nhanh", "thu_muc", "tab", "trang_thai", "ngay_tao", "fanpage"]
-COT_NGHIEN_CUU = ["ma", "ngay", "chu_de", "dinh_dang", "doi_tuong", "ly_do", "video_mau", "diem", "de_xuat_ten", "trang_thai"]
+COT_BAN_GIAM_DOC = ["slug", "ten_kenh", "chu_de", "tang", "nhanh", "thu_muc", "tab", "trang_thai", "ngay_tao", "fanpage", "ghi_chu"]
+COT_THEO_DOI = ["ma", "ngay", "kenh", "da_dang", "muc_tieu", "kho", "luot_xem_7_ngay", "viec_dang_lam", "viec_xong", "muc_do", "canh_bao"]
+COT_RD = ["ma", "ngay", "chu_de", "dinh_dang", "doi_tuong", "ly_do", "video_mau", "diem", "de_xuat_ten", "trang_thai"]
+COT_QC = ["ma", "ngay", "doi_tuong", "ma_goc", "kenh", "tieu_de", "diem", "ket_qua", "nguoi_cham", "ghi_chu"]
 COT_KENH = ["ma", "ngay", "gio", "nhan_vien", "loai", "tieu_de", "trang_thai", "link", "luot_xem", "diem", "ghi_chu"]
 
+TAB_CO_DINH = {"BAN_GIAM_DOC": COT_BAN_GIAM_DOC, "THEO_DOI": COT_THEO_DOI, "RD": COT_RD, "QC": COT_QC}
+
+TRANG_THAI_DAY_CHUYEN = {"rd", "dang_chay", "tam_dung", "dong"}
+TRANG_THAI_RD = {"cho", "dang_thu", "dat_qc", "truot_qc", "da_mo", "bo"}
 LOAI_DONG = {"viec", "bai", "lich_dang", "so_lieu", "luat"}
 TRANG_THAI = {"cho", "dang_lam", "xong", "cho_duyet", "da_duyet", "da_dang", "bo"}
 
@@ -34,25 +42,23 @@ def tab_kenh(slug: str) -> str:
 
 
 def cot_cua_tab(tab: str) -> list[str]:
-    if tab == "TONG":
-        return COT_TONG
-    if tab == "NGHIEN_CUU":
-        return COT_NGHIEN_CUU
+    if tab in TAB_CO_DINH:
+        return TAB_CO_DINH[tab]
     if tab.startswith("K_"):
         return COT_KENH
     raise ValueError(f"tab lạ: {tab}")
 
 
 def thu_muc_so() -> pathlib.Path:
-    """Thư mục sổ trên máy. Mặc định nằm cạnh các worktree (D:\\AI_AGENT\\marketing_so_chung)
-    để mọi nhánh kênh cùng đọc chung một sổ."""
-    p = pathlib.Path(os.environ.get("MARKETING_SO_CHUNG_DIR") or (REPO.parent / "marketing_so_chung"))
+    """Thư mục sổ trên máy. Mặc định nằm cạnh các worktree (D:/AI_AGENT/nha_may_so_chung)
+    để mọi nhánh cùng đọc chung một sổ."""
+    p = pathlib.Path(os.environ.get("NHA_MAY_SO_CHUNG_DIR") or (REPO.parent / "nha_may_so_chung"))
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
 def ma_sheet() -> str:
-    ma = os.environ.get("MARKETING_SHEET_ID", "").strip()
+    ma = os.environ.get("NHA_MAY_SHEET_ID", "").strip()
     if ma:
         return ma
     f = thu_muc_so() / "sheet_id.txt"
@@ -155,7 +161,7 @@ class SoChung:
     def day_len_sheet(self, tab: str) -> int:
         """Đẩy lại toàn bộ tab từ bản trên máy lên Google Sheet (dùng khi mới nối sheet)."""
         if not self.dung_gsheets:
-            raise RuntimeError("chưa cấu hình MARKETING_SHEET_ID / sheet_id.txt hoặc thiếu lệnh gsheets")
+            raise RuntimeError("chưa cấu hình NHA_MAY_SHEET_ID / sheet_id.txt hoặc thiếu lệnh gsheets")
         cot = cot_cua_tab(tab)
         hang = [cot] + [[r.get(c, "") for c in cot] for r in self.doc(tab)]
         self._gs("mutate", "add-sheet", self.sheet_id, "--title", tab, bo_qua_loi=True)
@@ -165,8 +171,8 @@ class SoChung:
 
 def khoi_tao(so: SoChung | None = None) -> SoChung:
     so = so or SoChung()
-    so.tao_tab("TONG")
-    so.tao_tab("NGHIEN_CUU")
+    for tab in TAB_CO_DINH:
+        so.tao_tab(tab)
     return so
 
 
@@ -175,8 +181,8 @@ if __name__ == "__main__":
     import sys
 
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(description="Sổ chung Phòng Marketing AI")
-    ap.add_argument("--khoi-tao", action="store_true", help="tạo tab TONG + NGHIEN_CUU")
+    ap = argparse.ArgumentParser(description="Sổ chung Nhà máy nội dung AI")
+    ap.add_argument("--khoi-tao", action="store_true", help="tạo các tab cố định")
     ap.add_argument("--day-het", action="store_true", help="đẩy mọi tab trên máy lên Google Sheet")
     a = ap.parse_args()
     s = khoi_tao()

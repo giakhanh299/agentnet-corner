@@ -1,9 +1,9 @@
 """Vòng làm việc mỗi ngày của 1 kênh: Minh → Tuệ → Mỹ → Phát → Mẫn.
 
 Chạy trong thư mục nhánh của kênh (agentnet-corner-kenh-<slug>):
-  python marketing/vong_lam_viec.py <slug>            # xem 5 đề bài hôm nay (không gửi)
-  python marketing/vong_lam_viec.py <slug> --gui      # giao 5 việc cho Muse trên Hub + ghi vào sổ
-  python marketing/vong_lam_viec.py <slug> --thu      # gom kết quả về sổ (bài mới, luật mới, số liệu)
+  python nha_may/xuong/vong_lam_viec.py <slug>            # xem 5 đề bài hôm nay (không gửi)
+  python nha_may/xuong/vong_lam_viec.py <slug> --gui      # giao 5 việc cho Muse trên Hub + ghi vào sổ
+  python nha_may/xuong/vong_lam_viec.py <slug> --thu      # gom kết quả về sổ (bài mới, luật mới, số liệu)
 
 Mọi đề bài tự kèm 20 luật mới nhất của kênh, nên kênh càng chạy càng giỏi.
 """
@@ -17,12 +17,12 @@ import re
 import sys
 from typing import Any
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parents[1])]
 import hub  # noqa: E402
 from so_chung import SoChung, khoi_tao, tab_kenh  # noqa: E402
 
-REPO = pathlib.Path(__file__).resolve().parent.parent
-NHAN_VIEN = json.loads((REPO / "marketing" / "nhan_vien.json").read_text(encoding="utf-8"))
+REPO = pathlib.Path(__file__).resolve().parents[2]
+NHAN_VIEN = json.loads((REPO / "nha_may" / "xuong" / "nhan_vien.json").read_text(encoding="utf-8"))
 MA_BAI_RE = re.compile(r"[^a-z0-9_]+")
 
 
@@ -31,7 +31,7 @@ def doc_kenh(slug: str, repo: pathlib.Path = REPO) -> dict[str, Any]:
     if not f.exists():
         raise FileNotFoundError(
             f"không thấy {f}. Hãy chạy trong thư mục nhánh kênh (agentnet-corner-kenh-{slug}) "
-            f"hoặc tạo kênh bằng marketing/tao_kenh.py"
+            f"hoặc tạo kênh bằng nha_may/xuong/tao_kenh.py"
         )
     return json.loads(f.read_text(encoding="utf-8"))
 
@@ -76,7 +76,7 @@ def de_bai_ngay(slug: str, kenh: dict[str, Any], tom_tat: dict[str, Any], ngay: 
                 "kind": n["kind"],
                 "auto_verify": False,
                 "payload": {
-                    "phong": "Phòng Marketing AI · AI thực thi, con người quyết định",
+                    "phong": "Nhà máy nội dung AI · Xưởng sản xuất · AI thực thi, con người quyết định",
                     "vai": f"{n['so']}. {n['ten']} · {n['chuc_vu']}",
                     "buoc": f"{buoc}/5",
                     "kenh": {

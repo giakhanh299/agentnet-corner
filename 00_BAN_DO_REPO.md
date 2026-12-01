@@ -2,15 +2,28 @@
 
 Repo này là **tầng chung** của đội quân Muse: Hub giao việc, cầu nối giao tiếp, xưởng dựng video, tài nguyên âm thanh/font. Mỗi kênh nội dung làm trên **nhánh riêng** và chỉ thêm thư mục `channels/<tên-kênh>/`.
 
+## 🏭 Nhà máy 5 tầng (xem `nha_may/README.md`)
+
+| Tầng | Gồm |
+| :-- | :-- |
+| 1 · Ban Giám đốc | `nha_may/ban_giam_doc/`: báo cáo 1 trang, duyệt |
+| 2 · Phòng Theo dõi | `nha_may/theo_doi/`: đèn xanh / vàng / đỏ mọi dây chuyền |
+| 3 · R&D + Test/QC | `nha_may/rd/`, `nha_may/qc/`, `feat/ggmap-scout` |
+| 4 · Xưởng | `feat/tap-lam-content`, `feat/phim-ma-dan-gian`, `feat/kenh-<slug>` |
+| 5 · Kho & Máy móc | `main` + `feat/core-shared`: `bridges/`, `studio/`, `auto99/`, `core/`, `assets/` |
+
+Công cụ nào thuộc tầng nào: `nha_may/tai_nguyen.json`. Sổ chung: Google Sheet *Nhà máy nội dung AI*.
+
 ## Cây nhánh
 
 ```text
 main                    ← Torque (VPS) tự lưu STATUS.md mỗi 30 phút
-└─ feat/core-shared     ← TÀI NGUYÊN DÙNG CHUNG (nhánh này)
-   ├─ feat/phim-ma-dan-gian   → channels/phim-ma-dan-gian/
-   ├─ feat/tap-lam-content    → channels/tap-lam-content-k08/   (KENH_008 · Tập Làm Content)
-   └─ feat/phong-marketing-muse → marketing/  (KHUÔN Phòng Marketing AI, xem marketing/README.md)
-      └─ feat/kenh-<slug>     → channels/<slug>/  · mỗi kênh 1 tab K_<SLUG> trong Google Sheet
+└─ feat/core-shared     ← TẦNG 5 · TÀI NGUYÊN DÙNG CHUNG
+   ├─ feat/phim-ma-dan-gian   → channels/phim-ma-dan-gian/        (Tầng 4)
+   ├─ feat/tap-lam-content    → channels/tap-lam-content-k08/     (Tầng 4 · KENH_008)
+   └─ feat/nha-may            → nha_may/  (Tầng 1-2-3 + khuôn dây chuyền)
+      └─ feat/kenh-<slug>     → channels/<slug>/  · mỗi kênh 1 tab K_<SLUG>  (Tầng 4)
+feat/ggmap-scout              ← Tầng 3 · thử nghiệm R&D
 ```
 
 Quy tắc: sửa công cụ dùng chung ở `feat/core-shared` → các nhánh kênh `git merge feat/core-shared` để nhận bản mới. Không sửa thư mục của kênh khác trên nhánh mình.

@@ -1,0 +1,110 @@
+{
+  "_ghi_chu": "Danh mục tài nguyên/công cụ của nhà máy, chia theo tầng. KHÔNG dời file: công cụ dùng chung vẫn nằm ở chỗ cũ (thuộc feat/core-shared) để các nhánh kênh merge không xung đột. Code trong nha_may/ lấy đường dẫn qua nha_may/tai_nguyen.py.",
+  "tang": {
+    "1_ban_giam_doc": {
+      "ten": "Ban Giám đốc",
+      "viec": "Nhìn 1 trang tổng, quyết mở/đóng dây chuyền, duyệt bài 1 chạm",
+      "cong_cu": {
+        "bao_cao_tong": "nha_may/ban_giam_doc/bao_cao_tong.py",
+        "duyet_telegram": "auto99/telegram_gate.py",
+        "phong_hop_muse": "bridges/muse_telegram_council.py",
+        "nghe_telegram": "bridges/muse_mtproto_listener.py",
+        "mo_phong_hop": "bridges/MO_PHONG_HOP_MUSE_TELEGRAM.cmd",
+        "bang_chief": "studio/pipeline/chief_control_ui.py",
+        "chief_ra_lenh": "studio/pipeline/chief_llm_commander.py"
+      }
+    },
+    "2_theo_doi": {
+      "ten": "Phòng Theo dõi",
+      "viec": "Gom số liệu mọi dây chuyền, cảnh báo kênh đứng, việc kẹt, Muse lười",
+      "cong_cu": {
+        "theo_doi": "nha_may/theo_doi/theo_doi.py",
+        "ket_qua_hub": "studio/hub_results.py",
+        "gui_lai_viec_ket": "studio/pipeline/requeue_stalled_and_partial.py",
+        "nhac_muse": "studio/pipeline/nudge_muses.py",
+        "uu_tien_hub": "studio/pipeline/prioritize_hub.py",
+        "gioi_han_ai_ngay": "studio/pipeline/daily_ai_limit.py"
+      }
+    },
+    "3_rd": {
+      "ten": "Phòng R&D",
+      "viec": "Nghiên cứu hướng kênh, video mẫu, thử format mới",
+      "cong_cu": {
+        "nghien_cuu_kenh": "nha_may/rd/nghien_cuu_kenh.py",
+        "tai_video_mau": "video-pipeline/download_candidates.py",
+        "phan_tich_video": "video-pipeline/analyze_video.py",
+        "ggmap_scout": "core/vps_live/ggmap_scout.py",
+        "tai_lieu_nghien_cuu": "docs/"
+      }
+    },
+    "3_qc": {
+      "ten": "Phòng Test / QC",
+      "viec": "Chấm mẫu R&D, QC video trước khi xin duyệt, test code",
+      "cong_cu": {
+        "cua_qc": "nha_may/qc/cua_qc.py",
+        "qc_video_may": "bridges/qc_engine.py",
+        "qc_100_diem": "auto99/qc_verify.py",
+        "soat_kich_ban": "studio/script_direction_lint.py",
+        "dong_bo_qa_lam_lai": "studio/pipeline/sync_qa_and_rework.py",
+        "test_nha_may": "nha_may/tests/"
+      }
+    },
+    "4_xuong": {
+      "ten": "Xưởng sản xuất",
+      "viec": "Mỗi kênh 1 dây chuyền: Minh, Tuệ, Mỹ, Phát, Mẫn làm bài hằng ngày",
+      "cong_cu": {
+        "mo_day_chuyen": "nha_may/xuong/tao_kenh.py",
+        "vong_lam_viec": "nha_may/xuong/vong_lam_viec.py",
+        "dashboard_kenh": "nha_may/xuong/bang_dieu_khien.py",
+        "khuon_kenh": "nha_may/xuong/khuon_kenh/",
+        "nhan_vien": "nha_may/xuong/nhan_vien.json",
+        "bien_dich_tap": "auto99/episode_compiler.py",
+        "studio_cli": "auto99/studio_cli.py",
+        "giong_tu_sua": "auto99/tts_auto_heal.py",
+        "worker_pc": "auto99/worker_daemon.py",
+        "ghep_tap": "studio/assemble_episode.py",
+        "giong_doc": "studio/voice.py",
+        "ve_anh": "studio/image_gen.py",
+        "bia": "studio/thumbnail.py",
+        "nhac_curiosity": "studio/curiosity_music.py",
+        "nhac_kinh_di": "studio/horror_music.py",
+        "nhac_kiem_hiep": "studio/wuxia_music.py",
+        "ho_so_san_xuat": "studio/production_profiles.py",
+        "hang_doi_stickman": "studio/build_stickman_queue.py",
+        "stickman": "stickman-shorts/",
+        "xuong_tu_dong": "studio/pipeline/auto_studio_daemon.py",
+        "chay_xuong": "studio/pipeline/START_AUTO_STUDIO.bat",
+        "bom_100_bai": "studio/pipeline/auto_refill_100_pipeline.py",
+        "bom_series": "studio/pipeline/auto_refill_series_pipeline.py",
+        "bom_tien_va_doi": "studio/pipeline/auto_refill_tien_va_doi.py",
+        "stickman_hang_ngay": "studio/pipeline/daily_stickman.py",
+        "hau_ky_muse": "studio/pipeline/postprod_muse_videos.py",
+        "xu_ly_muse": "studio/pipeline/process_muse_pipeline.py",
+        "giao_vai_muse": "studio/pipeline/assign_muse_roles.py",
+        "dang_tai_lieu_vai": "studio/pipeline/publish_role_docs.py",
+        "nhan_file_croc": "studio/pipeline/croc_receiver_daemon.py"
+      }
+    },
+    "5_kho_may_moc": {
+      "ten": "Kho & Máy móc",
+      "viec": "Hạ tầng và nguyên liệu dùng chung. Chỉ sửa ở feat/core-shared",
+      "cong_cu": {
+        "hub_vps": "core/vps_live/corner.py",
+        "hang_doi_viec": "core/vps_live/research_queue.py",
+        "cong_hub_web": "core/vps_live/hub_portal.py",
+        "join_hub": "core/vps_live/join.py",
+        "goi_muse": "bridges/muse_dispatch.py",
+        "nap_cookie_muse": "studio/pipeline/onboard_cookie_muses.py",
+        "gui_file": "bridges/file_exchange.py",
+        "dong_bo_rag": "bridges/sync_from_rag.py",
+        "so_chung": "nha_may/so_chung.py",
+        "cau_noi_hub": "nha_may/hub.py",
+        "tai_nguyen": "nha_may/tai_nguyen.py",
+        "am_thanh_font": "assets/",
+        "tu_dien_phat_am": "auto99/pronunciation_lexicon.json",
+        "danh_muc_cong_cu_pc": "studio/local_tools.json",
+        "tu_luu_git": "scripts/auto_push.sh"
+      }
+    }
+  }
+}

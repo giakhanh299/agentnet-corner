@@ -1,9 +1,9 @@
 """Bước 0 · Tuệ nghiên cứu video để chọn kênh mới.
 
-  python marketing/nghien_cuu_kenh.py                 # xem đề bài sẽ gửi (không gửi)
-  python marketing/nghien_cuu_kenh.py --gui           # giao đề bài cho Muse trên Hub
-  python marketing/nghien_cuu_kenh.py --thu           # gom kết quả về tab NGHIEN_CUU
-  python marketing/nghien_cuu_kenh.py --xem           # in bảng ứng viên, điểm cao lên đầu
+  python nha_may/rd/nghien_cuu_kenh.py                 # xem đề bài sẽ gửi (không gửi)
+  python nha_may/rd/nghien_cuu_kenh.py --gui           # giao đề bài cho Muse trên Hub
+  python nha_may/rd/nghien_cuu_kenh.py --thu           # gom kết quả về tab RD
+  python nha_may/rd/nghien_cuu_kenh.py --xem           # in bảng ứng viên, điểm cao lên đầu
 
 Chủ dự án chọn 1 ứng viên rồi chạy tao_kenh.py để tách nhánh kênh.
 """
@@ -16,7 +16,7 @@ import pathlib
 import sys
 from typing import Any
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parents[1])]
 import hub  # noqa: E402
 from so_chung import SoChung, khoi_tao  # noqa: E402
 
@@ -31,7 +31,7 @@ def de_bai(ngay: str, goi_y: str = "", so_ung_vien: int = 10) -> dict[str, Any]:
         "kind": "mkt_tue_nghien_cuu_kenh",
         "auto_verify": False,
         "payload": {
-            "vai": "Tuệ · Trinh sát thị trường (Phòng Marketing AI)",
+            "vai": "Tuệ · Trinh sát thị trường (Phòng R&D · Nhà máy nội dung AI)",
             "muc_tieu": f"Đề xuất {so_ung_vien} hướng kênh video ngắn 9:16 tiếng Việt cho Facebook Reels (phụ: TikTok, YouTube Shorts) mà đội Muse sản xuất được 2-5 bài/ngày.",
             "goi_y_chu_de": goi_y or "mở, tự đề xuất",
             "viec": [
@@ -106,8 +106,8 @@ def thu_ket_qua(so: SoChung, client=None) -> int:
         if not kq:
             continue
         ngay = dt.date.today().isoformat()
-        moi = [u for u in ung_vien_tu_ket_qua(tid, kq, ngay) if not so.co_ma("NGHIEN_CUU", u["ma"])]
-        them += so.them("NGHIEN_CUU", moi)
+        moi = [u for u in ung_vien_tu_ket_qua(tid, kq, ngay) if not so.co_ma("RD", u["ma"])]
+        them += so.them("RD", moi)
     return them
 
 
@@ -124,7 +124,7 @@ def main() -> None:
     ap.add_argument("--goi-y", default="", help="gợi ý chủ đề (để trống = Muse tự đề xuất)")
     ap.add_argument("--so-ung-vien", type=int, default=10)
     ap.add_argument("--gui", action="store_true", help="giao đề bài lên Hub")
-    ap.add_argument("--thu", action="store_true", help="gom kết quả về tab NGHIEN_CUU")
+    ap.add_argument("--thu", action="store_true", help="gom kết quả về tab RD")
     ap.add_argument("--xem", action="store_true", help="in bảng ứng viên")
     a = ap.parse_args()
 
@@ -135,9 +135,9 @@ def main() -> None:
         ghi_task(so, tasks)
         print("Đã giao cho Tuệ:", [t.get("id") for t in tasks])
     elif a.thu:
-        print("Thêm", thu_ket_qua(so), "ứng viên vào tab NGHIEN_CUU")
+        print("Thêm", thu_ket_qua(so), "ứng viên vào tab RD")
     elif a.xem:
-        for r in sorted(so.doc("NGHIEN_CUU"), key=_diem, reverse=True):
+        for r in sorted(so.doc("RD"), key=_diem, reverse=True):
             print(f"[{r['diem']:>3}] {r['ma']}  {r['chu_de']}  ·  {r['dinh_dang']}  ·  tên gợi ý: {r['de_xuat_ten']}  ({r['trang_thai']})")
     else:
         print(json.dumps(de_bai(ngay, a.goi_y, a.so_ung_vien), ensure_ascii=False, indent=2))

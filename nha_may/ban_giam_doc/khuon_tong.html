@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ban Giám đốc · Nhà máy nội dung AI</title>
+<style>
+  :root { --bg:#0b0d1a; --card:#12152a; --line:#262a4a; --txt:#e8eaff; --mut:#8a90b8;
+          --tim:#a78bfa; --xanh:#22d3ee; --hong:#f472b6; --cam:#fb923c; --la:#4ade80; --do:#f87171; --vang:#facc15; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(circle at 50% 0,#1a1f45 0,var(--bg) 60%); color:var(--txt);
+         font:14px/1.45 "Segoe UI",system-ui,sans-serif; padding:16px; min-height:100vh; }
+  header { display:flex; align-items:center; gap:16px; margin-bottom:14px; flex-wrap:wrap; }
+  .logo { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; font-size:22px;
+          background:linear-gradient(135deg,var(--tim),var(--xanh)); }
+  h1 { font-size:20px; letter-spacing:.5px; } .sub { color:var(--mut); font-size:12px; }
+  .spacer { flex:1; } .clock { font:700 26px Consolas,monospace; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi .t { color:var(--mut); font-size:11px; text-transform:uppercase; letter-spacing:.6px; }
+  .kpi .v { font-size:26px; font-weight:800; }
+  .main { display:grid; grid-template-columns:1.1fr 1fr; gap:12px; }
+  @media (max-width:1000px) { .main { grid-template-columns:1fr; } }
+  .sec { font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; margin-bottom:10px; }
+  .tang { display:flex; flex-direction:column; gap:8px; }
+  .t { border:1px solid var(--c); border-radius:10px; padding:8px 12px; display:flex; align-items:center; gap:10px;
+       box-shadow:0 0 18px color-mix(in srgb,var(--c) 20%,transparent); }
+  .t .so { width:26px; height:26px; border-radius:50%; background:var(--c); color:#0b0d1a; font-weight:800; display:grid; place-items:center; }
+  .t b { font-size:14px; } .t .mo { color:var(--mut); font-size:12px; } .t .dem { margin-left:auto; font:700 18px Consolas,monospace; color:var(--c); }
+  .doi { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--mut); font-weight:600; font-size:11px; text-transform:uppercase; }
+  .den { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .xanh { background:var(--la); } .vang { background:var(--vang); } .do { background:var(--do); } .x { background:#555; }
+  .q { padding:8px 10px; border-left:3px solid var(--c); background:#0b0d1a; border-radius:6px; margin-bottom:6px; }
+  .muted { color:var(--mut); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🏭</div>
+  <div><h1>BAN GIÁM ĐỐC · NHÀ MÁY NỘI DUNG AI</h1><div class="sub">AI thực thi · con người quyết định</div></div>
+  <div class="spacer"></div>
+  <div><div class="clock" id="clock"></div><div class="sub" id="cap-nhat"></div></div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<div class="main">
+  <div class="card">
+    <div class="sec">Việc cần bạn quyết</div>
+    <div id="quyet"></div>
+    <div class="sec" style="margin-top:16px">Các tầng nhà máy</div>
+    <div class="tang" id="tang"></div>
+  </div>
+  <div class="card">
+    <div class="sec">Dây chuyền</div>
+    <table><thead><tr><th></th><th>Kênh</th><th>Tầng</th><th>Đăng</th><th>Kho</th><th>Chờ duyệt</th><th>Cảnh báo</th></tr></thead>
+    <tbody id="dc"></tbody></table>
+  </div>
+</div>
+
+<script>
+const D = /*__DATA__*/{};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tick = () => $("clock").textContent = new Date().toLocaleTimeString("vi-VN");
+tick(); setInterval(tick, 1000);
+$("cap-nhat").textContent = "Cập nhật sổ: " + D.tao_luc;
+const d = D.dem;
+
+$("kpis").innerHTML = [
+  ["Dây chuyền đang chạy", d.xuong], ["Đèn đỏ", d.do], ["Đèn vàng", d.vang],
+  ["Bài chờ duyệt", d.cho_duyet], ["R&D đang xét", d.rd_ung_vien], ["R&D đã qua QC", d.rd_dat_qc],
+].map(([t, v]) => `<div class="card kpi"><div class="t">${t}</div><div class="v">${v}</div></div>`).join("");
+
+const MAU = { do:"--do", mo:"--la", duyet:"--cam", luat:"--tim" };
+$("quyet").innerHTML = D.can_quyet.length
+  ? D.can_quyet.map(q => `<div class="q" style="--c:var(${MAU[q.muc] || "--xanh"})">${esc(q.noi_dung)}</div>`).join("")
+  : `<div class="muted">Không có việc nào cần bạn quyết. Nhà máy đang tự chạy.</div>`;
+
+const T = [
+  ["1", "Ban Giám đốc", "bạn quyết, duyệt", D.can_quyet.length + " việc", "--tim"],
+  ["2", "Phòng Theo dõi", "đèn xanh / vàng / đỏ mỗi dây chuyền", (d.do + d.vang) + " cảnh báo", "--xanh"],
+];
+const T3 = [["3", "Phòng R&D", "nghiên cứu hướng kênh", d.rd_ung_vien + d.rd_nhanh, "--hong"],
+            ["3", "Phòng Test / QC", "cửa kiểm R&D → Xưởng", d.qc_hom_nay + " chấm hôm nay", "--cam"]];
+const T45 = [["4", "Xưởng sản xuất", "mỗi kênh 1 dây chuyền 5 nhân viên", d.xuong, "--la"],
+             ["5", "Kho & Máy móc", "Hub VPS, Muse, dựng video, SFX", "", "--mut"]];
+const o = ([so, ten, mo, dem, c]) => `<div class="t" style="--c:var(${c})"><div class="so">${so}</div><div><b>${ten}</b><div class="mo">${mo}</div></div><div class="dem">${esc(dem)}</div></div>`;
+$("tang").innerHTML = T.map(o).join("") + `<div class="doi">${T3.map(o).join("")}</div>` + T45.map(o).join("");
+
+$("dc").innerHTML = D.day_chuyen.length ? D.day_chuyen.map(x => `<tr>
+  <td><span class="den ${["xanh","vang","do"].includes(x.muc_do) ? x.muc_do : "x"}"></span></td>
+  <td><b>${esc(x.ten_kenh)}</b><div class="muted">${esc(x.nhanh)}</div></td>
+  <td>${x.tang === "rd" ? "R&D" : "Xưởng"}</td>
+  <td>${esc(x.da_dang)}${x.muc_tieu ? "/" + esc(x.muc_tieu) : ""}</td>
+  <td>${esc(x.kho)}</td><td>${x.cho_duyet}</td>
+  <td class="muted">${esc(x.canh_bao || (x.tang === "rd" ? "thử nghiệm" : "ổn"))}</td></tr>`).join("")
+  : `<tr><td colspan="7" class="muted">Chưa có dây chuyền nào</td></tr>`;
+</script>
+</body>
+</html>
