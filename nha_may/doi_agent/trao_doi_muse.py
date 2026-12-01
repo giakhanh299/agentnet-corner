@@ -204,17 +204,179 @@ def gui(che_do_giodang: bool = False, che_do_gk: bool = False) -> dict:
     return ket_qua
 
 
-def thu() -> list[dict]:
+def thu(client=None) -> list[dict]:
     so = khoi_tao()
     f = so.thu_muc / FILE_TASK
     if not f.exists():
         return []
     tasks = json.loads(f.read_text(encoding="utf-8"))
-    trang = hub.xem_viec([t["id"] for t in tasks])
+    trang = hub.xem_viec([t["id"] for t in tasks], client=client)
     out = []
     for tid, t in trang.items():
         out.append({"id": tid, "role": t.get("assigned_to"), "status": t.get("status"), "result": hub.ket_qua(t)})
     return out
+
+
+RAW_BASE = "https://raw.githubusercontent.com/giakhanh299/agentnet-corner"
+LINK_NHANH = {
+    "nha_may_readme": f"{RAW_BASE}/feat/nha-may/nha_may/README.md",
+    "giao_thuc": f"{RAW_BASE}/feat/nha-may/nha_may/doi_agent/giao_thuc_muse.md",
+    "phan_tich_gio_dang": f"{RAW_BASE}/feat/nha-may/nha_may/theo_doi/phan_tich_gio_dang.md",
+    "sa_ban_luat": f"{RAW_BASE}/feat/kenh-sa-ban-lang-que/channels/sa-ban-lang-que/luat.md",
+    "goc_nhin_luat": f"{RAW_BASE}/feat/kenh-goc-nhin-cuoc-song-3d/channels/goc-nhin-cuoc-song-3d/luat.md",
+}
+
+
+def chu_de_vong_ke(ngay: str, stt: int) -> tuple[str, str, list[dict]]:
+    """4 vòng trao đổi nối tiếp theo ngày (15 phút/nhịp, chỉ gửi vòng mới khi vòng trước đã nộp xong).
+    Luôn kèm link nhánh thật (không trỏ nhầm main) và giữ chế độ KHÔNG TẠO VIDEO."""
+    vong = stt % 4
+    if vong == 0:
+        ma = f"{ngay}:v1_duyet_luat_link_nhanh"
+        chief = (
+            "[NHỊP 15P · VÒNG 1/4] Đã gắn link raw trực tiếp tới đúng nhánh (không nằm ở main) để Muse Verify đọc đủ "
+            "luat.md của sa-ban-lang-que và goc-nhin-cuoc-song-3d, chốt thang chấm 100đ + danh sách token cấm zoompan. Vẫn TẠM DỪNG tạo video."
+        )
+        specs = [{
+            "dedup": f"nhamay:15p:{ma}:verify", "project": "research", "assigned_to": "verify",
+            "kind": "nha_may_duyet_luat_link_nhanh", "auto_verify": False,
+            "payload": {
+                "che_do": "KHÔNG TẠO VIDEO — ĐỌC ĐÚNG NHÁNH QUA LINK RAW",
+                "links_raw": {k: LINK_NHANH[k] for k in ("sa_ban_luat", "goc_nhin_luat", "giao_thuc")},
+                "yeu_cau": "Đọc 2 file luat.md từ links_raw (lần trước bạn kiểm main nên chưa thấy), đối chiếu 5 điểm lint bạn vừa góp ý và chốt danh sách rule máy 0-token cần bổ sung.",
+                "nop_ve": {"xac_nhan_doc_duoc_link": True, "rule_can_them": ["..."], "diem_chinh_luat": ["..."]},
+            },
+        }]
+    elif vong == 1:
+        ma = f"{ngay}:v2_chot_lich_gio_dang"
+        chief = (
+            "[NHỊP 15P · VÒNG 2/4] Đọc phan_tich_gio_dang.md (link raw nhánh feat/nha-may), đối chiếu đề xuất từ 2083dfca và 5d1fb06a "
+            "để chốt bảng giờ đăng cuối cùng cho 12 kênh cũ + 2 kênh mới (cách >=20p, né quiet_hours 22:30-08:00)."
+        )
+        specs = [{
+            "dedup": f"nhamay:15p:{ma}:research", "project": "research", "assigned_to": "research",
+            "kind": "nha_may_chot_lich_14_kenh", "auto_verify": False,
+            "payload": {
+                "che_do": "KHÔNG TẠO VIDEO — CHỐT GIỜ ĐĂNG 14 KÊNH",
+                "link_phan_tich": LINK_NHANH["phan_tich_gio_dang"],
+                "yeu_cau": "Hợp nhất lịch đăng cho 14 kênh thành 1 bảng duy nhất không trùng khung giờ, phân rõ cụm A/B/C/D và ghi rõ khung nào đón giờ cao điểm VN.",
+                "nop_ve": {"bang_gio_chot": [{"channel_id": "...", "video": ["..."], "anh": ["..."], "cum": "..."}]},
+            },
+        }]
+    elif vong == 2:
+        ma = f"{ngay}:v3_kho_content_k02_k09_k10"
+        chief = (
+            "[NHỊP 15P · VÒNG 3/4] Ưu tiên 3 kênh rỗng kho 03_CHUAN_BI_UP (KENH_002 Bật Phim Lên, KENH_009 Mindset Simp, KENH_010 Người Đưa Tin 24H) "
+            "+ bù đề xuất content cho 2 kênh mới. CHỈ kiếm content & viết kịch bản, chưa tạo video."
+        )
+        specs = [{
+            "dedup": f"nhamay:15p:{ma}:research", "project": "research", "assigned_to": "research",
+            "kind": "nha_may_ke_hoach_bu_kho", "auto_verify": False,
+            "payload": {
+                "che_do": "KHÔNG TẠO VIDEO — BÙ CONTENT 3 KÊNH RỖNG KHO",
+                "kenh_trong": ["KENH_002 Bật Phim Lên", "KENH_009 Mindset Simp", "KENH_010 Người Đưa Tin 24H"],
+                "yeu_cau": "Đề xuất mỗi kênh 5 ý tưởng content + tiêu đề + hook 3s đầu để sẵn sàng nạp kho ngay khi BitBrowser/video hoạt động lại.",
+                "nop_ve": {"k02_bat_phim": ["..."], "k09_mindset": ["..."], "k10_tin_tuc": ["..."]},
+            },
+        }]
+    else:
+        ma = f"{ngay}:v4_kiem_soat_99_failed"
+        chief = (
+            "[NHỊP 15P · VÒNG 4/4] Tổng kết lỗi 99_FAILED (đặc biệt KENH_007 15 file, KENH_002/005/010 mỗi kênh 4 file) "
+            "và đề xuất checklist kiểm soát hàng ngày cùng giakhanh.xyz."
+        )
+        specs = [{
+            "dedup": f"nhamay:15p:{ma}:verify", "project": "research", "assigned_to": "verify",
+            "kind": "nha_may_tong_ket_kiem_soat", "auto_verify": False,
+            "payload": {
+                "che_do": "KHÔNG TẠO VIDEO — CHECKLIST KIỂM SOÁT HẰNG NGÀY",
+                "link_giao_thuc": LINK_NHANH["giao_thuc"],
+                "yeu_cau": "Chốt checklist 5 bước mỗi sáng kiểm tra 14 kênh trên giakhanh.xyz + ban_giam_doc.html để không bao giờ rỗng kho hoặc kẹt missing file.",
+                "nop_ve": {"checklist_sang": ["..."], "nguong_bao_dong": "..."},
+            },
+        }]
+    return ma, chief, specs
+
+
+def nhip_15p(
+    so: SoChung,
+    that: bool,
+    client=None,
+    gui_tin=None,
+    send_chief=None,
+    bay_gio: dt.datetime | None = None,
+) -> list[dict[str, str]]:
+    """Chạy mỗi 15 phút: (1) thu bài Muse mới nộp về file .md + báo Telegram; (2) nếu vòng trước xong thì gửi vòng kế."""
+    import html as html_mod
+
+    bay_gio = bay_gio or dt.datetime.now()
+    ngay = bay_gio.date().isoformat()
+    f_task = so.thu_muc / FILE_TASK
+    f_st = so.thu_muc / "trao_doi_muse_state.json"
+    tasks = json.loads(f_task.read_text(encoding="utf-8")) if f_task.exists() else []
+    st = json.loads(f_st.read_text(encoding="utf-8")) if f_st.exists() else {}
+    da_thu = set(st.get("da_thu_ids") or [])
+    vong_da_gui = list(st.get("vong_da_gui") or [])
+
+    ket_qua: list[dict[str, str]] = []
+    dang_cho = 0
+    moi_nop: list[tuple[str, str, dict]] = []
+    if tasks:
+        trang = hub.xem_viec([t["id"] for t in tasks if t.get("id")], client=client)
+        for tid, t in trang.items():
+            stt_hub = t.get("status")
+            if stt_hub in {"QUEUED", "RUNNING"}:
+                dang_cho += 1
+            kq = hub.ket_qua(t)
+            if stt_hub == "SUBMITTED" and kq and tid not in da_thu:
+                da_thu.add(tid)
+                moi_nop.append((tid, str(t.get("assigned_to") or ""), kq))
+
+    if moi_nop:
+        out_md = so.thu_muc / "dashboard" / "trao_doi_muse_ket_qua.md"
+        out_md.parent.mkdir(parents=True, exist_ok=True)
+        dong_md = []
+        dong_tg = [f"🤖 <b>Muse vừa trả lời {len(moi_nop)} đề bài</b> ({bay_gio:%H:%M})"]
+        for tid, role, kq in moi_nop:
+            tom = str(kq.get("summary") or json.dumps(kq, ensure_ascii=False))[:320]
+            dong_md.append(f"\n## [{bay_gio:%Y-%m-%d %H:%M}] `{tid[:8]}` ({role} · `{kq.get('kind','')}`)\n{tom}\n")
+            dong_tg.append(f"• <b>{html_mod.escape(role)}</b> (<code>{tid[:8]}</code>): {html_mod.escape(tom[:220])}")
+        cu_md = out_md.read_text(encoding="utf-8") if out_md.exists() else "# Kết quả trao đổi với Muse\n"
+        out_md.write_text(cu_md + "".join(dong_md), encoding="utf-8")
+        if gui_tin is not None:
+            gui_tin("\n".join(dong_tg))
+        ket_qua.append({"doi_tuong": "thu_phan_hoi", "trang_thai": "ok", "chi_tiet": f"thu {len(moi_nop)} câu trả lời mới từ Muse"})
+
+    hom_nay_da_gui = [v for v in vong_da_gui if v.startswith(ngay + ":")]
+    if dang_cho > 0:
+        ket_qua.append({"doi_tuong": "vong_ke", "trang_thai": "ok" if that else "thu", "chi_tiet": f"còn {dang_cho} task Muse đang xử lý, chờ xong mới gửi vòng tiếp"})
+    elif len(hom_nay_da_gui) < 4:
+        ma, chief_txt, specs = chu_de_vong_ke(ngay, len(hom_nay_da_gui))
+        if not that:
+            ket_qua.append({"doi_tuong": ma, "trang_thai": "thu", "chi_tiet": f"sẽ gửi Chief + {len(specs)} task ({specs[0]['kind']})"})
+        else:
+            if send_chief is None:
+                import chief_llm_commander as clc  # noqa: WPS433
+
+                send_chief = lambda txt: clc.send_chief_command(clc.get_invite_token(), txt, source="owner_cli")  # noqa: E731
+            try:
+                c_res = send_chief(chief_txt)
+            except Exception as e:  # noqa: BLE001
+                c_res = {"ok": False, "error": str(e)[:120]}
+            moi = hub.gui_viec(specs, client=client)
+            ids_cu = {t.get("id") for t in tasks}
+            tasks += [t for t in moi if t.get("id") and t["id"] not in ids_cu]
+            f_task.write_text(json.dumps(tasks, ensure_ascii=False, indent=2), encoding="utf-8")
+            vong_da_gui.append(ma)
+            ket_qua.append({"doi_tuong": ma, "trang_thai": "ok", "chi_tiet": f"đã gửi Chief ({c_res.get('command_id','ok')}) + {len(moi)} task"})
+    else:
+        ket_qua.append({"doi_tuong": "vong_ke", "trang_thai": "ok", "chi_tiet": "đã xong đủ 4 vòng trao đổi hôm nay"})
+
+    st["da_thu_ids"] = sorted(da_thu)
+    st["vong_da_gui"] = vong_da_gui[-20:]
+    st["cap_nhat"] = bay_gio.isoformat(timespec="seconds")
+    f_st.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
+    return ket_qua
 
 
 def main() -> None:
@@ -224,8 +386,11 @@ def main() -> None:
     ap.add_argument("--gio-dang", action="store_true", help="gửi nhiệm vụ phân tích giờ đăng & kiểm soát 12 kênh")
     ap.add_argument("--giakhanh", action="store_true", help="gửi cải tiến wf nối giakhanh.xyz & chia cụm kiểm soát")
     ap.add_argument("--thu", action="store_true")
+    ap.add_argument("--nhip-15p", action="store_true", help="thu phản hồi mới + gửi vòng kế nếu vòng trước xong")
     a = ap.parse_args()
-    if a.gui:
+    if a.nhip_15p:
+        print(json.dumps(nhip_15p(khoi_tao(), that=True), ensure_ascii=False, indent=2))
+    elif a.gui:
         print(json.dumps(gui(che_do_giodang=a.gio_dang, che_do_gk=a.giakhanh), ensure_ascii=False, indent=2))
     elif a.thu:
         print(json.dumps(thu(), ensure_ascii=False, indent=2))
