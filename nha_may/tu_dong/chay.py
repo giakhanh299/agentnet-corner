@@ -62,6 +62,7 @@ class BoChay:
             "bao_cao_tong": self.bao_cao_tong,
             "ap_sua_wf": self.ap_sua_wf,
             "nhan_lenh": self.nhan_lenh,
+            "trao_doi_muse": self.trao_doi_muse,
         }
 
     # ---------- tiện ích ----------
@@ -186,6 +187,13 @@ class BoChay:
         if moi:
             out.append(g.KetQua("hộp lệnh", "ok", [f"nhận {len(moi)} lệnh mới: {', '.join(moi)}"]))
         return out
+
+    def trao_doi_muse(self) -> list[g.KetQua]:
+        sys.path.insert(0, str(NM / "doi_agent"))
+        import trao_doi_muse as tdm
+
+        ds = tdm.nhip_15p(self.so, self.that, gui_tin=self.gui_tin, bay_gio=self.bay_gio)
+        return [g.KetQua(x["doi_tuong"], x["trang_thai"], [x["chi_tiet"]]) for x in ds]
 
     # ---------- trigger ----------
     def su_kien(self, ten: str, cfg: dict) -> str:

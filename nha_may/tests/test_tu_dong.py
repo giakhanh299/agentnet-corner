@@ -7,12 +7,13 @@ import tempfile
 import unittest
 
 NM = pathlib.Path(__file__).resolve().parents[1]
-for p in ["", "tu_dong", "xuong", "theo_doi", "ban_giam_doc"]:
+for p in ["", "tu_dong", "xuong", "theo_doi", "ban_giam_doc", "doi_agent"]:
     sys.path.insert(0, str(NM / p))
 
 import chay  # noqa: E402
 import git_an_toan as g  # noqa: E402
 import sua_wf  # noqa: E402
+import trao_doi_muse  # noqa: E402
 from so_chung import SoChung, khoi_tao  # noqa: E402
 
 TEST_OK = """import pathlib, unittest
@@ -185,6 +186,47 @@ class TestBoChay(unittest.TestCase):
         self.tin = getattr(self, "tin", [])
         return chay.BoChay(so, repo=k.nm, lich=lich, that=that, bay_gio=bay_gio,
                            gui_tin=lambda s: self.tin.append(s) or True)
+
+    def test_trao_doi_muse_15p_chong_lap_va_khong_spam(self):
+        class HubGia:
+            def __init__(self):
+                self.tasks = {"t0": {"id": "t0", "assigned_to": "verify", "status": "SUBMITTED", "result": {"summary": "xong 0", "kind": "test"}}}
+                self.sent = []
+
+            def fetch_tasks_status(self, ids):
+                return {"tasks": {i: self.tasks[i] for i in ids if i in self.tasks}}
+
+            def enqueue_specs(self, specs):
+                out = []
+                for sp in specs:
+                    tid = f"t{len(self.tasks)}"
+                    self.tasks[tid] = {"id": tid, "assigned_to": sp["assigned_to"], "status": "QUEUED", "result": None}
+                    self.sent.append(sp["dedup"])
+                    out.append({"id": tid, "dedup": sp["dedup"], "assigned_to": sp["assigned_to"]})
+                return out
+
+        with tempfile.TemporaryDirectory() as t:
+            so = khoi_tao(SoChung(thu_muc=pathlib.Path(t) / "so", sheet_id="", dung_gsheets=False))
+            (so.thu_muc / "trao_doi_muse_tasks.json").write_text(json.dumps([{"id": "t0"}]), encoding="utf-8")
+            tin = []
+            hg = HubGia()
+            now = dt.datetime(2026, 12, 2, 5, 30)
+            # Nhịp 1: thu t0 mới nộp + gửi vòng 1
+            r1 = trao_doi_muse.nhip_15p(so, True, client=hg, gui_tin=tin.append, send_chief=lambda x: {"command_id": "c1"}, bay_gio=now)
+            self.assertEqual(len(tin), 1)
+            self.assertEqual(len(hg.sent), 1)
+            self.assertTrue((so.thu_muc / "dashboard" / "trao_doi_muse_ket_qua.md").exists())
+            # Nhịp 2 (15p sau): t1 vẫn QUEUED → không spam vòng 2, không báo lại t0
+            r2 = trao_doi_muse.nhip_15p(so, True, client=hg, gui_tin=tin.append, send_chief=lambda x: {"command_id": "c2"}, bay_gio=now + dt.timedelta(minutes=15))
+            self.assertEqual(len(tin), 1)
+            self.assertEqual(len(hg.sent), 1)
+            self.assertIn("còn 1 task", r2[0]["chi_tiet"])
+            # t1 xong → nhịp 3 thu t1 + gửi vòng 2
+            hg.tasks["t1"]["status"] = "SUBMITTED"
+            hg.tasks["t1"]["result"] = {"summary": "xong 1"}
+            trao_doi_muse.nhip_15p(so, True, client=hg, gui_tin=tin.append, send_chief=lambda x: {"command_id": "c3"}, bay_gio=now + dt.timedelta(minutes=30))
+            self.assertEqual(len(tin), 2)
+            self.assertEqual(len(hg.sent), 2)
 
     def test_telegram_bao_cao_va_bao_loi_khong_lap(self):
         with tempfile.TemporaryDirectory() as t:

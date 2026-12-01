@@ -15,6 +15,11 @@
       "viec": ["nhan_lenh"],
       "trigger": {"moi_phut": 15}
     },
+    "trao_doi_muse": {
+      "tang": "Trao đổi Muse 15p/lần",
+      "viec": ["trao_doi_muse"],
+      "trigger": {"moi_phut": 15}
+    },
     "kho": {
       "tang": "5 · Kho & Máy móc",
       "viec": ["dong_bo_kho"],
