@@ -1,0 +1,24 @@
+{
+  "slug": "sa-ban-lang-que",
+  "ten_kenh": "Sa Bàn Làng Quê",
+  "chu_de": "Sa bàn làng quê Việt Nam thu nhỏ · bàn tay tương tác mô hình sống + ASMR mộc",
+  "nhanh": "feat/kenh-sa-ban-lang-que",
+  "tab_so_chung": "K_SA_BAN_LANG_QUE",
+  "ngay_tao": "2026-12-01",
+  "fanpage": "",
+  "thu_muc_fb_cho_duyet": "",
+  "dinh_dang": {
+    "kho": "1080x1920",
+    "do_dai_s": 60,
+    "so_shot": 11,
+    "giong": "",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "aigc_label": false
+  },
+  "lich_dang": ["06:00", "09:00", "14:00", "16:00", "19:00"],
+  "so_bai_moi_ngay": 5,
+  "kho_toi_thieu_ngay": 7,
+  "hashtag_co_dinh": [],
+  "nhan_vien": {}
+}
