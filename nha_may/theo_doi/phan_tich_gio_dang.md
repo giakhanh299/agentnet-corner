@@ -15,16 +15,40 @@
 4. **3 kênh đang bật `active: True` nhưng rỗng kho `03_CHUAN_BI_UP = 0` + số liệu view chưa về DB (`daily_metrics` = null):**
    - `KENH_002 Bật Phim Lên` (`0`), `KENH_009 Mindset Simp` (`0`), `KENH_010 Người Đưa Tin 24H` (`0` ở `03_CHUAN_BI_UP`, kẹt `3` ở `03_CHO_DUYET`).
 
-## 2. Đề xuất tái phân bổ khung giờ đăng (dàn đều, đúng tệp khán giả Việt Nam)
+## 2. Khung giờ vàng NHIỀU VIEW nhất trên Facebook Reels VN (2025–2026)
 
-*(Lưu ý: giữ nguyên không tự sửa `D:\0.1_FACE_BOOK` theo luật `L060`; bảng này để bạn duyệt và để Muse Research đối chiếu tiếp)*
+> **Lưu ý số liệu thật trên máy (`L016`):** Đã kiểm tra `live_edge_analytics.json` (8 bài tháng 10 đều ghi `0` view) và `analytics_snapshot.json` (`11/11` page lỗi Meta `190/467`), nên hiện **chưa có view-theo-giờ thật của từng page**. Khung dưới đây kết hợp hành vi lướt Reels tại Việt Nam với giới hạn `max_workers=3` để **tối đa lượt xem chứ không đẩy bài vào khung vắng `14:00–16:00`**.
 
-| Cụm khung giờ (giờ VN) | Nhóm kênh phù hợp | Lý do & dãn tải (`max_workers=3`) |
-| :-- | :-- | :-- |
-| **Sáng (`08:05 – 09:30`)** *(thoát `quiet_hours` 08:00)* | `KENH_010` (tin tức `08:05`), `KENH_001` (tài chính `08:30`), `sa-ban-lang-que` (`08:45`), `goc-nhin-cuoc-song-3d` (`09:15`) | Đón giờ đi làm / uống cà phê sáng; né kẹt 07:00 |
-| **Trưa (`11:15 – 13:30`)** *(giảm từ 11 kênh xuống 5–6 kênh)* | `KENH_008` (`11:20`), `KENH_003` (`11:45`), `KENH_004` (`12:15`), `KENH_010` (`12:30`), `KENH_009` (`13:00`), `KENH_011` (`13:30`) | Giờ nghỉ trưa: kiến thức ngắn, review sách, cổ nhân, tâm lý |
-| **Chiều – Tối sớm (`17:15 – 19:30`)** | `KENH_008` (`17:25`), `KENH_010` (`18:00`), `sa-ban-lang-que` (`17:45`), `goc-nhin-cuoc-song-3d` (`18:30`), `KENH_006` (`19:00`), `KENH_007` (`19:20`) | Giờ tan tầm, giải trí nhẹ, chữa lành, truyện ngắn |
-| **Tối muộn (`20:00 – 22:00`)** *(đang bỏ trống)* | `KENH_012` (`20:00`), `KENH_005` Cày Phim (`20:30`), `KENH_002` Bật Phim Lên (`21:00`), `KENH_008` (`20:25`), `goc-nhin-cuoc-song-3d` (`21:30`) | Khung vàng xem phim dài (`KENH_005/002`), kể chuyện đêm (`KENH_012`) |
+| Thứ tự độ mạnh | Khung giờ (ngày thường) | Cuối tuần (T7–CN) | Nhóm kênh hưởng lợi cao nhất |
+| :-- | :-- | :-- | :-- |
+| **#1 · Đỉnh cao nhất ngày** | **`19:00 – 22:15`** | **`20:00 – 23:00`** | Phim & truyện dài (`KENH_005`, `002`, `012`), Tâm lý/tình cảm (`KENH_011`, `007`, `009`), 3D nhân văn (`goc-nhin-cuoc-song-3d`), Kiến thức (`KENH_008`) |
+| **#2 · Đỉnh nghỉ trưa** | **`11:15 – 13:30`** | **`12:00 – 14:00`** | Tin tức (`KENH_010`), Kiến thức (`KENH_008`), Review sách (`KENH_003`), Cổ nhân (`KENH_004`), Giải trí nhanh (`KENH_006`), Sa bàn (`sa-ban-lang-que`) |
+| **#3 · Tan tầm / cơm tối** | **`17:30 – 18:50`** | **`17:30 – 19:00`** | Tin tối (`KENH_010`), Kiến thức (`KENH_008`), Sa bàn (`sa-ban-lang-que`), 3D nhân văn (`goc-nhin-cuoc-song-3d`) |
+| **#4 · Sáng đi làm** | **`07:00 – 09:00`** *(cần hạ `quiet_hours_end` về `06:00` mới đăng được trước 08:00)* | **`09:00 – 10:30`** | Tin sáng (`KENH_010`), Tài chính (`KENH_001`), Sa bàn chữa lành (`sa-ban-lang-que`) |
+
+### Nguyên tắc chỉnh lại so với đề xuất rải đều cũ (`2083dfca`)
+1. **Không cắt kênh ngắn xuống 1 bài/ngày** và **tránh đặt bài chính vào khung trơ `14:00–16:00`** (như `15:00/15:30` mà `2083dfca` đề xuất cho `KENH_009/007`).
+2. **Dồn bài chủ lực vào 2 đỉnh `11:15–13:30` và `19:00–22:15`**, mỗi slot cách nhau **`≥ 15–20 phút`** (với `max_workers=3` vẫn tải mượt, không nghẽn như lúc dồn 11 kênh vào 11h–13h30).
+3. **Sửa gấp nguồn đo view thật:** gia hạn token Meta Graph (`error 190/467`) và mở lại `BitBrowser` để sau 7 ngày Mẫn lấy view thật từ `daily_metrics`, chốt giờ nổ view riêng của từng page (vì vài phút đầu sau khi đăng quyết định lực đẩy Reels).
+
+### Đề xuất bảng giờ đăng ưu tiên view cao cho 14 kênh
+
+| Kênh | Giờ đăng đề xuất (giãn `≥ 15–20p`, tránh khung trơ `14h–16h`) |
+| :-- | :-- |
+| `KENH_010 Người Đưa Tin 24H` | **`08:05`**, **`11:15`**, **`18:05`** *(nếu hạ `quiet_hours_end` về `06:00` thì dời slot sáng thành `07:05`)* |
+| `KENH_001 Tiền Và Đời` | **`08:25`**, **`12:35`** |
+| `KENH_008 Tập Làm ConTent` | **`11:35`**, **`17:35`**, **`20:25`** *(giữ đủ 3 slot/ngày đúng giờ vàng)* |
+| `KENH_003 Review Sách Có Tâm` | **`11:55`** |
+| `KENH_004 Trí Tuệ Cổ Nhân` | **`12:15`** |
+| `KENH_006 Tiểu Wuby` | **`12:55`**, **`19:00`** |
+| `sa-ban-lang-que` *(mới)* | **`08:45`**, **`12:35`**, **`17:50`**, **`20:15`** |
+| `goc-nhin-cuoc-song-3d` *(mới)* | **`09:05`**, **`13:15`**, **`18:30`**, **`21:15`** |
+| `KENH_005 Vũ Trụ Cày Phim` | **`19:30`** *(khung vàng cày phim tối)* |
+| `KENH_011 Chuyện 2 Đứa` | **`19:50`** |
+| `KENH_002 Bật Phim Lên` | **`20:05`** |
+| `KENH_012 Góc Nhỏ Phố Núi` | **`20:45`** *(kể chuyện đêm)* |
+| `KENH_007 Chị Oai Quyến Rũ` | **`21:30`** *(thay vì `15:30` khung vắng)* |
+| `KENH_009 Mindset Simp` | **`21:50`** *(thay vì `15:00` khung vắng)* |
 
 ## 3. Lịch trình kiểm soát ngay (không tạo video mới)
 
