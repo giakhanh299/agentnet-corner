@@ -13,7 +13,9 @@ for p in ["", "rd", "qc", "xuong", "theo_doi", "ban_giam_doc"]:
 
 import bang_dieu_khien  # noqa: E402
 import bao_cao_tong  # noqa: E402
+import cau_noi_giakhanh  # noqa: E402
 import cua_qc  # noqa: E402
+import kiem_soat_kenh  # noqa: E402
 import nghien_cuu_kenh  # noqa: E402
 import tai_nguyen  # noqa: E402
 import tao_kenh  # noqa: E402
@@ -136,6 +138,7 @@ class TestXuongTheoDoiBanGiamDoc(unittest.TestCase):
             ngay = dt.date.today().isoformat()
             tab = "K_DO_VUI"
             specs = vong_lam_viec.de_bai_ngay("do-vui", kenh, vong_lam_viec.tom_tat_so(so, tab, ngay), ngay)
+            self.assertTrue(specs[0]["payload"]["tam_dung_tao_video_muse"])
             self.assertEqual([s["payload"]["vai"].split(" ·")[0] for s in specs], ["1. Minh", "2. Tuệ", "3. Mỹ", "4. Phát", "5. Mẫn"])
             tasks = [{"id": f"t{i}", "dedup": s["dedup"]} for i, s in enumerate(specs)]
             self.assertEqual(vong_lam_viec.ghi_viec_vao_so(so, tab, specs, tasks, ngay), 5)
@@ -171,6 +174,42 @@ class TestXuongTheoDoiBanGiamDoc(unittest.TestCase):
             self.assertEqual(tong["dem"]["xuong"], 2)
             self.assertIn("VIỆC CẦN BẠN QUYẾT", bao_cao_tong.bao_cao_chu(tong))
             self.assertNotIn("/*__DATA__*/", bao_cao_tong.dung_trang(tong))
+
+    def test_kiem_soat_kenh_va_quiet_hours(self):
+        with tempfile.TemporaryDirectory() as t:
+            tp = pathlib.Path(t)
+            cfg_s = tp / "system.json"
+            cfg_s.write_text(json.dumps({"quiet_hours_enabled": True, "quiet_hours_start": "22:30", "quiet_hours_end": "08:00", "max_workers": 3}), encoding="utf-8")
+            cfg_c = tp / "channels.json"
+            cfg_c.write_text(json.dumps([
+                {"channel_id": "KENH_010", "name": "Tin", "active": True, "schedule_slots": ["07:00"], "image_schedule_slots": ["17:00"], "daily_quota": 3},
+                {"channel_id": "KENH_008", "name": "Content", "active": True, "schedule_slots": ["11:20"], "image_schedule_slots": ["19:15"], "daily_quota": 3},
+            ]), encoding="utf-8")
+            up = tp / "videos_upload"
+            (up / "KENH_008_ChiDepDiCau" / "03_CHUAN_BI_UP").mkdir(parents=True)
+            for i in range(7):
+                (up / "KENH_008_ChiDepDiCau" / "03_CHUAN_BI_UP" / f"v{i}.mp4").write_text("x", encoding="utf-8")
+            kq = kiem_soat_kenh.quet_hien_trang(cfg_c, cfg_s, up, tp / "missing.db")
+            self.assertEqual(kq["kenh"][0]["muc_do"], "do")  # KENH_010 rỗng kho 03_CHUAN_BI_UP
+            self.assertIn("quiet_hours", kq["kenh"][0]["canh_bao"])
+            self.assertEqual(kq["kenh"][1]["muc_do"], "xanh")  # KENH_008 đủ 7 bài và không đụng quiet_hours
+
+    def test_cau_noi_giakhanh_loc_sach(self):
+        with tempfile.TemporaryDirectory() as t:
+            tp = pathlib.Path(t)
+            op = tp / "online_snapshot.json"
+            an = tp / "analytics_snapshot.json"
+            op.write_text(json.dumps({"snapshot": {
+                "date_local": "2026-12-01", "automation_score": 72,
+                "channels": [{"channel_id": "KENH_008", "name": "Tập Làm", "ready_count": 7, "access_token": "EAAsecret"}],
+            }}), encoding="utf-8")
+            an.write_text(json.dumps({
+                "status": "UNAVAILABLE", "observed_at": "2026-12-01T15:30:00Z",
+                "pages": [{"name": "Page A", "status": "UNAVAILABLE", "error_code": 190, "error_subcode": 467}],
+            }), encoding="utf-8")
+            gk = cau_noi_giakhanh.doc_snapshot(url="http://127.0.0.1:1/khong_co", op_file=op, an_file=an)
+            self.assertEqual((gk["automation_score"], gk["page_loi_meta"], gk["tong_page"]), (72, 1, 1))
+            self.assertNotIn("EAAsecret", json.dumps(gk))
 
 
 if __name__ == "__main__":

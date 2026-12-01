@@ -63,8 +63,26 @@ def tom_tat_so(so: SoChung, tab: str, ngay: str) -> dict[str, Any]:
     }
 
 
+def tam_dung_video_muse(repo: pathlib.Path = REPO) -> bool:
+    f = repo / "nha_may" / "tu_dong" / "lich.json"
+    if not f.exists():
+        return False
+    return bool(json.loads(f.read_text(encoding="utf-8")).get("tam_dung_tao_video_muse"))
+
+
 def de_bai_ngay(slug: str, kenh: dict[str, Any], tom_tat: dict[str, Any], ngay: str) -> list[dict[str, Any]]:
     nv = nhan_vien_cua(kenh)
+    tam_dung = tam_dung_video_muse()
+    luat = [
+        "Không bịa số liệu; không chắc thì ghi 'chưa kiểm chứng'.",
+        "Không tự đăng bài; mọi bài phải qua chủ page duyệt trên Telegram.",
+        "Không vi phạm bản quyền, không câu view bẩn.",
+    ]
+    if tam_dung:
+        luat.insert(
+            0,
+            "TẠM DỪNG TẠO VIDEO/ẢNH TRÊN MUSE (đang lỗi): CHỈ khảo sát trend, phân tích video mẫu, kiếm content/viết kịch bản episode.json, theo dõi đăng bài & kiểm soát video hiện hữu.",
+        )
     specs = []
     for buoc, key in enumerate(NHAN_VIEN["thu_tu_vong"], 1):
         n = nv[key]
@@ -79,6 +97,7 @@ def de_bai_ngay(slug: str, kenh: dict[str, Any], tom_tat: dict[str, Any], ngay: 
                     "phong": "Nhà máy nội dung AI · Xưởng sản xuất · AI thực thi, con người quyết định",
                     "vai": f"{n['so']}. {n['ten']} · {n['chuc_vu']}",
                     "buoc": f"{buoc}/5",
+                    "tam_dung_tao_video_muse": tam_dung,
                     "kenh": {
                         "slug": slug,
                         "ten": kenh.get("ten_kenh"),
@@ -92,11 +111,7 @@ def de_bai_ngay(slug: str, kenh: dict[str, Any], tom_tat: dict[str, Any], ngay: 
                     "nhiem_vu": n["nhiem_vu"],
                     "nop_ve": n["nop_ve"],
                     "so_chung": tom_tat,
-                    "luat_bat_buoc": [
-                        "Không bịa số liệu; không chắc thì ghi 'chưa kiểm chứng'.",
-                        "Không tự đăng bài; mọi bài phải qua chủ page duyệt trên Telegram.",
-                        "Không vi phạm bản quyền, không câu view bẩn.",
-                    ],
+                    "luat_bat_buoc": luat,
                 },
             }
         )
