@@ -24,6 +24,7 @@ flowchart TD
 | Tầng | Thư mục | Lệnh chính |
 | :-- | :-- | :-- |
 | 1 · Ban Giám đốc | `ban_giam_doc/` | `python nha_may/ban_giam_doc/bao_cao_tong.py` → báo cáo 1 trang + trang HTML tổng |
+| 1 · Đội Agent phối hợp | `doi_agent/` | Bảng chia việc Antigravity + Muse & chọn model (`cau_hinh_agent.json`) |
 | 2 · Phòng Theo dõi | `theo_doi/` | `python nha_may/theo_doi/theo_doi.py` → chấm đèn mọi dây chuyền, ghi tab `THEO_DOI` |
 | 3 · Phòng R&D | `rd/` | `python nha_may/rd/nghien_cuu_kenh.py --gui / --thu / --xem` |
 | 3 · Phòng Test/QC | `qc/` | `python nha_may/qc/cua_qc.py --lam-mau NC-.. / --thu / --ghi / --kiem` |

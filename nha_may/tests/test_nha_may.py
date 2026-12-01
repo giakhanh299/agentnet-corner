@@ -49,6 +49,7 @@ class TestKho(unittest.TestCase):
     def test_tai_nguyen_du_va_khong_trung(self):
         self.assertEqual(tai_nguyen.thieu(), [])
         self.assertTrue(tai_nguyen.cong_cu("qc_video_may").name == "qc_engine.py")
+        self.assertTrue(tai_nguyen.cong_cu("doi_agent").exists())
         self.assertEqual(len(tai_nguyen.DANH_MUC), 6)
 
     def test_so_chung(self):
