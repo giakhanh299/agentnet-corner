@@ -1,0 +1,24 @@
+{
+  "slug": "goc-nhin-cuoc-song-3d",
+  "ten_kenh": "Góc Nhìn Cuộc Sống 3D",
+  "chu_de": "Hoạt hình 3D nhân văn · 5 lát cắt lật góc nhìn cuộc sống (Zack D. Films style, Việt hóa)",
+  "nhanh": "feat/kenh-goc-nhin-cuoc-song-3d",
+  "tab_so_chung": "K_GOC_NHIN_CUOC_SONG_3D",
+  "ngay_tao": "2026-12-01",
+  "fanpage": "",
+  "thu_muc_fb_cho_duyet": "",
+  "dinh_dang": {
+    "kho": "1080x1920",
+    "do_dai_s": 60,
+    "so_shot": 11,
+    "giong": "",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "aigc_label": false
+  },
+  "lich_dang": ["06:00", "09:00", "14:00", "16:00", "19:00"],
+  "so_bai_moi_ngay": 5,
+  "kho_toi_thieu_ngay": 7,
+  "hashtag_co_dinh": [],
+  "nhan_vien": {}
+}
