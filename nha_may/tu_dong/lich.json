@@ -9,6 +9,11 @@
     ["python", "-m", "unittest", "discover", "-s", "bridges/tests"]
   ],
   "nhom": {
+    "lenh": {
+      "tang": "Hộp lệnh Telegram",
+      "viec": ["nhan_lenh"],
+      "trigger": {"moi_phut": 15}
+    },
     "kho": {
       "tang": "5 · Kho & Máy móc",
       "viec": ["dong_bo_kho"],

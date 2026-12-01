@@ -31,9 +31,16 @@ def _bridge():
 
 
 def gui(html_text: str, bridge=None, chat: str = "") -> bool:
-    """Gửi 1 tin HTML. Trả True nếu Telegram nhận. Không ném lỗi ra ngoài (worker không được chết vì Telegram)."""
+    """Gửi 1 tin HTML. Có bot riêng nhà máy (đã ghép chủ) thì gửi chat riêng; không thì gửi nhóm phòng họp.
+    Không ném lỗi ra ngoài (worker không được chết vì Telegram)."""
     try:
         if bridge is None:
+            sys.path.insert(0, str(NM / "tu_dong"))
+            from lenh import BotNhaMay
+
+            bot = BotNhaMay()
+            if bot.san_sang and bot.cfg.get("chat_id"):
+                return bot.gui(str(bot.cfg["chat_id"]), html_text)
             bridge, chat = _bridge()
         res = bridge.send_html(chat, html_text)
         return bool(res.get("ok")) if isinstance(res, dict) else bool(res)

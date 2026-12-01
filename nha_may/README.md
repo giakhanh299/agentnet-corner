@@ -108,6 +108,17 @@ powershell -ExecutionPolicy Bypass -File nha_may/tu_dong/cai_nhip_tim.ps1      #
 (mỗi lỗi chỉ báo 1 lần/ngày). Bật/tắt ở `lich.json` → `"telegram"`. Chat nhận = `nha_may_chat_id` trong `telegram_council.json`
 nếu có, không thì nhóm phòng họp (`group_chat_id`). Thử: `python nha_may/ban_giam_doc/bao_telegram.py --thu-gui`.
 
+**Hộp lệnh 2 chiều** (`tu_dong/lenh.py`, tab `LENH`): bot **riêng** của nhà máy (cấu hình `%LOCALAPPDATA%\MuseLoginHelper\nha_may_bot.json`,
+ngoài git), chỉ nhận lệnh từ chủ đã ghép bằng `/start <mã>` (`lenh.py --ma-ghep`). Có bot riêng thì báo cáo cũng về chat riêng.
+
+| Bạn nhắn | Ai làm | Khi nào |
+| :-- | :-- | :-- |
+| `/baocao` `/trangthai` `/lenh` `/chay <nhóm>` `/duyet <WF>` `/bo <WF>` `/huy <mã>` `/that` `/thu` | worker | nhịp tim kế tiếp (≤ 15 phút) |
+| chữ bình thường, vd. "sửa lỗi merge kênh phim ma" | **agent** | lượt agent tự vào (8h, 12h, 17h, 22h) |
+| thêm `@HH:MM` ở đầu, vd. `@22:00 /chay xuong` | như trên | không sớm hơn giờ hẹn |
+
+Agent lấy việc: `lenh.py --cho-agent`; xong thì `lenh.py --xong <mã> --ket-qua "..."` (tự nhắn lại Telegram).
+
 **Luật git (`git_an_toan.py`):** không push `main`/`feat/core-shared`, không `--force`; chỉ push nhánh trong `BAN_GIAM_DOC`, `feat/nha-may`, `wf/*`;
 thư mục có file sửa dở thì bỏ qua; xung đột thì hủy merge; test trượt thì quay về, không push. Lỗi hiện ở báo cáo Ban Giám đốc.
 

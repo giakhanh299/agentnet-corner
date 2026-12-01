@@ -30,10 +30,11 @@ COT_QC = ["ma", "ngay", "doi_tuong", "ma_goc", "kenh", "tieu_de", "diem", "ket_q
 COT_KENH = ["ma", "ngay", "gio", "nhan_vien", "loai", "tieu_de", "trang_thai", "link", "luot_xem", "diem", "ghi_chu"]
 COT_TU_DONG = ["ma", "luc", "nhom", "viec", "doi_tuong", "ket_qua", "chi_tiet", "che_do"]
 COT_SUA_WF = ["ma", "ngay", "nguoi_de_xuat", "nhanh_dich", "file", "kieu", "noi_dung", "ly_do", "trang_thai", "ket_qua"]
+COT_LENH = ["ma", "luc_nhan", "nguon", "nguoi", "chat_id", "noi_dung", "loai", "luc_lam", "trang_thai", "ket_qua"]
 
 TAB_CO_DINH = {
     "BAN_GIAM_DOC": COT_BAN_GIAM_DOC, "THEO_DOI": COT_THEO_DOI, "RD": COT_RD, "QC": COT_QC,
-    "TU_DONG": COT_TU_DONG, "SUA_WF": COT_SUA_WF,
+    "TU_DONG": COT_TU_DONG, "SUA_WF": COT_SUA_WF, "LENH": COT_LENH,
 }
 
 TRANG_THAI_DAY_CHUYEN = {"rd", "dang_chay", "tam_dung", "dong"}

@@ -33,11 +33,11 @@ TRE_TOI_DA = dt.timedelta(hours=3)
 
 class BoChay:
     def __init__(self, so: SoChung, repo: pathlib.Path = REPO, lich: dict | None = None, that: bool | None = None,
-                 bay_gio: dt.datetime | None = None, fetch: bool = True, gui_tin: Callable[[str], bool] | None = None):
+                 bay_gio: dt.datetime | None = None, fetch: bool = True, gui_tin: Callable[[str], bool] | None = None,
+                 bot=None):
         self.so = so
         self.repo = repo
         self.lich = lich or json.loads(LICH.read_text(encoding="utf-8"))
-        self.that = (self.lich.get("che_do") == "that") if that is None else that
         self.bay_gio = bay_gio or dt.datetime.now()
         self.fetch = fetch
         self.gui_tin = gui_tin or bt.gui
@@ -46,6 +46,10 @@ class BoChay:
         self.state = json.loads(self.f_state.read_text(encoding="utf-8")) if self.f_state.exists() else {}
         self.state.setdefault("lan_chay", {})
         self.state.setdefault("da_thay", {})
+        # /that, /thu từ Telegram ghi đè chế độ trong lich.json (lưu ngoài git để thư mục khuôn luôn sạch)
+        che_do = self.state.get("che_do_ghi_de") or self.lich.get("che_do")
+        self.that = (che_do == "that") if that is None else that
+        self.bot = bot
         self.viec: dict[str, Callable[[], list[g.KetQua]]] = {
             "dong_bo_kho": self.dong_bo_kho,
             "cap_nhat_khuon": self.cap_nhat_khuon,
@@ -57,6 +61,7 @@ class BoChay:
             "theo_doi": self.theo_doi,
             "bao_cao_tong": self.bao_cao_tong,
             "ap_sua_wf": self.ap_sua_wf,
+            "nhan_lenh": self.nhan_lenh,
         }
 
     # ---------- tiện ích ----------
@@ -165,6 +170,22 @@ class BoChay:
 
     def ap_sua_wf(self) -> list[g.KetQua]:
         return sua_wf.ap_duyet(self.so, self.repo, self.cho_phep(), self.lich["lenh_test"], self.that)
+
+    def dat_che_do(self, che_do: str) -> None:
+        self.state["che_do_ghi_de"] = che_do
+        self.that = che_do == "that"
+        self.f_state.write_text(json.dumps(self.state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def nhan_lenh(self) -> list[g.KetQua]:
+        import lenh
+
+        bot = self.bot or lenh.BotNhaMay()
+        moi = lenh.nhan_tin(self.so, bot, self.bay_gio)
+        lam = lenh.xu_ly_worker(self.so, self, bot, self.bay_gio, dat_che_do=self.dat_che_do)
+        out = [g.KetQua(f"lệnh {ma}", "ok" if kq == "xong" else "loi", [kq]) for ma, kq in lam]
+        if moi:
+            out.append(g.KetQua("hộp lệnh", "ok", [f"nhận {len(moi)} lệnh mới: {', '.join(moi)}"]))
+        return out
 
     # ---------- trigger ----------
     def su_kien(self, ten: str, cfg: dict) -> str:
