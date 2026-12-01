@@ -1,0 +1,202 @@
+{
+  "boi_canh": "giếng làng",
+  "buoc": "3/5",
+  "caption": "Buổi sớm ở giếng làng — nước trong, làng mình vẫn thế. 🤍 #SaBanLangQue #LangQueThuNho #MiniatureVietnam #ChuaLanh #reels",
+  "character_bible": "HOST ANCHOR: thợ nữ áo thun trắng, kính mảnh, tóc buộc nửa, trong phòng trắng sáng. Sa bàn làng quê Việt Nam thu nhỏ đang sống (mô hình mini + thế giới thu nhỏ sống). Khóa ngoại hình thợ theo luật kênh; cấm lỗi bàn tay thừa ngón; cấm cổ trang Trung Quốc / chữ rác; chỉ dùng chuyển động AI I2V thật + âm thanh ASMR, cấm zoompan giả.",
+  "episode": 1,
+  "format": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phong_cach": "AI photorealistic người thật lắp dựng mô hình mini + thế giới thu nhỏ sống",
+    "phu_de": "không đốt phụ đề dày; tối đa 1 câu thoại nữ nhẹ nhàng ở giữa clip",
+    "so_scene": 8,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json — TẠM DỪNG tạo video/ảnh trên Muse theo luật bắt buộc. Tên file SFX (nuoc_gieng, chim_sang, gio_la) là tag theo assets/sfx/ của xưởng; tổ sản xuất xác nhận tên file thực tế khi dựng. Không tự đăng bài; chờ chủ page duyệt trên Telegram.",
+  "hashtag": [
+    "#SaBanLangQue",
+    "#LangQueThuNho",
+    "#MiniatureVietnam",
+    "#ChuaLanh",
+    "#reels"
+  ],
+  "lich_dang_goi_y": "11:40",
+  "ma_bai": "SBLQ-20261202-MY-GIENG-LANG",
+  "ngay": "2026-12-02",
+  "nhan_vien": "Mỹ",
+  "qc_luat_kenh": {
+    "cam_co_trang_trung_quoc_chu_rac": true,
+    "cam_loi_ban_tay_thua_ngon": "kiểm tra khi dựng",
+    "cam_zoompan_gia": true,
+    "chi_i2v_that_asmr_moc": true,
+    "hook_0_3s_ban_tay": true,
+    "khoa_ngoai_hinh_tho": true,
+    "phu_de_toi_da_1_cau_nhe_giua_clip": true
+  },
+  "scenes": [
+    {
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "hook": true,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 photorealistic, bright white room, HOST ANCHOR (woman in white t-shirt, thin glasses, hair half-tied) real human hand gently touching the rim of a miniature Vietnamese village well, water rippling inside the tiny stone well, morning light, vivid documentary color, no extra fingers, no text, no watermark",
+      "motion": "Real hand slowly traces the mossy stone rim; tiny water surface ripples and shimmers",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "nuoc_gieng"
+        },
+        {
+          "at": 1,
+          "gain_db": -26,
+          "tag": "chim_sang"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 photorealistic, bright white room, HOST ANCHOR real human hand lowering a tiny wooden bucket on a rope into the miniature village well, miniature bamboo fence and banana leaves around the well, warm morning light, vivid documentary color, anatomically correct hand, no text, no watermark",
+      "motion": "Hand eases the tiny bucket down the rope; rope sways gently, bucket dips into the water",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "nuoc_gieng"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "gio_la"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 photorealistic macro inside the living miniature diorama: ancient mossy stone village well, wooden crank and rope, tiny clay jars beside it, soft morning sun rays through banana leaves, water droplets on stone, vivid documentary color, no people close-up, no text, no watermark",
+      "motion": "Slow gentle push-in on the well crank; a water drop falls and ripples the tiny well water",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -18,
+          "tag": "nuoc_gieng"
+        },
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "chim_sang"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 photorealistic inside the living miniature diorama: tiny Vietnamese village woman in brown ba ba and non la drawing water at the miniature well, tiny wooden bucket rising, stone path and green moss, morning light, vivid documentary color, authentic Vietnamese rural clothing only, no text, no watermark",
+      "motion": "Tiny figure turns the wooden crank; bucket rises slowly, water drips back into the well",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -18,
+          "tag": "nuoc_gieng"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "gio_la"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 photorealistic close-up inside the miniature diorama: crystal-clear well water reflecting the tiny blue sky and banana leaves, a small wooden ladle resting on the stone rim, soft ripples, morning light, vivid documentary color, no text, no watermark",
+      "motion": "Ripples spread slowly across the tiny water surface; a leaf drifts and touches the water",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -18,
+          "tag": "nuoc_gieng"
+        }
+      ],
+      "vo_at": 0.5,
+      "voiceover": "Nước giếng trong, làng mình vẫn thế."
+    },
+    {
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 photorealistic pure ASMR scene inside the miniature diorama: raindrops of morning dew falling from banana leaves into the tiny well, stone rim wet and glistening, soft green moss, gentle light, vivid documentary color, no people, no text, no watermark",
+      "motion": "Dew drops fall one by one from a leaf tip into the well; tiny rings expand on the water",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -16,
+          "tag": "nuoc_gieng"
+        },
+        {
+          "at": 2,
+          "gain_db": -30,
+          "tag": "gio_la"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 photorealistic inside the living miniature diorama: tiny village children in ba ba carrying small clay jars walking the stone path away from the well toward tiny thatched-roof houses, morning mist lifting, banana trees swaying softly, vivid documentary color, authentic Vietnamese rural clothing only, no text, no watermark",
+      "motion": "Tiny figures walk slowly along the stone path; mist lifts gently over the miniature village",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "chim_sang"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "gio_la"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 photorealistic, bright white room, slow pull-back: HOST ANCHOR real human hand places a tiny white flower beside the miniature village well, whole living diorama in frame — well, stone path, tiny houses, banana trees — warm morning light, peaceful ending, vivid documentary color, anatomically correct hand, no text, no watermark",
+      "motion": "Hand sets the tiny flower down and rests gently at the diorama edge; camera pulls back to reveal the whole miniature village",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "nuoc_gieng"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "chim_sang"
+        }
+      ],
+      "voiceover": ""
+    }
+  ],
+  "series": "Sa Bàn Làng Quê",
+  "slug": "sa-ban-lang-que-20261202-my-gieng-lang",
+  "title": "Giếng Làng Buổi Sớm — Nước Trong, Làng Vẫn Thế"
+}
