@@ -113,8 +113,9 @@ def _chief_prompt(ngay: str, da_co: int, muc_tieu: int) -> str:
         "'Có một sự thật hơi đau lòng:' hoặc 'Có một nỗi đau rất thật:', tiếp bằng cảnh thật -> 'Vì sao vậy?' "
         "-> 1 ẩn dụ đời thường -> 'Người từng trải hiểu rằng...' -> 'Trong công việc, tiền bạc, gia đình...' -> 'Người xưa có câu:'. "
         "Trong khi bài mở kiểu dạy đời ('Kẻ tầm thường...', 'Hàn Phi Tử viết...') rớt xuống 260–285 views. "
-        "YÊU CẦU: (1) Trả lời góp ý thêm các hook 0–3s mạnh hơn nữa để kéo lên 10k+ views; "
-        "(2) Điều phối Muse research viết liên tục các lô kịch bản hoàn chỉnh theo đúng công thức 50s này, "
+        "YÊU CẦU: (1) CHỈ VIẾT KỊCH BẢN CHỮ + TIÊU ĐỀ — TUYỆT ĐỐI KHÔNG tạo video, KHÔNG tạo ảnh, KHÔNG gọi director/artist/animator (máy PC tự render); "
+        "(2) Trả lời góp ý thêm các hook 0–3s mạnh hơn nữa để kéo lên 10k+ views; "
+        "(3) Điều phối Muse research viết liên tục các lô kịch bản hoàn chỉnh theo đúng công thức 50s này, "
         f"bào đều qua từng nhịp 15 phút cho tới khi đủ {muc_tieu} kịch bản sạch để máy PC tự dán về render 5 video/ngày."
     )
 
@@ -134,6 +135,7 @@ def _tao_spec_batch(ngay: str, batch_idx: int, batch_size: int, muc_tieu: int) -
         "kind": "ttcn_bao_content_hang_loat",
         "auto_verify": False,
         "payload": {
+            "che_do": "CHỈ BÀO KỊCH BẢN (CHỮ) — KHÔNG TẠO VIDEO, KHÔNG TẠO ẢNH, MÁY PC TỰ RENDER",
             "kenh": "KENH_004 Trí Tuệ Cổ Nhân",
             "batch_so": batch_idx,
             "so_luong_can_viet": batch_size,
