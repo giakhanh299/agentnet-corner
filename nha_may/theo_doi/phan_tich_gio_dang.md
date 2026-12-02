@@ -15,7 +15,29 @@
 4. **3 kênh đang bật `active: True` nhưng rỗng kho `03_CHUAN_BI_UP = 0` + số liệu view chưa về DB (`daily_metrics` = null):**
    - `KENH_002 Bật Phim Lên` (`0`), `KENH_009 Mindset Simp` (`0`), `KENH_010 Người Đưa Tin 24H` (`0` ở `03_CHUAN_BI_UP`, kẹt `3` ở `03_CHO_DUYET`).
 
-## 2. Khung giờ vàng NHIỀU VIEW nhất trên Facebook Reels VN (2025–2026)
+## 2. Số liệu VIEW THẬT 14 ngày theo giờ đăng (`meta_views_14d.json` · 10 page, 126 bài)
+
+> Kéo trực tiếp từ Meta Graph API ngày 02/12/2026 (`19:00`–`20:00`, `11:00`, `09:00`, `07:00` là 4 khung nổ view thật trên hệ thống page của bạn; `14:00` và `08:00` tụt sâu).
+
+| Giờ VN | Số bài | View trung bình / bài | View cao nhất | Tổng view | Kết luận thật |
+| :-- | --: | --: | --: | --: | :-- |
+| **`11:xx`** | 21 | **`470,9`** | `5.263` | `9.888` | **#1 Mạnh nhất ngày** |
+| **`09:xx`** | 9 | **`462,0`** | `4.105` | `4.158` | **#2 Đỉnh sáng (bùng nổ hơn hẳn 08h)** |
+| **`19:xx`** | 15 | **`400,4`** | `3.777` | `6.006` | **#3 Đỉnh tối** |
+| **`07:xx`** | 6 | **`393,2`** | `870` | `2.359` | **#4 Đỉnh sáng sớm** |
+| **`20:xx`** | 7 | `253,1` | `371` | `1.772` | Ổn định cho phim/tâm sự (`KENH_005`, `011`) |
+| `12:xx` | 8 | `212,0` | `276` | `1.696` | Trung bình khá |
+| `06:xx` | 12 | `173,6` | `236` | `2.083` | Đều cho tin sáng (`KENH_010`) |
+| `17:xx` / `18:xx` | 15 / 8 | `119,9` / `122,1` | `272` / `331` | `2.776` | **Yếu hơn hẳn `19:xx` (nên dời sang 19h–20h)** |
+| `08:xx` | 6 | **`73,8`** | `241` | `443` | **Trũng sáng** (nên chuyển lên `07:xx` hoặc `09:xx`) |
+| **`14:xx`** | 6 | **`39,7`** | `115` | `238` | **Đáy ngày — tránh tuyệt đối** |
+
+**Điểm nổi bật từng page (14 ngày qua):**
+- **Mạnh nhất:** `Trí Tuệ Cổ Nhân` (`17.327` views / 15 bài · max `5.263` lúc `11:46`, `4.105` lúc `09:14`, `3.777` lúc `19:xx`).
+- **Đều tay:** `Review Sách Có Tâm` (`3.548` views), `Người Đưa Tin 24H` (`2.532` views), `Chuyện 2 Đứa` (`2.435` views), `Vũ Trụ Cày Phim` (`2.435` views), `Tập Làm ConTent` (`2.288` views).
+- **Yếu nhất cần sửa content:** `Mindset Simp` (`27` views / 6 bài vì đăng tiếng Anh).
+
+## 3. Khung giờ vàng NHIỀU VIEW (kết hợp số liệu thật + hành vi Reels VN 2025–2026)
 
 > **Lưu ý số liệu thật trên máy (`L016`):** Đã kiểm tra `live_edge_analytics.json` (8 bài tháng 10 đều ghi `0` view) và `analytics_snapshot.json` (`11/11` page lỗi Meta `190/467`), nên hiện **chưa có view-theo-giờ thật của từng page**. Khung dưới đây kết hợp hành vi lướt Reels tại Việt Nam với giới hạn `max_workers=3` để **tối đa lượt xem chứ không đẩy bài vào khung vắng `14:00–16:00`**.
 
@@ -50,7 +72,7 @@
 | `KENH_007 Chị Oai Quyến Rũ` | **`21:30`** *(thay vì `15:30` khung vắng)* |
 | `KENH_009 Mindset Simp` | **`21:50`** *(thay vì `15:00` khung vắng)* |
 
-## 3. Lịch trình kiểm soát ngay (không tạo video mới)
+## 4. Lịch trình kiểm soát ngay (không tạo video mới)
 
 1. **Phía máy PC (cần bạn xác nhận/mở):** kiểm tra BitBrowser (`127.0.0.1:54346`) và dọn các job trỏ tới file đã xóa để giải phóng 9 kênh đang có sẵn `5–10` video trong `03_CHUAN_BI_UP`.
 2. **Phía Muse có sẵn (giao qua Hub `:8110`):**
