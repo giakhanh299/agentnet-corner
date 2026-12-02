@@ -228,6 +228,58 @@ class TestBoChay(unittest.TestCase):
             self.assertEqual(len(tin), 2)
             self.assertEqual(len(hg.sent), 2)
 
+    def test_bao_content_co_nhan_qc_va_thu_gui(self):
+        import bao_content_co_nhan as bcc
+
+        valid_script = " ".join(["từ"] * 210)
+        bad_script = "Có một nỗi đau vô vi " + " ".join(["từ"] * 200)
+
+        class HubGia:
+            def __init__(self):
+                self.tasks = {
+                    "b0": {
+                        "id": "b0",
+                        "assigned_to": "research",
+                        "status": "SUBMITTED",
+                        "result": {
+                            "hook_gop_y": ["Hook A", "Hook B"],
+                            "scripts": [
+                                {"title_1": "Càng Hiền Càng Thiệt", "title_2": "Sự Thật Đắng Lòng", "topic": "T1", "script": valid_script},
+                                {"title_1": "Bài Lỗi Cổ", "title_2": "Bị Loại", "topic": "T2", "script": bad_script},
+                            ],
+                        },
+                    }
+                }
+                self.sent = []
+
+            def fetch_tasks_status(self, ids):
+                return {"tasks": {i: self.tasks[i] for i in ids if i in self.tasks}}
+
+            def enqueue_specs(self, specs):
+                out = []
+                for sp in specs:
+                    tid = f"b{len(self.tasks)}"
+                    self.tasks[tid] = {"id": tid, "assigned_to": sp["assigned_to"], "status": "QUEUED", "result": None}
+                    self.sent.append(sp["dedup"])
+                    out.append({"id": tid, "dedup": sp["dedup"], "assigned_to": sp["assigned_to"]})
+                return out
+
+        with tempfile.TemporaryDirectory() as t:
+            tp = pathlib.Path(t)
+            so = khoi_tao(SoChung(thu_muc=tp / "so", sheet_id="", dung_gsheets=False))
+            inbox = tp / "inbox_scripts"
+            (so.thu_muc / bcc.TASKS_FILE).write_text(json.dumps([{"id": "b0", "batch_so": 1}]), encoding="utf-8")
+            tin = []
+            hg = HubGia()
+            res = bcc.chay_nhip(
+                so, True, muc_tieu=200, batch_size=20, song_song=2,
+                inbox_dir=inbox, client=hg, gui_tin=tin.append,
+                send_chief=lambda x: {"command_id": "cmd1"}, bay_gio=dt.datetime(2026, 12, 2, 9, 5),
+            )
+            self.assertEqual((res["moi_ghi"], res["bi_loai"], res["vua_gui_batch"]), (1, 1, 2))
+            self.assertEqual(len(list(inbox.glob("*.json"))), 1)
+            self.assertEqual(len(hg.sent), 2)
+
     def test_telegram_bao_cao_va_bao_loi_khong_lap(self):
         with tempfile.TemporaryDirectory() as t:
             k = Kho(t)
