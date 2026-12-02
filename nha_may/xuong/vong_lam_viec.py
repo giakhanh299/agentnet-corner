@@ -63,16 +63,19 @@ def tom_tat_so(so: SoChung, tab: str, ngay: str) -> dict[str, Any]:
     }
 
 
-def tam_dung_video_muse(repo: pathlib.Path = REPO) -> bool:
+def tam_dung_video_muse(repo: pathlib.Path = REPO, slug: str = "") -> bool:
     f = repo / "nha_may" / "tu_dong" / "lich.json"
     if not f.exists():
         return False
-    return bool(json.loads(f.read_text(encoding="utf-8")).get("tam_dung_tao_video_muse"))
+    cfg = json.loads(f.read_text(encoding="utf-8"))
+    if slug and slug in (cfg.get("bo_qua_tao_video_slugs") or []):
+        return True
+    return bool(cfg.get("tam_dung_tao_video_muse"))
 
 
 def de_bai_ngay(slug: str, kenh: dict[str, Any], tom_tat: dict[str, Any], ngay: str) -> list[dict[str, Any]]:
     nv = nhan_vien_cua(kenh)
-    tam_dung = tam_dung_video_muse()
+    tam_dung = tam_dung_video_muse(slug=slug)
     luat = [
         "Không bịa số liệu; không chắc thì ghi 'chưa kiểm chứng'.",
         "Không tự đăng bài; mọi bài phải qua chủ page duyệt trên Telegram.",

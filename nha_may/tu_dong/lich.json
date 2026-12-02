@@ -1,7 +1,8 @@
 {
   "_ghi_chu": "Lịch worker tự chạy. che_do: \"thu\" = chỉ ghi sẽ làm gì (không merge, không push, không gọi Hub); \"that\" = làm thật. Trigger: moi_phut (cứ N phút), luc (giờ cố định HH:MM, chạy trễ tối đa 3 tiếng nếu máy tắt), su_kien.commit_moi (nhánh trên GitHub có commit mới), su_kien.sheet_duyet (tab có dòng trạng thái 'duyet').",
   "che_do": "thu",
-  "tam_dung_tao_video_muse": true,
+  "tam_dung_tao_video_muse": false,
+  "bo_qua_tao_video_slugs": ["phim-ma-dan-gian"],
   "telegram": {"bao_cao": true, "bao_loi": true},
   "nhanh_cong_cu": "feat/core-shared",
   "nhanh_khuon": "feat/nha-may",
@@ -17,7 +18,7 @@
     },
     "trao_doi_muse": {
       "tang": "Trao đổi Muse 15p/lần",
-      "viec": ["trao_doi_muse"],
+      "viec": ["trao_doi_muse", "bao_tao_video_15p"],
       "trigger": {"moi_phut": 15}
     },
     "kho": {
