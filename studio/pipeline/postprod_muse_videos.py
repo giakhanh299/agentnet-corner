@@ -216,6 +216,15 @@ def main() -> None:
                         cand = imgs[0] if imgs else None
                     if cand and cand.is_file():
                         spec["cover_image"] = str(cand)
+                if ch_key != "phim-ma-dan-gian" and spec.get("clean_gemini_logo", True) and clip_dir.is_dir():
+                    import xoa_logo_gemini  # noqa: PLC0415
+                    logo_rep = xoa_logo_gemini.clean_clips_in_dir(
+                        clip_dir,
+                        mode=str(spec.get("logo_clean_mode") or "delogo"),
+                        corner=str(spec.get("logo_corner") or "br"),
+                    )
+                    if logo_rep.get("cleaned"):
+                        print(f"  DELOGO {slug}: {logo_rep['cleaned']} clip Gemini đã xóa logo", flush=True)
                 for sc in spec.get("scenes", []):
                     sid = int(sc["id"])
                     mp4_c = clip_dir / f"scene_{sid:02d}.mp4"

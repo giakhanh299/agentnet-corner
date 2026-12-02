@@ -88,11 +88,13 @@ def _tao_chief_lenh(ngay: str, ds: dict[str, Any]) -> str:
     xuong_txt = ", ".join(f"{x['slug']} (còn {x['kho_hien_tai']}/{x['muc_san']})" for x in ds["xuong_can_tao_video"])
     fb_txt = ", ".join(f"{x['channel_id']} {x['ten']} (03={x['cho_up_03']})" for x in ds["fb_can_bu_kho"])
     return (
-        f"[MỞ LẠI TẠO VIDEO CÁC KÊNH ĐANG THIẾU · {ngay} · TRỪ PHIM MA DÂN GIAN] "
-        "Chủ dự án chỉ thị: mở lại luồng tạo video/tập mới cho các kênh đang thiếu kho, báo cáo mỗi 15 phút: "
+        f"[TẠO VIDEO QUA GEMINI + HẬU KỲ XÓA LOGO · {ngay} · TRỪ PHIM MA DÂN GIAN] "
+        "Chủ dự án chỉ thị: mở luồng tạo video qua Gemini (Gemini Web / Veo) cho các kênh đang thiếu kho, báo cáo mỗi 15 phút: "
         f"(1) Kênh Xưởng ưu tiên tạo video: {xuong_txt}; "
         f"(2) Kênh FB đang rỗng/thiếu kho (<7 bài): {fb_txt}. "
         "LUẬT CỨNG: TUYỆT ĐỐI KHÔNG tạo video cho kênh phim-ma-dan-gian (Phim Ma Dân Gian). "
+        "Luồng chuẩn: Gemini Web/Veo xuất clip thô (.mp4) -> nộp VPS /media-upload (02_muse_clips/ hoặc raw_gemini_videos/) -> "
+        "PC hậu kỳ (xoa_logo_gemini.py + postprod_muse_videos.py) tự xóa logo góc Gemini rồi ghép xuất kênh. "
         "Đồng thời giữ nguyên làn engineer (9a2a2ceecd) chỉ bào kịch bản Gemini Web cho KENH_004 Trí Tuệ Cổ Nhân (PC tự render). "
         "Giữ chuẩn QC >= 80đ, 0% zoompan giả, không nhồi negative_prompt vào prompt dương."
     )
@@ -106,12 +108,19 @@ def _tao_spec_giao_viec(ngay: str, dot: int, ds: dict[str, Any]) -> dict[str, An
         "kind": "nha_may_dieu_phoi_tao_video_thieu",
         "auto_verify": False,
         "payload": {
-            "che_do": "MỞ LẠI TẠO VIDEO CHO CÁC KÊNH THIẾU — TRỪ PHIM MA DÂN GIAN",
+            "che_do": "TẠO VIDEO QUA GEMINI + HẬU KỲ XÓA LOGO — TRỪ PHIM MA DÂN GIAN",
             "loai_tru_tuyet_doi": ds["loai_tru"],
             "kenh_xuong_can_tao_video": ds["xuong_can_tao_video"],
             "kenh_fb_thieu_kho": ds["fb_can_bu_kho"],
+            "hau_ky_xoa_logo": {
+                "cong_cu_pc": "studio/pipeline/xoa_logo_gemini.py",
+                "thu_muc_raw": r"E:\MUSE_MEDIA_STUDIO\raw_gemini_videos",
+                "thu_muc_sach": r"E:\MUSE_MEDIA_STUDIO\clean_gemini_videos",
+                "tu_dong_trong_postprod": True,
+            },
             "yeu_cau": [
-                "Ưu tiên lên kế hoạch + điều phối tạo tập mới ngay cho sa-ban-lang-que và goc-nhin-cuoc-song-3d (mới có 4/28 bài), cùng bù kho cho KENH_002, KENH_009, KENH_010.",
+                "Tạo video clip bằng Gemini (Gemini Web / Veo) ưu tiên cho sa-ban-lang-que và goc-nhin-cuoc-song-3d (mới có 4/28 bài), cùng bù kho cho KENH_002, KENH_009, KENH_010.",
+                "Nộp clip .mp4 thô qua /media-upload về đúng thư mục 02_muse_clips/ của tập (PC hậu kỳ sẽ tự xóa logo góc Gemini/Veo trước khi ghép).",
                 "KHÔNG giao việc hay tạo video cho phim-ma-dan-gian.",
                 "Báo rõ các tập đang dựng/đã xong để antigravity gom báo cáo chủ mỗi 15 phút.",
             ],
