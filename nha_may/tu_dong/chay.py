@@ -203,7 +203,7 @@ class BoChay:
 
     def bao_content_ttcn(self) -> list[g.KetQua]:
         if not self.that:
-            return [g.KetQua("bao_content_ttcn", "thu", ["sẽ thu & đẩy batch Trí Tuệ Cổ Nhân tới 200 bài"])]
+            return [g.KetQua("bao_content_ttcn", "thu", ["sẽ thu & đẩy batch Trí Tuệ Cổ Nhân tới 500 bài"])]
         sys.path.insert(0, str(NM / "doi_agent"))
         import bao_content_co_nhan as bcc
 
