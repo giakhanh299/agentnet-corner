@@ -461,15 +461,15 @@ class TestBoChay(unittest.TestCase):
             inbox = tp / "stickman_inbox"
             hg = HubGia()
             now = dt.datetime(2026, 12, 2, 14, 25)
-            r1 = btd.chay_nhip(so, True, che_do="thao_luan", role="engineer", inbox_dir=inbox, client=hg, bay_gio=now)
+            r1 = btd.chay_nhip(so, True, che_do="thao_luan", role="verify", inbox_dir=inbox, client=hg, bay_gio=now)
             self.assertEqual(r1["vua_gui"], 1)
-            self.assertEqual(hg.sent[0][0], "engineer")
+            self.assertEqual(hg.sent[0][0], "verify")
 
             hg.tasks["td_0"]["status"] = "SUBMITTED"
             hg.tasks["td_0"]["result"] = {"summary": "OK", "cong_thuc_va_2_bai_mau": {"scripts_mau": [good_item]}}
             sb_dir = tp / "stickman_sandbox"
             r2 = btd.chay_nhip(
-                so, True, che_do="thao_luan", role="engineer",
+                so, True, che_do="thao_luan", role="verify",
                 sandbox=True, inbox_dir=inbox, sandbox_dir=sb_dir, client=hg, bay_gio=now,
             )
             self.assertEqual(r2["moi_ghi"], 1)
