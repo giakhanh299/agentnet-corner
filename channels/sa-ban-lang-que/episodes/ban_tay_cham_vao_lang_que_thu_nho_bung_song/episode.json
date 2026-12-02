@@ -1,0 +1,103 @@
+{
+  "channel": "Sa Ban Lang Que",
+  "character_lock": {
+    "ghi_chu": "Mo ta lay tu payload nhiem_vu (character_bible.json khong co trong payload, khong truy cap duoc tu VPS) - san xuat doi chieu lai voi character_bible.json goc truoc khi quay",
+    "kinh": "kinh manh",
+    "phong": "phong trang sang",
+    "tho": "tho nu, ao thun trang, toc buoc nua"
+  },
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "khong dot phu de day; toi da 1 cau thoai nu nhe thu gian o giua clip",
+    "so_canh": 8,
+    "thoi_luong_canh_s": 5
+  },
+  "hashtag": [
+    "#SaBanLangQue",
+    "#LangQueThuNho",
+    "#MiniatureVietnam",
+    "#ChuaLanh",
+    "#reels"
+  ],
+  "kenh": "sa-ban-lang-que",
+  "luat_kenh_ap_dung": [
+    "Hook 0-3s bat buoc co ban tay / tho sa ban tuong tac mo hinh dang song",
+    "Khoa ngoai hinh tho (ao thun trang, kinh manh, toc buoc nua, phong trang sang)",
+    "Cam loi ban tay thua ngon va cam co trang Trung Quoc / chu rac",
+    "Chi dung chuyen dong AI I2V that + am thanh ASMR, cam zoompan gia"
+  ],
+  "ma_bai": "CHUA_CAP - can Minh/Chief cap ma tap (payload khong co ma tap, khong tu dat ma)",
+  "ngay": "2026-12-03",
+  "scenes": [
+    {
+      "am_thanh": "SFX thien nhien tu assets/sfx/: nuoc chay nhe",
+      "canh": 1,
+      "loi_dan": "Ban tay cham vao, lang que thu nho bung song.",
+      "mo_ta": "HOOK 0-3s: ban tay nguoi that (tho nu ao thun trang, kinh manh) dat nhe mot ngoi nha mai tranh ti hon xuong sa ban lang que Viet; nuoc kenh dao dong lan tan, la cay rung nhe. Goc may cao, phong trang sang.",
+      "thoi_gian": "0-5s",
+      "tuong_tac_tay_that": true
+    },
+    {
+      "am_thanh": "SFX thien nhien tu assets/sfx/: go keo ket nhe + de dem xa",
+      "canh": 2,
+      "loi_dan": "Mo cong tre, anh den vang len qua mai ngoi.",
+      "mo_ta": "Ban tay nguoi that mo nhe cong tre cua sa ban; den long ti hon ben trong sang vang am. Tho nu (ao thun trang, kinh manh, toc buoc nua) cui xuong, mat tap trung. Khong quay ro mat neu giu dang tho bi mat - giu dung character_bible.",
+      "thoi_gian": "5-10s",
+      "tuong_tac_tay_that": true
+    },
+    {
+      "am_thanh": "SFX thien nhien tu assets/sfx/: gio la + chim sau",
+      "canh": 3,
+      "loi_dan": "Ganh lua ve, duong lang ron tieng cuoi.",
+      "mo_ta": "Zoom vao doi song ben trong sa ban: nguoi ti hon ganh lua doc duong dat giua ruong lua thu nho; buom buom dau tren bong lua. Chuyen dong I2V mem, khong zoompan gia.",
+      "thoi_gian": "10-15s",
+      "tuong_tac_tay_that": false
+    },
+    {
+      "am_thanh": "SFX thien nhien tu assets/sfx/: nuoc chay + guong nuoc",
+      "canh": 4,
+      "loi_dan": "",
+      "mo_ta": "ASMR THUAN (khong loi dan): banh xe nuoc ti hon quay cham ben kenh; vit con boi qua, goi song lan tan phan chieu mai ngoi. Am nuoc la nhan vat chinh.",
+      "thoi_gian": "15-20s",
+      "tuong_tac_tay_that": false
+    },
+    {
+      "am_thanh": "SFX thien nhien tu assets/sfx/: nuoc soi liu riu + gio la",
+      "canh": 5,
+      "loi_dan": "Cho que ti hon, rau xanh con dam suong.",
+      "mo_ta": "Gian hang cho ti hon ben trong sa ban: nguoi ban ti hon xep rau xanh, noi dat set boc khoi mong. Anh sang som mai, mau vivid_doc am.",
+      "thoi_gian": "20-25s",
+      "tuong_tac_tay_that": false
+    },
+    {
+      "am_thanh": "SFX thien nhien tu assets/sfx/: mua roi tren la chuoi",
+      "canh": 6,
+      "loi_dan": "",
+      "mo_ta": "ASMR THUAN (khong loi dan): mua bat dau roi tren sa ban; hat mua ti hon dong tren la chuoi, mai ngoi bong len. Khong loi dan de giu tron tieng mua.",
+      "thoi_gian": "25-30s",
+      "tuong_tac_tay_that": false
+    },
+    {
+      "am_thanh": "SFX thien nhien tu assets/sfx/: de dem + gio dem nhe",
+      "canh": 7,
+      "loi_dan": "Dem xuong, lang nho sang den, de hat.",
+      "mo_ta": "Dem trong sa ban: cua so ti hon sang den vang, trang len tren cay da thu nho, dom dom bay lap loe. Chuyen sang tone am, giu do sang phong trang sang o canh cuoi.",
+      "thoi_gian": "30-35s",
+      "tuong_tac_tay_that": false
+    },
+    {
+      "am_thanh": "SFX thien nhien tu assets/sfx/: gio la nhe, ket am thanh nhe",
+      "canh": 8,
+      "loi_dan": "Lang que thu nho - giu trong long ban tay.",
+      "mo_ta": "Ket: may keo xa, ban tay nguoi that nang nhe toan bo sa ban lang que dang song trong long ban tay; tho nu (ao thun trang, kinh manh, toc buoc nua) mim cuoi trong phong trang sang. End frame giu 1s cho logo kenh.",
+      "thoi_gian": "35-40s",
+      "tuong_tac_tay_that": true
+    }
+  ]
+}
