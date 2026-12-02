@@ -17,7 +17,7 @@
     },
     "trao_doi_muse": {
       "tang": "Trao đổi Muse 15p/lần",
-      "viec": ["trao_doi_muse"],
+      "viec": ["trao_doi_muse", "bao_content_ttcn"],
       "trigger": {"moi_phut": 15}
     },
     "kho": {

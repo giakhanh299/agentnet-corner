@@ -63,6 +63,7 @@ class BoChay:
             "ap_sua_wf": self.ap_sua_wf,
             "nhan_lenh": self.nhan_lenh,
             "trao_doi_muse": self.trao_doi_muse,
+            "bao_content_ttcn": self.bao_content_ttcn,
         }
 
     # ---------- tiện ích ----------
@@ -194,6 +195,19 @@ class BoChay:
 
         ds = tdm.nhip_15p(self.so, self.that, gui_tin=self.gui_tin, bay_gio=self.bay_gio)
         return [g.KetQua(x["doi_tuong"], x["trang_thai"], [x["chi_tiet"]]) for x in ds]
+
+    def bao_content_ttcn(self) -> list[g.KetQua]:
+        if not self.that:
+            return [g.KetQua("bao_content_ttcn", "thu", ["sẽ thu & đẩy batch Trí Tuệ Cổ Nhân tới 200 bài"])]
+        sys.path.insert(0, str(NM / "doi_agent"))
+        import bao_content_co_nhan as bcc
+
+        r = bcc.chay_nhip(self.so, True, gui_tin=self.gui_tin, bay_gio=self.bay_gio)
+        return [g.KetQua(
+            "bao_content_ttcn",
+            "ok",
+            [f"kho={r['kho_hien_tai']}/{r['muc_tieu']} (+{r['moi_ghi']} mới, chờ={r['dang_cho_hub']})"],
+        )]
 
     # ---------- trigger ----------
     def su_kien(self, ten: str, cfg: dict) -> str:
