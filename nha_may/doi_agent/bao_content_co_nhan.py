@@ -1,8 +1,8 @@
 """Bào content liên tục với Muse (Hub :8110) cho Trí Tuệ Cổ Nhân -> dán thẳng vào inbox_scripts/.
 
   python nha_may/doi_agent/bao_content_co_nhan.py --xem         # xem tiến độ kho & hàng đợi
-  python nha_may/doi_agent/bao_content_co_nhan.py --chay        # thu bài SUBMITTED + hỏi & đẩy batch mới (tối đa 200 bài)
-  python nha_may/doi_agent/bao_content_co_nhan.py --muc-tieu 200
+  python nha_may/doi_agent/bao_content_co_nhan.py --chay        # thu bài SUBMITTED + hỏi & đẩy batch mới (tối đa 500 bài)
+  python nha_may/doi_agent/bao_content_co_nhan.py --muc-tieu 500 --song-song 10
 """
 from __future__ import annotations
 
@@ -252,9 +252,9 @@ def chay_nhip(
     so: SoChung,
     that: bool = True,
     *,
-    muc_tieu: int = 200,
+    muc_tieu: int = 500,
     batch_size: int = 20,
-    song_song: int = 2,
+    song_song: int = 10,
     role: str = "engineer",
     inbox_dir: pathlib.Path = INBOX_DEFAULT,
     client=None,
@@ -407,11 +407,19 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--xem", action="store_true", help="chỉ xem tiến độ, không gửi Hub")
     ap.add_argument("--chay", action="store_true", help="thu bài đã xong + gửi thêm batch tới mục tiêu")
-    ap.add_argument("--muc-tieu", type=int, default=200)
+    ap.add_argument("--muc-tieu", type=int, default=500)
     ap.add_argument("--batch-size", type=int, default=20)
+    ap.add_argument("--song-song", type=int, default=10)
     ap.add_argument("--role", default="engineer")
     a = ap.parse_args()
-    kq = chay_nhip(khoi_tao(), that=a.chay and not a.xem, muc_tieu=a.muc_tieu, batch_size=a.batch_size, role=a.role)
+    kq = chay_nhip(
+        khoi_tao(),
+        that=a.chay and not a.xem,
+        muc_tieu=a.muc_tieu,
+        batch_size=a.batch_size,
+        song_song=a.song_song,
+        role=a.role,
+    )
     print(json.dumps(kq, ensure_ascii=False, indent=2))
 
 
