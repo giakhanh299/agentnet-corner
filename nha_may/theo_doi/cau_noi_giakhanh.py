@@ -63,7 +63,7 @@ def doc_snapshot(
     loi_meta = [
         {"name": p.get("name"), "error_code": p.get("error_code"), "error_subcode": p.get("error_subcode")}
         for p in pages
-        if p.get("status") != "OK"
+        if p.get("status") not in {"OK", "COLLECTED"}
     ]
     chs = [
         {
