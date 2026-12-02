@@ -193,6 +193,7 @@ def _spec_bao_batch_stickman(ngay: str, batch_idx: int, batch_size: int, role: s
         "auto_verify": False,
         "payload": {
             "che_do": "BÀO KỊCH BẢN STICKMAN JSON CHO KENH_001 TIỀN VÀ ĐỜI — KHÔNG SỬA CODE KHI CHƯA DUYỆT",
+            "pham_vi_gpt_phan_bien": "CHỈ ÁP DỤNG CHO DỰ ÁN TIỀN VÀ ĐỜI (KENH_001) THÔI — giữ các kênh khác chạy thẳng bình thường.",
             "batch_so": batch_idx,
             "so_luong_can_viet": batch_size,
             "tru_cot_chu_de": mo_ta_cd,
@@ -200,8 +201,9 @@ def _spec_bao_batch_stickman(ngay: str, batch_idx: int, batch_size: int, role: s
                 f"Viết ĐỦ {batch_size} kịch bản Stickman JSON hoàn chỉnh, mỗi bài đủ 5 beat (~150-210 từ tổng cộng, đọc ~50s).",
                 "Beat 1 PHẢI mở bằng hook nỗi đau hoặc câu hỏi sốc trong 3s đầu (có ':' hoặc '?'), tuyệt đối không mở kiểu dạy đời sáo rỗng.",
                 "Mỗi bài dùng ít nhất 4 action khác nhau và >= 2 props minh họa sát nội dung từng beat (không lặp 1 khuôn cho mọi bài).",
+                "Cho ChatGPT (GPT) phản biện chéo & kiểm tra trong môi trường test ẩn trước khi nộp về Hub/Muse test (chỉ áp dụng riêng Tiền Và Đời).",
             ],
-            "nop_ve": {"scripts": [{"title": "...", "beats": [{"id": "beat_1", "card_title": "...", "spoken": "...", "action": "...", "props": ["..."]}]}]},
+            "nop_ve": {"gpt_phan_bien": {"loi_da_chan": ["..."], "test_an": "..."}, "scripts": [{"title": "...", "beats": [{"id": "beat_1", "card_title": "...", "spoken": "...", "action": "...", "props": ["..."]}]}]},
         },
     }
 
