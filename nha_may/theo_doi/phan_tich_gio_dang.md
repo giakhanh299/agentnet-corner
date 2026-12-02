@@ -61,7 +61,7 @@
 | `KENH_001 Tiền Và Đời` | **`08:25`**, **`12:35`** |
 | `KENH_008 Tập Làm ConTent` | **`11:35`**, **`17:35`**, **`20:25`** *(giữ đủ 3 slot/ngày đúng giờ vàng)* |
 | `KENH_003 Review Sách Có Tâm` | **`11:55`** |
-| `KENH_004 Trí Tuệ Cổ Nhân` | **`12:15`** |
+| `KENH_004 Trí Tuệ Cổ Nhân` | **`07:05`**, **`09:15`**, **`11:50`**, **`19:20`**, **`20:40`** *(chủ chốt 5 bài/ngày; đã nâng `daily_quota=5`, hạ `quiet_hours_end=06:45`, chuyển hook mở đầu sang Nỗi đau / Sự thật + phân tích sâu)* |
 | `KENH_006 Tiểu Wuby` | **`12:55`**, **`19:00`** |
 | `sa-ban-lang-que` *(mới)* | **`08:45`**, **`12:35`**, **`17:50`**, **`20:15`** |
 | `goc-nhin-cuoc-song-3d` *(mới)* | **`09:05`**, **`13:15`**, **`18:30`**, **`21:15`** |
