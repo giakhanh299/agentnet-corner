@@ -33,6 +33,19 @@ TU_CAM = (
     "bản lai thị đạo", "tâm vô sở trụ", "ý tại ngôn ngoại",
 )
 
+TEN_GIA_AI_RE = re.compile(
+    r"\b(?:[Aa]nh|[Cc]hị|[Ôô]ng|[Bb]à|[Cc]ô|[Cc]hú)\s+[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ]"
+    r"[a-zàáâãèéêìíòóôõùúăđĩũơưạ-ỹ]{1,12}\b"
+)
+CHOT_CO_NHAN_RE = re.compile(
+    r"(?:người xưa\s+(?:có câu|từng dạy|từng nói|từng dặn|dặn rất thẳng)|cổ nhân\s+(?:có câu|từng dạy|dặn))\s*[:\-–]?\s*([^.?!]+)",
+    re.IGNORECASE,
+)
+TU_HIEN_DAI_CAM_GAN_CO_NHAN = (
+    "làm thuê", "làm chủ", "nhân viên", "sếp", "cửa hàng",
+    "tài khoản", "điện thoại", "hợp đồng", "lương", "công ty",
+)
+
 CHU_DE_PILLARS = [
     ("tien_bac_si_dien", "Tiền bạc, bẫy sĩ diện hão và áp lực kiếm tiền của người đi làm"),
     ("ca_ne_long_tot", "Nỗi đau người hiền, cả nể, cho vay mượn và lòng tốt bị lợi dụng"),
@@ -57,8 +70,15 @@ def _chuan_hoa(text: str) -> str:
     return re.sub(r"\s+", " ", str(text or "").strip().lower())
 
 
+def _ngrams4(text: str) -> set[tuple[str, ...]]:
+    ws = re.findall(r"[0-9a-zàáâãèéêìíòóôõùúăđĩũơưạ-ỹ]+", _chuan_hoa(text))
+    if len(ws) < 4:
+        return set()
+    return {tuple(ws[i : i + 4]) for i in range(len(ws) - 3)}
+
+
 def kiem_tra_kich_ban(item: dict[str, Any]) -> tuple[bool, str]:
-    """QC 0-token cho từng kịch bản Muse nộp về."""
+    """QC 0-token chuyên sâu cho từng kịch bản Trí Tuệ Cổ Nhân."""
     if not isinstance(item, dict):
         return False, "không phải dict"
     t1 = str(item.get("title_1") or "").strip()
@@ -66,13 +86,47 @@ def kiem_tra_kich_ban(item: dict[str, Any]) -> tuple[bool, str]:
     script = str(item.get("script") or item.get("noi_dung") or "").strip()
     if not t1 or not t2:
         return False, "thiếu title_1 hoặc title_2"
+    if len(t1.split()) > 8 or len(t2.split()) > 8:
+        return False, "tiêu đề quá dài (>8 từ/dòng)"
+    if "..." in script:
+        return False, "bị cắt lửng '...'"
+
     words = script.split()
-    if not (165 <= len(words) <= 275):
-        return False, f"độ dài {len(words)} từ ngoài khung 165–275 từ (~45–55s)"
+    if not (190 <= len(words) <= 255):
+        return False, f"độ dài {len(words)} từ ngoài khung chuẩn 190–255 từ (~48–54s)"
+
     low = script.lower()
     for tu in TU_CAM:
         if tu in low or tu in t1.lower() or tu in t2.lower():
             return False, f"dính từ Hán-Việt cấm '{tu}'"
+
+    head_14 = " ".join(words[:14]).lower()
+    if not any(m in head_14 for m in ("nỗi đau", "sự thật", "càng ", "đòn đau")) or ":" not in " ".join(words[:12]):
+        return False, "mở đầu thiếu cụm hook nỗi đau/sự thật có dấu ':' trong 12 từ đầu"
+    if any(b in head_14 for b in ("ở đời, điều khó nhất", "kẻ tầm thường", "muốn nhìn thấu")):
+        return False, "mở đầu sáo / giọng dạy đời"
+
+    pos_vs = low.find("vì sao vậy?")
+    if pos_vs != -1:
+        words_before_vs = len(low[:pos_vs].split())
+        if words_before_vs < 24:
+            return False, f"'Vì sao vậy?' nhảy quá sớm ({words_before_vs} từ < 24 từ mô tả nỗi đau)"
+
+    m_ten = TEN_GIA_AI_RE.search(script)
+    if m_ten:
+        return False, f"văn mẫu AI đặt tên nhân vật giả ('{m_ten.group(0)}')"
+
+    for m_co in CHOT_CO_NHAN_RE.finditer(script):
+        cau_co = m_co.group(1).lower()
+        for tu_hd in TU_HIEN_DAI_CAM_GAN_CO_NHAN:
+            if tu_hd in cau_co:
+                return False, f"bịa câu 'người xưa' có từ hiện đại ('{tu_hd}')"
+
+    if not any(x in low for x in ("từng trải", "người xưa", "cổ nhân")):
+        return False, "thiếu góc nhìn sâu từng trải / cổ nhân"
+    if not any(x in low for x in ("công việc", "tiền bạc", "gia đình", "làm ăn", "chỗ làm")):
+        return False, "thiếu liên hệ thực tế đời sống"
+
     return True, "ok"
 
 
@@ -101,9 +155,10 @@ def _trich_danh_sach_bai(kq: dict[str, Any]) -> list[dict[str, Any]]:
     return []
 
 
-def _dem_kho_hien_tai(inbox_dir: pathlib.Path) -> tuple[int, set[str], set[str]]:
+def _dem_kho_hien_tai(inbox_dir: pathlib.Path) -> tuple[int, set[str], set[str], list[set[tuple[str, ...]]]]:
     seen_titles: set[str] = set()
     seen_hashes: set[str] = set()
+    seen_grams: list[set[tuple[str, ...]]] = []
     count = 0
     for folder in (inbox_dir, inbox_dir / "done"):
         if not folder.is_dir():
@@ -118,7 +173,10 @@ def _dem_kho_hien_tai(inbox_dir: pathlib.Path) -> tuple[int, set[str], set[str]]
             sc = _chuan_hoa(data.get("script", ""))
             if sc:
                 seen_hashes.add(hashlib.sha1(sc[:140].encode("utf-8")).hexdigest()[:16])
-    return count, seen_titles, seen_hashes
+                ng = _ngrams4(sc)
+                if ng:
+                    seen_grams.append(ng)
+    return count, seen_titles, seen_hashes, seen_grams
 
 
 def _chief_prompt(ngay: str, da_co: int, muc_tieu: int) -> str:
@@ -166,9 +224,11 @@ def _tao_spec_batch(ngay: str, batch_idx: int, batch_size: int, muc_tieu: int, r
             "cau_hoi_cho_muse": hoi_them,
             "quy_cach_bat_buoc": [
                 "CHỈ chuyển yêu cầu sang Gemini Web viết, KHÔNG tự viết, KHÔNG tạo video/ảnh.",
-                f"Viết ĐỦ {batch_size} kịch bản hoàn chỉnh, mỗi bài dài 210–235 từ (đọc ~50s), KHÔNG tóm tắt hay để '...'.",
-                "0–1.2s đầu PHẢI mở bằng cụm ngắn có dấu hai chấm đánh vào nỗi đau hoặc sự thật phũ phàng (VD: 'Có một sự thật hơi đau lòng:', 'Có một nỗi đau rất thật:', 'Có một sự thật phũ phàng:').",
-                "Đủ 6 nhịp: Hook -> 'Vì sao vậy?' -> 1 ẩn dụ đời thường ngắn -> 'Người từng trải hiểu rằng...' -> áp dụng 'Trong công việc, tiền bạc, gia đình...' -> 'Người xưa có câu:' + câu chốt.",
+                f"Viết ĐỦ {batch_size} kịch bản hoàn chỉnh, mỗi bài dài 205–235 từ (đọc ~50s), KHÔNG tóm tắt hay để '...'.",
+                "0–1.2s đầu PHẢI mở bằng cụm ngắn có dấu hai chấm đánh vào nỗi đau hoặc sự thật phũ phàng, rồi tả đủ cảnh thật (>=25 từ) mới đặt 'Vì sao vậy?'.",
+                "Đủ 6 nhịp tự nhiên: Hook + cảnh thật -> 'Vì sao vậy?' -> 1 ẩn dụ ngắn -> 'Người từng trải hiểu rằng...' -> áp dụng công việc/tiền bạc/gia đình linh hoạt -> chốt thấm.",
+                "CẤM đặt tên nhân vật giả kiểu AI ('Chị Mai', 'Anh Long', 'Anh Phúc'). Dùng ngôi 'bạn / nhiều người'.",
+                "CẤM bịa câu 'Người xưa có câu...' gắn từ hiện đại (làm thuê, làm chủ, nhân viên, sếp, tài khoản). Không lặp ý giữa 20 bài.",
                 "100% tiếng Việt đời thường. CẤM dùng từ Hán-Việt cổ (vô vi, vô chấp, phàm phu, ngạo khí, khiêm cung, quy chân, phục phác, đại trí nhược ngu, tri hành hợp nhất).",
                 "Khi nộp qua form /portal: dán nguyên mảng JSON từ Gemini Web vào ô summary rồi bấm Nộp Kết Quả.",
             ],
@@ -215,7 +275,7 @@ def chay_nhip(
     next_batch = int(state.get("next_batch", 1))
     chief_sent = bool(state.get("chief_sent", False))
 
-    da_co, seen_titles, seen_hashes = _dem_kho_hien_tai(inbox_dir)
+    da_co, seen_titles, seen_hashes, seen_grams = _dem_kho_hien_tai(inbox_dir)
     moi_ghi = 0
     bi_loai = 0
     dang_cho = 0
@@ -247,10 +307,18 @@ def chay_nhip(
                     sc = str(item.get("script") or item.get("noi_dung") or "").strip()
                     t_key = _chuan_hoa(f"{t1} {t2}")
                     h_key = hashlib.sha1(_chuan_hoa(sc)[:140].encode("utf-8")).hexdigest()[:16]
-                    if t_key in seen_titles or h_key in seen_hashes:
+                    ng = _ngrams4(sc)
+                    trung_4gram = any(
+                        (len(ng & prev) / max(1, min(len(ng), len(prev)))) > 0.25
+                        for prev in seen_grams
+                    ) if ng else False
+                    if t_key in seen_titles or h_key in seen_hashes or trung_4gram:
+                        bi_loai += 1
                         continue
                     seen_titles.add(t_key)
                     seen_hashes.add(h_key)
+                    if ng:
+                        seen_grams.append(ng)
                     b_num = int(t.get("batch_so") or next_batch)
                     fname = f"muse_b{b_num:03d}_{idx:02d}_{_slug(t1)}_{h_key[:6]}.json"
                     payload_file = {

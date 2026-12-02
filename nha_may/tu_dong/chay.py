@@ -64,6 +64,7 @@ class BoChay:
             "nhan_lenh": self.nhan_lenh,
             "trao_doi_muse": self.trao_doi_muse,
             "bao_content_ttcn": self.bao_content_ttcn,
+            "bao_tao_video_15p": self.bao_tao_video_15p,
         }
 
     # ---------- tiện ích ----------
@@ -136,9 +137,13 @@ class BoChay:
 
     def vong(self, gui: bool) -> list[g.KetQua]:
         out = []
+        bo_qua = set(self.lich.get("bo_qua_tao_video_slugs") or ["phim-ma-dan-gian"])
         for r in self.day_chuyen():
             tm = pathlib.Path(r["thu_muc"])
             slug = r["slug"]
+            if slug in bo_qua:
+                out.append(g.KetQua(slug, "bo_qua", ["đã trừ khỏi luồng tạo video theo chỉ thị"]))
+                continue
             if not (tm / "nha_may/xuong/vong_lam_viec.py").exists() or not (tm / "channels" / slug / "kenh.json").exists():
                 out.append(g.KetQua(slug, "bo_qua", ["dây chuyền chưa dùng vòng 5 nhân viên"]))
                 continue
@@ -207,6 +212,18 @@ class BoChay:
             "bao_content_ttcn",
             "ok",
             [f"kho={r['kho_hien_tai']}/{r['muc_tieu']} (+{r['moi_ghi']} mới, chờ={r['dang_cho_hub']})"],
+        )]
+
+    def bao_tao_video_15p(self) -> list[g.KetQua]:
+        sys.path.insert(0, str(NM / "doi_agent"))
+        import bao_tao_video_15p as btv
+
+        loai_tru = tuple(self.lich.get("bo_qua_tao_video_slugs") or ["phim-ma-dan-gian"])
+        r = btv.chay_nhip(self.so, self.that, loai_tru=loai_tru, gui_tin=self.gui_tin, bay_gio=self.bay_gio)
+        return [g.KetQua(
+            "bao_tao_video_15p",
+            "ok" if self.that else "thu",
+            [f"xuong={r['xuong_can_tao_video']} fb={r['fb_can_bu_kho']} cho={r['dang_cho_hub']} tru={','.join(r['loai_tru'])}"],
         )]
 
     # ---------- trigger ----------

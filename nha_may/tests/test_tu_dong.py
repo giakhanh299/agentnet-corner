@@ -231,15 +231,31 @@ class TestBoChay(unittest.TestCase):
     def test_bao_content_co_nhan_qc_va_thu_gui(self):
         import bao_content_co_nhan as bcc
 
-        valid_script = " ".join(["từ"] * 210)
-        bad_script = "Có một nỗi đau vô vi " + " ".join(["từ"] * 200)
+        body_words_1 = " ".join([f"a{i}" for i in range(185)])
+        body_words_2 = " ".join([f"b{i}" for i in range(185)])
+        valid_script = (
+            "Có một nỗi đau rất thật: nhiều người giữ kín tâm sự lâu ngày đến mức tự cô lập chính mình trong công việc, tiền bạc, gia đình. "
+            f"{body_words_1} Vì sao vậy? Người từng trải hiểu rằng người xưa có câu biết người biết ta."
+        )
+        valid_script_2 = (
+            "Có một sự thật phũ phàng: bạn càng nể nang lúc làm ăn chung thì lúc mất tiền càng khó nói chuyện rạch ròi với nhau. "
+            f"{body_words_2} Vì sao vậy? Người từng trải hiểu rằng cổ nhân dạy tiền bạc phân minh."
+        )
+        bad_script = "Có một nỗi đau vô vi " + body_words_1
+        bad_ai_name = (
+            "Có một nỗi đau rất thật: nhiều người ôm việc quá nhiều rồi mệt mỏi trong công việc, tiền bạc, gia đình. "
+            "Chị Mai làm quản lý suốt ngày gánh thay. " + body_words_1 + " Người từng trải hiểu."
+        )
+        ok_name, why_name = bcc.kiem_tra_kich_ban({"title_1": "A", "title_2": "B", "script": bad_ai_name})
+        self.assertFalse(ok_name)
+        self.assertIn("nhân vật giả", why_name)
 
         class HubGia:
             def __init__(self):
                 self.tasks = {
                     "b0": {
                         "id": "b0",
-                        "assigned_to": "research",
+                        "assigned_to": "engineer",
                         "status": "SUBMITTED",
                         "result": {
                             "hook_gop_y": ["Hook A", "Hook B"],
@@ -281,7 +297,6 @@ class TestBoChay(unittest.TestCase):
             self.assertEqual(len(hg.sent), 2)
 
             # Ho tro nop JSON Gemini Web qua o summary cua form /portal
-            valid_script_2 = "Có một sự thật phũ phàng: " + " ".join(["chữ"] * 210)
             hg.tasks["b1"]["status"] = "SUBMITTED"
             hg.tasks["b1"]["result"] = {
                 "summary": "```json\n" + json.dumps([
@@ -295,6 +310,47 @@ class TestBoChay(unittest.TestCase):
             )
             self.assertEqual(res2["moi_ghi"], 1)
             self.assertEqual(len(list(inbox.glob("*.json"))), 2)
+
+    def test_bao_tao_video_15p_tru_phim_ma(self):
+        import bao_tao_video_15p as btv
+
+        class HubGia:
+            def __init__(self):
+                self.tasks = {}
+                self.sent = []
+
+            def fetch_tasks_status(self, ids):
+                return {"tasks": {i: self.tasks[i] for i in ids if i in self.tasks}}
+
+            def enqueue_specs(self, specs):
+                out = []
+                for sp in specs:
+                    tid = f"v{len(self.tasks)}"
+                    self.tasks[tid] = {"id": tid, "assigned_to": sp["assigned_to"], "status": "QUEUED", "result": None}
+                    self.sent.append(sp)
+                    out.append({"id": tid, "dedup": sp["dedup"], "assigned_to": sp["assigned_to"]})
+                return out
+
+        with tempfile.TemporaryDirectory() as t:
+            so = khoi_tao(SoChung(thu_muc=pathlib.Path(t) / "so", sheet_id="", dung_gsheets=False))
+            so.them("BAN_GIAM_DOC", [
+                {"slug": "phim-ma-dan-gian", "ten_kenh": "Phim Ma Dân Gian", "tang": "xuong", "trang_thai": "dang_chay", "tab": "K_PM"},
+                {"slug": "sa-ban-lang-que", "ten_kenh": "Sa Bàn Làng Quê", "tang": "xuong", "trang_thai": "dang_chay", "tab": "K_SB"},
+            ])
+            fake_12 = {"kenh": [
+                {"channel_id": "KENH_002", "ten": "Bật Phim Lên", "active": True, "cho_up": 0, "cho_duyet": 0},
+                {"channel_id": "KENH_004", "ten": "Trí Tuệ Cổ Nhân", "active": False, "cho_up": 6, "cho_duyet": 12},
+            ]}
+            tin, chiefs, hg = [], [], HubGia()
+            r1 = btv.chay_nhip(
+                so, True, bao_cao_12_kenh=fake_12, client=hg,
+                gui_tin=tin.append, send_chief=lambda txt: (chiefs.append(txt), {"command_id": "c1"})[1],
+                bay_gio=dt.datetime(2026, 12, 2, 10, 30),
+            )
+            self.assertEqual((r1["xuong_can_tao_video"], r1["fb_can_bu_kho"], r1["vua_gui_task"]), (1, 1, True))
+            self.assertIn("phim-ma-dan-gian", chiefs[0])
+            self.assertIn("Sa Bàn Làng Quê", tin[-1])
+            self.assertNotIn("KENH_004", str(hg.sent[0]))
 
     def test_telegram_bao_cao_va_bao_loi_khong_lap(self):
         with tempfile.TemporaryDirectory() as t:
