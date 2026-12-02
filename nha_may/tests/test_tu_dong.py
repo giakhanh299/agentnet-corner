@@ -415,6 +415,71 @@ class TestBoChay(unittest.TestCase):
             (bc.so.thu_muc / "locks" / "kho.lock").write_text("1", encoding="utf-8")
             self.assertEqual(bc.chay_nhom("kho")[0].ket_qua, "bo_qua")
 
+    def test_bao_content_tien_va_doi_vong_tron_va_qc(self):
+        import bao_content_tien_va_doi as btd
+
+        good_item = {
+            "title": "Cùng mức lương sao cuối tháng người dư kẻ nợ",
+            "beats": [
+                {"id": "beat_1", "card_title": "LƯƠNG VỀ RỒI HẾT", "spoken": "Có một sự thật đau lòng: lương vừa về tài khoản hôm mùng năm thì tới ngày hai mươi đã cạn sạch không còn đồng nào trong ví cả.", "action": "surprised_center", "props": ["empty_wallet"]},
+                {"id": "beat_2", "card_title": "HAI NGƯỜI CÙNG LƯƠNG", "spoken": "Cùng thu nhập mười lăm triệu mỗi tháng nhưng người biết tách ba chiếc lọ ngay từ đầu tháng luôn giữ được một khoản dự phòng rất vững.", "action": "compare_two", "props": ["three_jars"]},
+                {"id": "beat_3", "card_title": "BẪY SĨ DIỆN", "spoken": "Người còn lại cứ buồn là đặt hàng online liên tục rồi cuối tuần lại rủ bạn bè ăn nhậu sang chảnh chỉ để giữ sĩ diện trước mặt người ngoài.", "action": "walk_in_sad", "props": ["bill_shock"]},
+                {"id": "beat_4", "card_title": "KHÁC BIỆT Ở THỨ TỰ", "spoken": "Người từng trải hiểu rằng khác biệt lớn nhất không nằm ở số tiền bạn kiếm được mỗi tháng mà nằm ở thứ tự chia tiền trước hay sau.", "action": "rise_chart", "props": ["bar_chart"]},
+                {"id": "beat_5", "card_title": "TRẢ CHO MÌNH TRƯỚC", "spoken": "Hãy trích ngay mười phần trăm bỏ riêng ngay ngày nhận lương trước khi tiêu đồng đầu tiên để cuộc sống của bạn luôn nhẹ nhõm vững vàng.", "action": "wave_payoff", "props": ["money_bag"]},
+            ],
+        }
+        ok, why = btd.kiem_tra_kich_ban_stickman(good_item)
+        self.assertTrue(ok, why)
+
+        bad_repeat = {
+            **good_item,
+            "beats": [{**b, "action": "surprised_center", "props": []} for b in good_item["beats"]],
+        }
+        ok_bad, _ = btd.kiem_tra_kich_ban_stickman(bad_repeat)
+        self.assertFalse(ok_bad)
+
+        class HubGia:
+            def __init__(self):
+                self.tasks = {}
+                self.sent = []
+
+            def fetch_tasks_status(self, ids):
+                return {"tasks": {i: self.tasks[i] for i in ids if i in self.tasks}}
+
+            def enqueue_specs(self, specs):
+                out = []
+                for sp in specs:
+                    tid = f"td_{len(self.tasks)}"
+                    self.tasks[tid] = {"id": tid, "assigned_to": sp["assigned_to"], "kind": sp["kind"], "status": "QUEUED", "result": None}
+                    self.sent.append((sp["assigned_to"], sp["dedup"]))
+                    out.append({"id": tid, "dedup": sp["dedup"], "assigned_to": sp["assigned_to"], "kind": sp["kind"]})
+                return out
+
+        with tempfile.TemporaryDirectory() as t:
+            tp = pathlib.Path(t)
+            so = khoi_tao(SoChung(thu_muc=tp / "so", sheet_id="", dung_gsheets=False))
+            inbox = tp / "stickman_inbox"
+            hg = HubGia()
+            now = dt.datetime(2026, 12, 2, 14, 25)
+            r1 = btd.chay_nhip(so, True, che_do="thao_luan", role="engineer", inbox_dir=inbox, client=hg, bay_gio=now)
+            self.assertEqual(r1["vua_gui"], 1)
+            self.assertEqual(hg.sent[0][0], "engineer")
+
+            hg.tasks["td_0"]["status"] = "SUBMITTED"
+            hg.tasks["td_0"]["result"] = {"summary": "OK", "cong_thuc_va_2_bai_mau": {"scripts_mau": [good_item]}}
+            sb_dir = tp / "stickman_sandbox"
+            r2 = btd.chay_nhip(
+                so, True, che_do="thao_luan", role="engineer",
+                sandbox=True, inbox_dir=inbox, sandbox_dir=sb_dir, client=hg, bay_gio=now,
+            )
+            self.assertEqual(r2["moi_ghi"], 1)
+            self.assertEqual(len(list(sb_dir.glob("*.json"))), 1)
+            self.assertEqual(len(list(inbox.glob("*.json"))), 0)  # chưa bung ra thật trước khi test ẩn xong
+            prom = btd.promote_sandbox(sb_dir, inbox)
+            self.assertEqual(prom, {"promoted": 1, "rejected": 0})
+            self.assertEqual(len(list(inbox.glob("*.json"))), 1)
+            self.assertTrue((so.thu_muc / "dashboard" / "kenh001_stickman_thiet_ke_muse.json").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
