@@ -137,7 +137,7 @@ def _chief_prompt(ngay: str, da_co: int, muc_tieu: int) -> str:
     )
 
 
-def _tao_spec_batch(ngay: str, batch_idx: int, batch_size: int, muc_tieu: int) -> dict[str, Any]:
+def _tao_spec_batch(ngay: str, batch_idx: int, batch_size: int, muc_tieu: int, role: str = "engineer") -> dict[str, Any]:
     ma_pillar, mo_ta_pillar = CHU_DE_PILLARS[(batch_idx - 1) % len(CHU_DE_PILLARS)]
     hoi_them = (
         "Hãy phân tích ngắn: dựa vào cặp mẫu thắng (4.105 & 3.777 views mở bằng 'Có một sự thật hơi đau lòng:' / "
@@ -148,7 +148,7 @@ def _tao_spec_batch(ngay: str, batch_idx: int, batch_size: int, muc_tieu: int) -
     return {
         "dedup": f"ttcn:bao_content:{ngay}:b{batch_idx:03d}:{ma_pillar}",
         "project": "research",
-        "assigned_to": "research",
+        "assigned_to": role,
         "kind": "ttcn_bao_content_hang_loat",
         "auto_verify": False,
         "payload": {
@@ -195,6 +195,7 @@ def chay_nhip(
     muc_tieu: int = 200,
     batch_size: int = 20,
     song_song: int = 2,
+    role: str = "engineer",
     inbox_dir: pathlib.Path = INBOX_DEFAULT,
     client=None,
     gui_tin: Callable[[str], bool] | None = None,
@@ -289,7 +290,7 @@ def chay_nhip(
         can_them = min(song_song - dang_cho, (con_thieu + batch_size - 1) // batch_size)
         specs = []
         for _ in range(can_them):
-            specs.append(_tao_spec_batch(ngay, next_batch, batch_size, muc_tieu))
+            specs.append(_tao_spec_batch(ngay, next_batch, batch_size, muc_tieu, role=role))
             next_batch += 1
         if not chief_sent:
             if send_chief is None:
@@ -340,8 +341,9 @@ def main() -> None:
     ap.add_argument("--chay", action="store_true", help="thu bài đã xong + gửi thêm batch tới mục tiêu")
     ap.add_argument("--muc-tieu", type=int, default=200)
     ap.add_argument("--batch-size", type=int, default=20)
+    ap.add_argument("--role", default="engineer")
     a = ap.parse_args()
-    kq = chay_nhip(khoi_tao(), that=a.chay and not a.xem, muc_tieu=a.muc_tieu, batch_size=a.batch_size)
+    kq = chay_nhip(khoi_tao(), that=a.chay and not a.xem, muc_tieu=a.muc_tieu, batch_size=a.batch_size, role=a.role)
     print(json.dumps(kq, ensure_ascii=False, indent=2))
 
 
