@@ -280,6 +280,22 @@ class TestBoChay(unittest.TestCase):
             self.assertEqual(len(list(inbox.glob("*.json"))), 1)
             self.assertEqual(len(hg.sent), 2)
 
+            # Ho tro nop JSON Gemini Web qua o summary cua form /portal
+            valid_script_2 = "Có một sự thật phũ phàng: " + " ".join(["chữ"] * 210)
+            hg.tasks["b1"]["status"] = "SUBMITTED"
+            hg.tasks["b1"]["result"] = {
+                "summary": "```json\n" + json.dumps([
+                    {"title_1": "Tin Nhầm Người Quen", "title_2": "Mất Cả Tiền Tình", "topic": "T3", "script": valid_script_2}
+                ], ensure_ascii=False) + "\n```"
+            }
+            res2 = bcc.chay_nhip(
+                so, True, muc_tieu=200, batch_size=20, song_song=2,
+                inbox_dir=inbox, client=hg, gui_tin=tin.append,
+                send_chief=lambda x: {"command_id": "cmd2"}, bay_gio=dt.datetime(2026, 12, 2, 9, 20),
+            )
+            self.assertEqual(res2["moi_ghi"], 1)
+            self.assertEqual(len(list(inbox.glob("*.json"))), 2)
+
     def test_telegram_bao_cao_va_bao_loi_khong_lap(self):
         with tempfile.TemporaryDirectory() as t:
             k = Kho(t)

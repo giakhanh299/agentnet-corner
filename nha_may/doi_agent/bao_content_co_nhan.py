@@ -81,6 +81,23 @@ def _trich_danh_sach_bai(kq: dict[str, Any]) -> list[dict[str, Any]]:
         val = kq.get(key)
         if isinstance(val, list) and val:
             return [x for x in val if isinstance(x, dict)]
+    # Ho tro form /portal/submit khi trinh duyet dan JSON Gemini vao o summary
+    summary = str(kq.get("summary") or "").strip()
+    if summary:
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", summary, flags=re.IGNORECASE | re.DOTALL).strip()
+        for candidate in (cleaned, summary[summary.find("[") : summary.rfind("]") + 1] if "[" in summary and "]" in summary else ""):
+            if not candidate:
+                continue
+            try:
+                parsed = json.loads(candidate)
+            except Exception:
+                continue
+            if isinstance(parsed, list):
+                return [x for x in parsed if isinstance(x, dict)]
+            if isinstance(parsed, dict):
+                nested = _trich_danh_sach_bai(parsed)
+                if nested:
+                    return nested
     return []
 
 
@@ -148,10 +165,12 @@ def _tao_spec_batch(ngay: str, batch_idx: int, batch_size: int, muc_tieu: int) -
             },
             "cau_hoi_cho_muse": hoi_them,
             "quy_cach_bat_buoc": [
-                f"Viết ĐỦ {batch_size} kịch bản hoàn chỉnh, mỗi bài dài 205–235 từ (đọc ~50s), KHÔNG tóm tắt hay để '...'.",
+                "CHỈ chuyển yêu cầu sang Gemini Web viết, KHÔNG tự viết, KHÔNG tạo video/ảnh.",
+                f"Viết ĐỦ {batch_size} kịch bản hoàn chỉnh, mỗi bài dài 210–235 từ (đọc ~50s), KHÔNG tóm tắt hay để '...'.",
                 "0–1.2s đầu PHẢI mở bằng cụm ngắn có dấu hai chấm đánh vào nỗi đau hoặc sự thật phũ phàng (VD: 'Có một sự thật hơi đau lòng:', 'Có một nỗi đau rất thật:', 'Có một sự thật phũ phàng:').",
                 "Đủ 6 nhịp: Hook -> 'Vì sao vậy?' -> 1 ẩn dụ đời thường ngắn -> 'Người từng trải hiểu rằng...' -> áp dụng 'Trong công việc, tiền bạc, gia đình...' -> 'Người xưa có câu:' + câu chốt.",
                 "100% tiếng Việt đời thường. CẤM dùng từ Hán-Việt cổ (vô vi, vô chấp, phàm phu, ngạo khí, khiêm cung, quy chân, phục phác, đại trí nhược ngu, tri hành hợp nhất).",
+                "Khi nộp qua form /portal: dán nguyên mảng JSON từ Gemini Web vào ô summary rồi bấm Nộp Kết Quả.",
             ],
             "nop_ve": {
                 "hook_gop_y": ["5 biến thể hook 0-3s nếu có"],
