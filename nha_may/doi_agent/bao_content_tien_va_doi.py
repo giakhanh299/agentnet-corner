@@ -120,8 +120,8 @@ def kiem_tra_kich_ban_stickman(item: dict[str, Any]) -> tuple[bool, str]:
     return True, "đạt"
 
 
-def _spec_vong_tron_thao_luan(ngay: str, role: str = "engineer") -> dict[str, Any]:
-    """Task Vòng 1 giao đủ 4 vai trò (Research + Engineer + Director + QA) trên làn engineer cho Muse 9a2a2ceecd."""
+def _spec_vong_tron_thao_luan(ngay: str, role: str = "verify") -> dict[str, Any]:
+    """Task Vòng 1 giao đủ 4 vai trò (Research + Engineer + Director + QA) trên làn riêng `verify` cho KENH_001 Tiền Và Đời."""
     return {
         "dedup": f"kenh001:vong_tron_vai_tro:{ngay}",
         "project": "research",
@@ -131,7 +131,7 @@ def _spec_vong_tron_thao_luan(ngay: str, role: str = "engineer") -> dict[str, An
         "payload": {
             "che_do": "VÒNG TRÒN VAI TRÒ ĐẦY ĐỦ CHO KENH_001 TIỀN VÀ ĐỜI — CHỈ CHỐT PHƯƠNG ÁN, CHƯA SỬA CODE VỘI",
             "kenh": "KENH_001 Tiền Và Đời (stickman-shorts)",
-            "muse_phu_trach": "9a2a2ceecd (làn riêng engineer, tách biệt khỏi research)",
+            "muse_phu_trach": "Làn riêng verify (tách biệt hoàn toàn khỏi engineer KENH_004 và research)",
             "hien_trang_thuc_te": {
                 "code_stickman": {
                     "thu_muc": "stickman-shorts/src/rig/",
@@ -183,7 +183,7 @@ def _spec_vong_tron_thao_luan(ngay: str, role: str = "engineer") -> dict[str, An
     }
 
 
-def _spec_bao_batch_stickman(ngay: str, batch_idx: int, batch_size: int, role: str = "engineer") -> dict[str, Any]:
+def _spec_bao_batch_stickman(ngay: str, batch_idx: int, batch_size: int, role: str = "verify") -> dict[str, Any]:
     ma_cd, mo_ta_cd = CHU_DE_TIEN_VA_DOI[(batch_idx - 1) % len(CHU_DE_TIEN_VA_DOI)]
     return {
         "dedup": f"kenh001:bao_stickman:{ngay}:b{batch_idx:03d}:{ma_cd}",
@@ -193,6 +193,7 @@ def _spec_bao_batch_stickman(ngay: str, batch_idx: int, batch_size: int, role: s
         "auto_verify": False,
         "payload": {
             "che_do": "BÀO KỊCH BẢN STICKMAN JSON CHO KENH_001 TIỀN VÀ ĐỜI — KHÔNG SỬA CODE KHI CHƯA DUYỆT",
+            "pham_vi_gpt_phan_bien": "CHỈ ÁP DỤNG CHO DỰ ÁN TIỀN VÀ ĐỜI (KENH_001) THÔI — giữ các kênh khác chạy thẳng bình thường.",
             "batch_so": batch_idx,
             "so_luong_can_viet": batch_size,
             "tru_cot_chu_de": mo_ta_cd,
@@ -200,8 +201,9 @@ def _spec_bao_batch_stickman(ngay: str, batch_idx: int, batch_size: int, role: s
                 f"Viết ĐỦ {batch_size} kịch bản Stickman JSON hoàn chỉnh, mỗi bài đủ 5 beat (~150-210 từ tổng cộng, đọc ~50s).",
                 "Beat 1 PHẢI mở bằng hook nỗi đau hoặc câu hỏi sốc trong 3s đầu (có ':' hoặc '?'), tuyệt đối không mở kiểu dạy đời sáo rỗng.",
                 "Mỗi bài dùng ít nhất 4 action khác nhau và >= 2 props minh họa sát nội dung từng beat (không lặp 1 khuôn cho mọi bài).",
+                "Cho ChatGPT (GPT) phản biện chéo & kiểm tra trong môi trường test ẩn trước khi nộp về Hub/Muse test (chỉ áp dụng riêng Tiền Và Đời).",
             ],
-            "nop_ve": {"scripts": [{"title": "...", "beats": [{"id": "beat_1", "card_title": "...", "spoken": "...", "action": "...", "props": ["..."]}]}]},
+            "nop_ve": {"gpt_phan_bien": {"loi_da_chan": ["..."], "test_an": "..."}, "scripts": [{"title": "...", "beats": [{"id": "beat_1", "card_title": "...", "spoken": "...", "action": "...", "props": ["..."]}]}]},
         },
     }
 
@@ -275,7 +277,7 @@ def chay_nhip(
     che_do: str = "thao_luan",
     muc_tieu: int = 100,
     batch_size: int = 10,
-    role: str = "engineer",
+    role: str = "verify",
     sandbox: bool = False,
     inbox_dir: pathlib.Path = INBOX_DEFAULT,
     sandbox_dir: pathlib.Path = SANDBOX_DEFAULT,
@@ -420,7 +422,7 @@ def main() -> None:
     ap.add_argument("--bao-bai", action="store_true", help="chạy bào kịch bản Stickman JSON sau khi đã duyệt thiết kế")
     ap.add_argument("--muc-tieu", type=int, default=100)
     ap.add_argument("--batch-size", type=int, default=10)
-    ap.add_argument("--role", default="engineer")
+    ap.add_argument("--role", default="verify")
     ap.add_argument("--sandbox", action="store_true", help="thu kịch bản vào thư mục test ẩn (_sandbox_test) trước")
     ap.add_argument("--bung-sandbox", action="store_true", help="đẩy kịch bản đạt QC từ _sandbox_test sang inbox_scripts")
     a = ap.parse_args()
