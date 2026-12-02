@@ -204,11 +204,14 @@ class TestXuongTheoDoiBanGiamDoc(unittest.TestCase):
                 "channels": [{"channel_id": "KENH_008", "name": "Tập Làm", "ready_count": 7, "access_token": "EAAsecret"}],
             }}), encoding="utf-8")
             an.write_text(json.dumps({
-                "status": "UNAVAILABLE", "observed_at": "2026-12-01T15:30:00Z",
-                "pages": [{"name": "Page A", "status": "UNAVAILABLE", "error_code": 190, "error_subcode": 467}],
+                "status": "PARTIAL", "observed_at": "2026-12-01T15:30:00Z",
+                "pages": [
+                    {"name": "Page A", "status": "UNAVAILABLE", "error_code": 190, "error_subcode": 467},
+                    {"name": "Page B", "status": "COLLECTED"},
+                ],
             }), encoding="utf-8")
             gk = cau_noi_giakhanh.doc_snapshot(url="http://127.0.0.1:1/khong_co", op_file=op, an_file=an)
-            self.assertEqual((gk["automation_score"], gk["page_loi_meta"], gk["tong_page"]), (72, 1, 1))
+            self.assertEqual((gk["automation_score"], gk["page_loi_meta"], gk["tong_page"]), (72, 1, 2))
             self.assertNotIn("EAAsecret", json.dumps(gk))
 
 
