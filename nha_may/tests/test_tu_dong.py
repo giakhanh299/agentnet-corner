@@ -467,8 +467,16 @@ class TestBoChay(unittest.TestCase):
 
             hg.tasks["td_0"]["status"] = "SUBMITTED"
             hg.tasks["td_0"]["result"] = {"summary": "OK", "cong_thuc_va_2_bai_mau": {"scripts_mau": [good_item]}}
-            r2 = btd.chay_nhip(so, True, che_do="thao_luan", role="engineer", inbox_dir=inbox, client=hg, bay_gio=now)
+            sb_dir = tp / "stickman_sandbox"
+            r2 = btd.chay_nhip(
+                so, True, che_do="thao_luan", role="engineer",
+                sandbox=True, inbox_dir=inbox, sandbox_dir=sb_dir, client=hg, bay_gio=now,
+            )
             self.assertEqual(r2["moi_ghi"], 1)
+            self.assertEqual(len(list(sb_dir.glob("*.json"))), 1)
+            self.assertEqual(len(list(inbox.glob("*.json"))), 0)  # chưa bung ra thật trước khi test ẩn xong
+            prom = btd.promote_sandbox(sb_dir, inbox)
+            self.assertEqual(prom, {"promoted": 1, "rejected": 0})
             self.assertEqual(len(list(inbox.glob("*.json"))), 1)
             self.assertTrue((so.thu_muc / "dashboard" / "kenh001_stickman_thiet_ke_muse.json").is_file())
 

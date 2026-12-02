@@ -28,6 +28,7 @@ import hub  # noqa: E402
 from so_chung import SoChung, khoi_tao  # noqa: E402
 
 INBOX_DEFAULT = REPO / "stickman-shorts" / "inbox_scripts"
+SANDBOX_DEFAULT = REPO / "stickman-shorts" / "_sandbox_test"
 STATE_FILE = "bao_content_tien_va_doi_state.json"
 TASKS_FILE = "bao_content_tien_va_doi_tasks.json"
 
@@ -149,9 +150,20 @@ def _spec_vong_tron_thao_luan(ngay: str, role: str = "engineer") -> dict[str, An
                 "2_vai_engineer_code_stickman": "Thiết kế danh sách nâng cấp code cho stickman-shorts/src/rig/ (poses, expressions, props tài chính mới, 2 stickman đối lập/so sánh, chuyển cảnh & camera linh hoạt theo ngữ cảnh thay vì hardcode 5 beat).",
                 "3_vai_director_bien_kich": "Thiết kế công thức kịch bản 5 beat (~50s, 150-210 từ) + viết thử 2 kịch bản JSON mẫu có đủ card_title, spoken, action, props, expression, camera.",
                 "4_vai_qa_kiem_dinh": "Đề xuất luật chấm QC 0-token để đảm bảo 100% tập Stickman sau này không bị lặp điệu bộ hay mở đầu dạy đời.",
+                "5_gpt_phan_bien_va_test_an": (
+                    "Trên cùng phiên Muse 9a2a2ceecd: để Gemini đề xuất/viết trước, sau đó đưa sang ChatGPT (GPT) "
+                    "PHẢN BIỆN CHÉO bắt lỗi (hook yếu, lặp động tác, lỗi logic code rig/Manim, sai định mức thời lượng) "
+                    "và dựng kịch bản test/kiểm chứng trong MÔI TRƯỜNG TEST ẨN (_sandbox_test/ hoặc thư mục tạm tách khỏi luồng chính). "
+                    "Chỉ sau khi vượt qua phản biện của GPT mới bung kết quả sạch về Hub để Muse QA test tiếp."
+                ),
             },
             "nop_ve": {
-                "summary": "Chốt thiết kế Vòng tròn vai trò đầy đủ cho KENH_001 Tiền Và Đời",
+                "summary": "Chốt thiết kế Vòng tròn vai trò đầy đủ cho KENH_001 Tiền Và Đời (đã qua GPT phản biện)",
+                "gpt_phan_bien": {
+                    "lo_hong_phat_hien": ["..."],
+                    "da_sua_sau_phan_bien": ["..."],
+                    "ke_hoach_test_an": "Cách chạy kiểm thử ẩn trong _sandbox_test trước khi bung về Muse test thật",
+                },
                 "phan_tich_research": {"diem_yeu_hien_tai": ["..."], "hook_0_3s_moi": ["..."], "khung_gio_de_xuat": ["..."], "mau_caption_hashtag": "..."},
                 "thiet_ke_code_stickman": {"poses_moi": ["..."], "expressions_moi": ["..."], "props_moi": ["..."], "scenes_va_2_nhan_vat": ["..."], "co_che_chon_action_dong": "..."},
                 "cong_thuc_va_2_bai_mau": {
@@ -230,6 +242,32 @@ def _dem_kho(inbox_dir: pathlib.Path) -> tuple[int, set[str], list[set[tuple[str
     return count, seen_titles, seen_grams
 
 
+def promote_sandbox(sandbox_dir: pathlib.Path = SANDBOX_DEFAULT, inbox_dir: pathlib.Path = INBOX_DEFAULT) -> dict[str, int]:
+    """Đẩy các kịch bản JSON đã qua phản biện & QC từ thư mục test ẩn (_sandbox_test) ra inbox_scripts thật."""
+    sandbox_dir.mkdir(parents=True, exist_ok=True)
+    inbox_dir.mkdir(parents=True, exist_ok=True)
+    promoted = 0
+    rejected = 0
+    for p in sorted(sandbox_dir.glob("*.json")):
+        try:
+            data = json.loads(p.read_text(encoding="utf-8-sig"))
+        except Exception:
+            rejected += 1
+            continue
+        ok, _ = kiem_tra_kich_ban_stickman(data)
+        if not ok:
+            rejected += 1
+            continue
+        dst = inbox_dir / p.name
+        if not dst.exists():
+            dst.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+            promoted += 1
+        done_sb = sandbox_dir / "promoted"
+        done_sb.mkdir(parents=True, exist_ok=True)
+        p.replace(done_sb / p.name)
+    return {"promoted": promoted, "rejected": rejected}
+
+
 def chay_nhip(
     so: SoChung,
     that: bool = False,
@@ -238,7 +276,9 @@ def chay_nhip(
     muc_tieu: int = 100,
     batch_size: int = 10,
     role: str = "engineer",
+    sandbox: bool = False,
     inbox_dir: pathlib.Path = INBOX_DEFAULT,
+    sandbox_dir: pathlib.Path = SANDBOX_DEFAULT,
     client=None,
     gui_tin: Callable[[str], bool] | None = None,
     bay_gio: dt.datetime | None = None,
@@ -246,7 +286,8 @@ def chay_nhip(
     """Vòng trao đổi & thu kết quả cho KENH_001 Tiền Và Đời trên làn riêng `engineer` (9a2a2ceecd)."""
     bay_gio = bay_gio or dt.datetime.now()
     ngay = bay_gio.date().isoformat()
-    inbox_dir.mkdir(parents=True, exist_ok=True)
+    target_dir = sandbox_dir if sandbox else inbox_dir
+    target_dir.mkdir(parents=True, exist_ok=True)
 
     f_tasks = so.thu_muc / TASKS_FILE
     f_state = so.thu_muc / STATE_FILE
@@ -255,7 +296,7 @@ def chay_nhip(
     da_thu = set(state.get("da_thu_ids") or [])
     next_batch = int(state.get("next_batch", 1))
 
-    da_co, seen_titles, seen_grams = _dem_kho(inbox_dir)
+    da_co, seen_titles, seen_grams = _dem_kho(target_dir)
     moi_ghi = 0
     bi_loai = 0
     dang_cho = 0
@@ -313,7 +354,7 @@ def chay_nhip(
                         "hub_task_id": tid,
                         "created_at": bay_gio.isoformat(timespec="seconds"),
                     }
-                    (inbox_dir / fname).write_text(json.dumps(payload_file, ensure_ascii=False, indent=2), encoding="utf-8")
+                    (target_dir / fname).write_text(json.dumps(payload_file, ensure_ascii=False, indent=2), encoding="utf-8")
                     moi_ghi += 1
                     da_co += 1
 
@@ -380,11 +421,16 @@ def main() -> None:
     ap.add_argument("--muc-tieu", type=int, default=100)
     ap.add_argument("--batch-size", type=int, default=10)
     ap.add_argument("--role", default="engineer")
+    ap.add_argument("--sandbox", action="store_true", help="thu kịch bản vào thư mục test ẩn (_sandbox_test) trước")
+    ap.add_argument("--bung-sandbox", action="store_true", help="đẩy kịch bản đạt QC từ _sandbox_test sang inbox_scripts")
     a = ap.parse_args()
+    if a.bung_sandbox:
+        print(json.dumps(promote_sandbox(), ensure_ascii=False, indent=2))
+        return
     that = (a.thao_luan or a.bao_bai) and not a.xem
     che_do = "bao_bai" if a.bao_bai else "thao_luan"
     print(json.dumps(
-        chay_nhip(khoi_tao(), that=that, che_do=che_do, muc_tieu=a.muc_tieu, batch_size=a.batch_size, role=a.role),
+        chay_nhip(khoi_tao(), that=that, che_do=che_do, muc_tieu=a.muc_tieu, batch_size=a.batch_size, role=a.role, sandbox=a.sandbox),
         ensure_ascii=False,
         indent=2,
     ))
