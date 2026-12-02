@@ -1,0 +1,110 @@
+{
+  "channel": "Goc Nhin Cuoc Song 3D",
+  "character_lock": {
+    "ghi_chu": "Mo ta nhan vat lay tu payload nhiem_vu; character_bible.json khong co trong payload, khong truy cap duoc tu VPS - san xuat doi chieu lai voi character_bible.json goc truoc khi quay",
+    "phong_cach_chung": "100% stylized 3D CGI Viet hoa, nhan vat doi lap ro rang theo tung cap (tre/gia, khoe/yeu, du/thieu), bieu cam dat: kho chiu o canh le, uoc ao/xuc dong o canh chan; I2V that, khong zoompan"
+  },
+  "dinh_dang": {
+    "aigc_label": false,
+    "cau_truc": "5 cap doi lap x 2 canh (canh le: dieu ta che phien 5s -> canh chan: goc nhin nguoi khac uoc mo 5s)",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "ky_thuat_san_xuat": "Ve anh 3D stylized truoc (artist) + chuyen dong camera & bieu cam 3D muot (animator I2V)",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chu trang to dam 3-4 tu/nhip o 1/3 duoi khung hinh",
+    "so_canh": 10,
+    "thoi_luong_canh_s": 5
+  },
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "kenh": "goc-nhin-cuoc-song-3d",
+  "luat_kenh_ap_dung": [
+    "Cau truc bat buoc 5 cap doi lap (10 canh x 5s = 50s): canh le phien <-> canh chan lat goc nhin",
+    "Mo dau 0-3s vao thang tinh huong, moi canh voiceover <= 15 chu, phu de 3-4 chu/nhip",
+    "100% stylized 3D CGI Viet hoa theo character_bible.json, I2V that khong zoompan"
+  ],
+  "ma_bai": "CHUA_CAP - can Minh/Chief cap ma tap (payload khong co ma tap, khong tu dat ma)",
+  "ngay": "2026-12-03",
+  "scenes": [
+    {
+      "am_thanh": "Nhac curiosity nhe + SFX chuong dien thoai",
+      "canh": 1,
+      "loi_dan": "Me goi hoai, phien that.",
+      "mo_ta": "HOOK 0-3s: dien thoai rung lien tuc, man hinh hien 'Me goi'; chang trai tre chau may, tat may kho chiu giua quan ca phe on ao. 3D stylized Viet, goc may sat mat dien thoai.",
+      "thoi_gian": "0-5s"
+    },
+    {
+      "am_thanh": "Nhac curiosity tram xuong + SFX dem yen",
+      "canh": 2,
+      "loi_dan": "Co ay uoc, du chi mot cuoc goi.",
+      "mo_ta": "LAT GOC NHIN: co gai tre om dien thoai cu, man hinh toi den, ngoi mot minh ben cua so dem; tren tu la anh me da mat. Anh sang lanh, mat co buon nhung mim cuoi nho me.",
+      "thoi_gian": "5-10s"
+    },
+    {
+      "am_thanh": "Nhac curiosity + SFX mua roi, xe may",
+      "canh": 3,
+      "loi_dan": "Mua the nay, tre het ca lam.",
+      "mo_ta": "Troi mua lon, nguoi dan ong mac ao mua chay xe may, nuoc ban tung toe; anh cau co nhin dong ho, so tre gio lam. Duong pho Sai Gon mua, 3D vivid_doc.",
+      "thoi_gian": "10-15s"
+    },
+    {
+      "am_thanh": "Nhac curiosity am dan + SFX mua roi tren la",
+      "canh": 4,
+      "loi_dan": "Con mua nay, bac mong ca thang roi.",
+      "mo_ta": "LAT GOC NHIN: bac nong dan dung giua ruong kho nut ne, ngua mat len troi, hai tay dang ra don nhung hat mua dau tien; nu cuoi nhe nhom khi mua bat dau roi.",
+      "thoi_gian": "15-20s"
+    },
+    {
+      "am_thanh": "Nhac curiosity + SFX tre khoc xa",
+      "canh": 5,
+      "loi_dan": "Nua dem roi, sao cu khoc mai.",
+      "mo_ta": "Dem khuya, tieng tre so sinh khoc vang qua vach phong tro mong; co gai tre om goi, mat tham quang, khong ngu duoc. Anh sang den vang mo.",
+      "thoi_gian": "20-25s"
+    },
+    {
+      "am_thanh": "Nhac curiosity lang xuong + SFX tim dap nhe",
+      "canh": 6,
+      "loi_dan": "Ho chi mong duoc nghe tieng khoc ay.",
+      "mo_ta": "LAT GOC NHIN: doi vo chong tre dung truoc cua phong kham, tay nam chat tay nhau, mat huong ve phong sieu am trong mo; tren tuong la anh sieu am mo.",
+      "thoi_gian": "25-30s"
+    },
+    {
+      "am_thanh": "Nhac curiosity + SFX xe buyt, tieng on",
+      "canh": 7,
+      "loi_dan": "Chen chuc the nay, met moi qua.",
+      "mo_ta": "Xe buyt gio cao diem chen chuc; chang trai dung chen giua dam dong, mo hoi, mat kho chiu vi khong co cho ngoi. Goc may tu tran xe nhin xuong.",
+      "thoi_gian": "30-35s"
+    },
+    {
+      "am_thanh": "Nhac curiosity tram + SFX pho xa",
+      "canh": 8,
+      "loi_dan": "Anh ay uoc, du chi mot lan dung len.",
+      "mo_ta": "LAT GOC NHIN: chang trai ngoi xe lan ben cua so, nhin dong nguoi len xuong xe buyt; tay anh siet chat banh xe, anh mat uoc ao duoc dung len mot lan.",
+      "thoi_gian": "35-40s"
+    },
+    {
+      "am_thanh": "Nhac curiosity + SFX coi xe",
+      "canh": 9,
+      "loi_dan": "Di cham the, lam tac duong het.",
+      "mo_ta": "Ba cu ban ve so cham chap buoc qua nga tu, tai xe bam coi inh oi phia sau; cu ba run run, mat lo lang. Den do chuyen xanh, dong xe doi.",
+      "thoi_gian": "40-45s"
+    },
+    {
+      "am_thanh": "Nhac curiosity am dan ket + SFX pho yen",
+      "canh": 10,
+      "loi_dan": "Cham mot chut, co sao dau.",
+      "mo_ta": "KET - LAT GOC NHIN CUOI: cung nga tu do, nguoi dan ong trung nien quy xuong truoc di anh nguoi cha gia, hai tay nang tap ve so roi; ong cuoi, trao cu ba qua duong. End frame giu 1s cho logo kenh.",
+      "thoi_gian": "45-50s"
+    }
+  ],
+  "slug": "goc-nhin-cuoc-song-3d",
+  "tieu_de": "Nam dieu ta che phien, nguoi khac uoc co"
+}
