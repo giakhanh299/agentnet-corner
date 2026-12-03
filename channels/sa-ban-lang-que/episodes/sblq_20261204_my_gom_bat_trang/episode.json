@@ -1,0 +1,200 @@
+{
+  "boi_canh": "lang gom Bat Trang thu nho",
+  "buoc": "3/5",
+  "caption": "Bàn xoay quay đều, đất sét nở thành bình gốm Bát Tràng tí hon. 🤍 #SaBanLangQue #LangQueThuNho #MiniatureVietnam #ChuaLanh #reels",
+  "character_bible": "HOST ANCHOR: thợ nữ áo thun trắng, kính mảnh, tóc buộc nửa, trong phòng trắng sáng. Sa bàn làng quê Việt Nam thu nhỏ đang sống (mô hình mini + thế giới thu nhỏ sống). Khóa ngoại hình thợ theo luật kênh; cấm lỗi bàn tay thừa ngón; cấm cổ trang Trung Quốc / chữ rác; chỉ dùng chuyển động AI I2V thật + âm thanh ASMR, cấm zoompan giả.",
+  "episode": 1,
+  "format": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phong_cach": "AI photorealistic người thật lắp dựng mô hình mini + thế giới thu nhỏ sống",
+    "phu_de": "không đốt phụ đề dày; tối đa 1 câu thoại nữ nhẹ nhàng ở giữa clip",
+    "so_scene": 8,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json — TẠM DỪNG tạo video/ảnh trên Muse theo luật bắt buộc. Tên file SFX (ban_xoay, dat_set, lua_lo, nuoc, gio_la, de_dem) là tag theo assets/sfx/ của xưởng; tổ sản xuất xác nhận tên file thực tế khi dựng. Bối cảnh 'Làng gốm Bát Tràng thu nhỏ' lấy từ 5 ý tưởng mới của bước 2/5 (task 7fa5131c), không trùng 6 bối cảnh đã làm và 23 bối cảnh trong kế hoạch ngày của Minh. Không tự đăng bài; chờ chủ page duyệt trên Telegram.",
+  "hashtag": [
+    "#SaBanLangQue",
+    "#LangQueThuNho",
+    "#MiniatureVietnam",
+    "#ChuaLanh",
+    "#reels"
+  ],
+  "lich_dang_goi_y": "17:45",
+  "ma_bai": "SBLQ-20261204-MY-GOM-BAT-TRANG",
+  "ngay": "2026-12-04",
+  "nhan_vien": "Mỹ",
+  "qc_luat_kenh": {
+    "cam_co_trang_trung_quoc_chu_rac": true,
+    "cam_loi_ban_tay_thua_ngon": "kiểm tra khi dựng",
+    "cam_zoompan_gia": true,
+    "chi_i2v_that_asmr_moc": true,
+    "hook_0_3s_ban_tay": true,
+    "khoa_ngoai_hinh_tho": true,
+    "phu_de_toi_da_1_cau_nhe_giua_clip": true
+  },
+  "scenes": [
+    {
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "hook": true,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 photorealistic, bright white room, HOST ANCHOR (woman in white t-shirt, thin glasses, hair half-tied) real human hand gently placing a tiny clay vase onto a spinning miniature pottery wheel inside a living Vietnamese village diorama, wet clay flecks, warm morning light, vivid documentary color, anatomically correct hand, no extra fingers, no text, no watermark",
+      "motion": "Real hand sets the tiny vase on the spinning wheel; the wheel hums and wet clay spins into shape",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "ban_xoay"
+        },
+        {
+          "at": 1,
+          "gain_db": -26,
+          "tag": "dat_set"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 photorealistic, bright white room, HOST ANCHOR real human hand offering a small lump of wet clay to a tiny Vietnamese potter in brown ba ba standing at the miniature wheel, shelves of tiny unfired pots and a red-brick kiln behind, warm light, vivid documentary color, anatomically correct hand, no text, no watermark",
+      "motion": "Hand lowers the clay lump; the tiny potter reaches up with both hands to receive it, wheel keeps spinning",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "dat_set"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "ban_xoay"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 photorealistic macro inside the living miniature diorama: tiny Vietnamese potter shaping wet clay on a spinning wheel, hands glistening, clay shavings curling, wooden shelves of unfired pots, soft warm light through bamboo slats, vivid documentary color, no people close-up, no text, no watermark",
+      "motion": "Slow gentle push-in on the potter's hands as the clay rises into a vase shape on the wheel",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -18,
+          "tag": "ban_xoay"
+        },
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "dat_set"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 photorealistic inside the living miniature diorama: tiny red-brick kiln glowing orange, thin blue smoke curling up, tiny worker stoking the fire with a bamboo stick, rows of glazed pots cooling on a rack, dusk light, vivid documentary color, authentic Vietnamese rural clothing only, no text, no watermark",
+      "motion": "Kiln fire flickers; a wisp of smoke rises and drifts past the cooling pots",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -18,
+          "tag": "lua_lo"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "gio_la"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 photorealistic close-up inside the miniature diorama: a freshly glazed tiny vase with glossy blue-white Bat Trang pattern, water droplets on the glaze, soft morning light, a small wooden ladle resting beside it, vivid documentary color, no text, no watermark",
+      "motion": "Light glides across the glossy glaze; a single water drop slides down the vase",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -18,
+          "tag": "nuoc"
+        }
+      ],
+      "vo_at": 0.5,
+      "voiceover": "Đất sét xoay tròn, làng gốm lại nở hoa."
+    },
+    {
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 photorealistic pure ASMR scene inside the miniature diorama: rain dripping from a bamboo roof edge onto wet clay and a half-finished pot on the wheel, rain ripples in a tiny puddle, soft grey-green light, no people, no text, no watermark",
+      "motion": "Raindrops fall one by one from the bamboo edge; tiny rings expand in the puddle",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -16,
+          "tag": "mua"
+        },
+        {
+          "at": 2,
+          "gain_db": -30,
+          "tag": "nuoc"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 photorealistic inside the living miniature diorama: tiny village children in ba ba carrying small clay jars along a stone path toward the drying racks, banana leaves swaying in the evening breeze, warm golden light, crickets beginning, vivid documentary color, authentic Vietnamese rural clothing only, no text, no watermark",
+      "motion": "Children walk slowly along the path, jars swaying gently; leaves rustle in the breeze",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "de_dem"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "gio_la"
+        }
+      ],
+      "voiceover": ""
+    },
+    {
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 photorealistic inside the living miniature diorama: finished glossy Bat Trang vases lined up on a wooden shelf at dusk, kiln glow fading behind, one tiny potter placing the last vase on the shelf and stepping back, warm lantern light, vivid documentary color, no text, no watermark",
+      "motion": "Slow pull-back revealing the full shelf of finished vases as lantern light warms the scene",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "de_dem"
+        },
+        {
+          "at": 2,
+          "gain_db": -30,
+          "tag": "lua_lo"
+        }
+      ],
+      "voiceover": ""
+    }
+  ],
+  "tieu_de": "Làng gốm Bát Tràng thu nhỏ"
+}
