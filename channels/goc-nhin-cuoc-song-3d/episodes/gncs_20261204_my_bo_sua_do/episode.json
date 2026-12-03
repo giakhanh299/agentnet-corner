@@ -1,0 +1,247 @@
+{
+  "boi_canh": "Buổi tối trong nhà - bố lúi húi sửa đồ cũ, con thấy bừa bộn",
+  "buoc": "3/5",
+  "caption": "Bố ít nói, chỉ lặng lẽ sửa mọi thứ trong nhà — đến khi không còn ai sửa nữa mới thấy nhớ. 🤍 #GocNhinCuocSong #BaiHocCuocSong #HoatHinh3D #NhanVan #reels",
+  "character_bible": "CHƯA CÓ FILE character_bible.json kèm payload và không tìm thấy cục bộ — tổ sản xuất đối chiếu bible thật trước khi đưa animator. Neo tạm theo payload kênh: 100% stylized 3D CGI Việt hóa (Zack D. Films style), gia đình Việt: bố trung niên tóc ngắn hơi bạc, áo thun cũ; con trai/con gái trẻ, đồng phục đi học/đi làm; giữ nguyên ngoại hình, trang phục, màu da, tỉ lệ nhân vật suốt 10 cảnh; I2V thật, không zoompan giả.",
+  "episode": 1,
+  "format": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập × 2 cảnh (cảnh lẻ: điều ta chê phiền 5s -> cảnh chẵn: góc nhìn người khác ước mơ 5s)",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "ky_thuat_san_xuat": "Vẽ ảnh 3D stylized trước (artist) + chuyển động camera & biểu cảm 3D mượt (animator I2V)",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm 3-4 từ/nhịp ở 1/3 dưới khung hình, khóa phụ đề trước animator, không cắt giữa câu",
+    "so_scene": 10,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json — TẠM DỪNG tạo video/ảnh trên Muse theo luật bắt buộc. Tên file SFX là tag theo assets/sfx/ của xưởng; tổ sản xuất xác nhận tên file thực tế khi dựng. Chia animator tối đa 6 clip/lượt chat: lô A cảnh 1-6, lô B cảnh 7-10. Không tự đăng bài; chờ chủ page duyệt trên Telegram.",
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "lich_dang_goi_y": "21:30",
+  "ma_bai": "GNCS-20261204-MY-BO-SUA-DO",
+  "ngay": "2026-12-04",
+  "nhan_vien": "Mỹ",
+  "nhom": "gia_dinh",
+  "qc_luat_kenh": {
+    "cam_co_trang_trung_quoc_chu_rac": true,
+    "cam_zoompan_gia": true,
+    "chi_i2v_that": true,
+    "hook_0_3s_vao_thang_tinh_huong": true,
+    "khoa_ngoai_hinh_nhan_vat_theo_bible": true,
+    "moi_cap_doi_lap_co_twist_o_canh_cuoi": true,
+    "negative_prompt_o_root": true,
+    "phu_de_toi_da_15_chu_voiceover_moi_canh": true
+  },
+  "scenes": [
+    {
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "hook": true,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: evening living room, middle-aged Vietnamese father crouching over an old electric fan taken apart, screwdrivers and small parts scattered on the floor, young adult standing in doorway annoyed, warm lamp light, no text, no watermark",
+      "motion": "Camera pushes toward the disassembled fan as the father tightens a screw; the young adult sighs and crosses arms",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "quat_keu_re_re"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "tuan_vit_kim_loai"
+        }
+      ],
+      "voiceover": "Cái quạt cũ kêu rè rè, bố cứ lúi húi sửa mãi không xong."
+    },
+    {
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: late night, same father still fixing the fan under a small lamp while the house sleeps, fan blades now spinning smoothly, gentle tired smile, no text, no watermark",
+      "motion": "The fan blades spin up smoothly; the father wipes sweat and nods with quiet satisfaction",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "quat_chay_em"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "dem_khuya_yen_tinh"
+        }
+      ],
+      "voiceover": "Bố thức đến khuya, chỉ sợ mai con nóng không ngủ được."
+    },
+    {
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: corner of the house piled with old things the father collected, broken chair, old radio, cardboard boxes, young adult gesturing frustrated at the clutter, daylight, no text, no watermark",
+      "motion": "The young adult gestures at the pile of old things; the father calmly picks up a broken wooden chair",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "do_go_cham_nhau"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "tieng_tho_dai"
+        }
+      ],
+      "voiceover": "Nhà chật rồi, bố còn nhặt đồ cũ về chất đầy góc nhà."
+    },
+    {
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: same broken wooden chair now repaired and polished, young adult sitting on it studying at a small desk, father watching from the doorway with a soft proud smile, warm evening light, no text, no watermark",
+      "motion": "Camera slowly pulls back from the repaired chair to the young adult studying, father smiling in the doorway",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "giay_viet_sot_soat"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "tieng_tho_nhe"
+        }
+      ],
+      "voiceover": "Cái ghế người ta bỏ đi, bố sửa lại cho con ngồi học."
+    },
+    {
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: dinner table, young adult asking father something, father only nodding with a short 'ừ' while eating, quiet tense mood, rice bowls and chopsticks, no text, no watermark",
+      "motion": "The father gives a small nod and keeps eating; the young adult looks down, disappointed",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "dua_go_bat"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "im_lang_ban_an"
+        }
+      ],
+      "voiceover": "Hỏi gì bố cũng chỉ ừ, chẳng bao giờ nói nhiều một câu."
+    },
+    {
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: father alone at night counting small folded banknotes at a wooden table, a new pair of shoes in a box beside him for the child, warm lamp glow, no text, no watermark",
+      "motion": "The father's fingers count the banknotes slowly; he glances at the shoe box and smiles faintly",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "tien_giay_sot_soat"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "dem_khuya_yen_tinh"
+        }
+      ],
+      "voiceover": "Bố ít nói, nhưng lặng lẽ để dành mua giày mới cho con."
+    },
+    {
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: father switching off lights around the house and reminding the child to save electricity, young adult rolling eyes at the dark hallway, no text, no watermark",
+      "motion": "The father's hand clicks off the light switch; the hallway dims as the young adult sighs",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "tat_cong_tac"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "tieng_tho_dai"
+        }
+      ],
+      "voiceover": "Tắt đèn đi, tốn điện lắm — bố nhắc hoài nghe phát chán."
+    },
+    {
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: father in work clothes leaving for a night shift on an old motorbike, house lights glowing behind him, young adult watching from the window, quiet night street, no text, no watermark",
+      "motion": "The motorbike rolls away down the quiet street; the house light stays on behind it",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "xe_may_no_dem"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "dem_khuya_yen_tinh"
+        }
+      ],
+      "voiceover": "Bố làm thêm ca đêm, chỉ để nhà mình đủ đầy hơn."
+    },
+    {
+      "clip": "scene_09.mp4",
+      "duration_s": 5.0,
+      "id": 9,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: living room, young adult snapping at the father surrounded by tools and old parts, father lowering his head quietly holding a screwdriver, tense moment, no text, no watermark",
+      "motion": "The young adult throws hands up in frustration; the father slowly lowers the screwdriver and looks down",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "cai_nhau_nhe"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "im_lang_nang_ne"
+        }
+      ],
+      "voiceover": "Bố đừng sửa nữa, mua mới cho xong — con gắt lên như thế."
+    },
+    {
+      "clip": "scene_10.mp4",
+      "duration_s": 5.0,
+      "id": 10,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese family animation, Zack D. Films style, vivid documentary color: quiet empty house at dusk, the repaired fan spinning, the fixed chair by the desk, no one there, soft golden light through the window, a pair of old slippers by the door, no text, no watermark",
+      "motion": "Camera drifts slowly across the empty room past the spinning fan and the fixed chair, settling on the old slippers",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "quat_chay_em"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "nha_trong_yen_tinh"
+        }
+      ],
+      "voiceover": "Có người ước còn có bố để cằn nhằn, còn nhà để về."
+    }
+  ]
+}
