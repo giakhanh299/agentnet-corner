@@ -1,0 +1,322 @@
+{
+  "buoc": "3/5",
+  "caption": "Kẹt xe bực mình, cơm nhà chán ngán, mưa rào phiền phức — nhưng nhìn từ phía bên kia, mọi thứ đảo ngược trong 5 giây. Bạn đã từng lật góc nhìn như vậy chưa? 🤍 #GocNhinCuocSong #BaiHocCuocSong #HoatHinh3D #NhanVan #reels",
+  "character_bible": "Stylized 3D CGI Vietnamese characters, warm skin tones, simple modern Vietnamese clothing, consistent faces across all 10 scenes. BỐ (35, áo sơ mi xanh nhạt, chở con gái bằng xe máy). CON GÁI (7, tóc hai bím, áo vàng). MẸ (58, áo bà ba nâu, tóc búi gọn). CON TRAI (24, áo thun xám). ÔNG (72, tóc bạc, áo thun trắng, quần dài). CHÁU TRAI (16, áo thun đen, cầm điện thoại). BÀ BÁN VÉ SỐ (65, áo mưa mỏng trong suốt, nón lá, giỏ vé số). NGƯỜI ĐÀN ÔNG (40, áo sơ mi trắng, cặp táp). SHIPPER (28, áo đồng phục xanh lá, mũ bảo hiểm, thùng giao hàng). KHÁCH (30, áo hoodie, đứng dưới mái hiên). Lưu ý: character_bible.json gốc của kênh chưa truy cập được từ VPS này — bản bible trên đây soạn theo mô tả kênh trong payload, tổ sản xuất đối chiếu với file gốc trong repo trước khi vẽ.",
+  "cover_hook": "Kẹt xe làm bạn bực mình, cơm nhà làm bạn chán — nhưng nếu nhìn từ phía bên kia, mọi thứ đảo ngược trong 5 giây?",
+  "cover_title": "CUỘC SỐNG KHÔNG NHƯ BẠN NGHĨ",
+  "episode": 1,
+  "format": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập × 2 cảnh (cảnh lẻ: cảm giác bực bội/thờ ơ quen thuộc 5s -> cảnh chẵn: lật góc nhìn 5s). Mở đầu 0-3s vào thẳng tình huống, mỗi cảnh voiceover <= 15 chữ",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "ky_thuat_san_xuat": "Vẽ ảnh 3D stylized trước (artist) + chuyển động camera & biểu cảm 3D mượt (animator I2V)",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phong_cach": "100% stylized 3D CGI Việt hóa, Zack D. Films style, I2V thật, không zoompan",
+    "phu_de": "chữ trắng đậm, 3-4 từ/nhịp, đặt ở 1/3 dưới khung hình, không cắt phụ đề giữa câu",
+    "so_scene": 10,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json — TẠM DỪNG tạo video/ảnh trên Muse theo luật bắt buộc. Tên file SFX là tag theo assets/sfx/ của xưởng; tổ sản xuất xác nhận tên file thực tế khi dựng. Không tự đăng bài; chờ chủ page duyệt trên Telegram. Video mẫu Zack D. Films 1BE8bu77Jc chưa xem được từ VPS này (không có đường xem video), cấu trúc 5 cặp đối lập áp dụng theo mô tả kênh đã duyệt.",
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "lich_dang_goi_y": "18:30",
+  "ma_bai": "GNCS-20261205-MY-5-LAT-CAT",
+  "negative_prompt": "no photorealistic humans, no zoompan, no static slideshow, no text, no watermark, no logos, no hanfu, no extra fingers, no modern eyeglasses on elderly characters, no dirty view-bait",
+  "ngay": "2026-12-05",
+  "nhan_vien": "Mỹ",
+  "qc_luat_kenh": {
+    "cgi_3d_stylized_viet_hoa_theo_character_bible": true,
+    "i2v_that_khong_zoompan": true,
+    "khong_bia_so_lieu_chua_kiem_chung_ghi_chua_kiem_chung": true,
+    "khong_tu_dang_bai_cho_chu_page_duyet_tren_telegram": true,
+    "mo_dau_0_3s_vao_thang_tinh_huong": true,
+    "phu_de_3_4_chu_moi_nhip_khong_cat_giua_cau": true,
+    "voiceover_moi_canh_toi_da_15_chu": true
+  },
+  "scenes": [
+    {
+      "cap": 1,
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "hook": true,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, Vietnamese street at rush hour, vivid documentary color, BỐ (35, light blue shirt) on a motorbike stuck in dense traffic, hand pressing the horn, annoyed frown, rows of motorbikes and red tail lights stretching ahead, warm late-afternoon light",
+      "motion": "Camera slowly tracks forward through the traffic jam as Bố's hand taps the horn and his shoulders tense; tail lights flicker ahead",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -18,
+          "tag": "coi_xe"
+        },
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "dong_co_xe_may"
+        }
+      ],
+      "subtitle_beats": [
+        "Kẹt xe,",
+        "còi inh ỏi,",
+        "ai cũng bực."
+      ],
+      "vai_tro": "le_buc_boi",
+      "voiceover": "Kẹt xe, còi inh ỏi, ai cũng bực."
+    },
+    {
+      "cap": 1,
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, same traffic jam from behind, vivid documentary color, CON GÁI (7, two braids, yellow shirt) sitting behind Bố on the motorbike, laughing and singing, small hands clapping, Bố glancing back and breaking into a smile, golden sunset light on their faces",
+      "motion": "Camera arcs gently from the traffic to the child's laughing face; Bố turns his head, frown melting into a smile as the child claps",
+      "sfx": [
+        {
+          "at": 0.5,
+          "gain_db": -20,
+          "tag": "tieng_cuoi_tre"
+        },
+        {
+          "at": 0,
+          "gain_db": -28,
+          "tag": "dong_co_xe_may"
+        }
+      ],
+      "subtitle_beats": [
+        "Nhưng con gái",
+        "đang hát,",
+        "và bố chợt cười."
+      ],
+      "vai_tro": "chan_lat_goc_nhin",
+      "voiceover": "Nhưng con gái đang hát, và bố chợt cười."
+    },
+    {
+      "cap": 2,
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, Vietnamese family dining room in the evening, vivid documentary color, CON TRAI (24, grey t-shirt) pushing away a bowl of plain rice and vegetables with a bored face, chopsticks dropped on the table, MẸ (58, brown bà ba, hair in a bun) watching quietly from across the table",
+      "motion": "Camera pushes in on the untouched bowl as Con Trai sighs and looks at his phone; Mẹ's hand pauses mid-air holding the serving spoon",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "chen_bat"
+        },
+        {
+          "at": 1,
+          "gain_db": -26,
+          "tag": "tieng_tho_dai"
+        }
+      ],
+      "subtitle_beats": [
+        "Cơm nhà",
+        "nhạt quá,",
+        "con ra ngoài ăn."
+      ],
+      "vai_tro": "le_buc_boi",
+      "voiceover": "Cơm nhà nhạt quá, con ra ngoài ăn."
+    },
+    {
+      "cap": 2,
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, same dining room later at night, dim warm lamp light, vivid documentary color, MẸ (58, brown bà ba) eating cold rice alone at the table, the same dishes now covered, her eyes calm and a little tired, an empty chair opposite her",
+      "motion": "Camera drifts slowly across the table from the empty chair to Mẹ lifting a small spoonful of cold rice; steam no longer rises from the dishes",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -30,
+          "tag": "dong_ho_tich_tac"
+        },
+        {
+          "at": 2,
+          "gain_db": -24,
+          "tag": "dua_go_cham_bat"
+        }
+      ],
+      "subtitle_beats": [
+        "Cơm không nhạt,",
+        "chỉ thiếu",
+        "người ăn cùng."
+      ],
+      "vai_tro": "chan_lat_goc_nhin",
+      "voiceover": "Cơm không nhạt, chỉ thiếu người ăn cùng."
+    },
+    {
+      "cap": 3,
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, Vietnamese living room in the afternoon, vivid documentary color, CHÁU TRAI (16, black t-shirt) absorbed in his phone on the sofa, thumbs scrolling fast, ÔNG (72, silver hair, white t-shirt) sitting alone beside him holding an old photo album, looking at his grandson in silence",
+      "motion": "Camera slides from the glowing phone screen across to Ông's face; his fingers slowly turn a page of the photo album while the boy keeps scrolling",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "tieng_cham_man_hinh"
+        },
+        {
+          "at": 2.5,
+          "gain_db": -24,
+          "tag": "lat_trang_anh"
+        }
+      ],
+      "subtitle_beats": [
+        "Cháu dán mắt",
+        "vào điện thoại,",
+        "ông ngồi lặng."
+      ],
+      "vai_tro": "le_buc_boi",
+      "voiceover": "Cháu dán mắt vào điện thoại, ông ngồi lặng."
+    },
+    {
+      "cap": 3,
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, close on the old photo album, vivid documentary color, black-and-white photo of a young ÔNG waiting by a village postbox in the 1970s, then cut to present-day Ông smiling softly, CHÁU TRAI (16) now leaning in, phone face-down, listening",
+      "motion": "Camera tilts down into the old photograph, the black-and-white image gently comes alive with a breeze moving the young man's shirt, then tilts back up to the boy leaning closer to listen",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "lat_trang_anh"
+        },
+        {
+          "at": 1.5,
+          "gain_db": -28,
+          "tag": "gio_nhe"
+        }
+      ],
+      "subtitle_beats": [
+        "Ngày xưa ông",
+        "cũng chờ một tin,",
+        "cả buổi chiều."
+      ],
+      "vai_tro": "chan_lat_goc_nhin",
+      "voiceover": "Ngày xưa ông cũng chờ một tin, cả buổi chiều."
+    },
+    {
+      "cap": 4,
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, busy Vietnamese sidewalk market, vivid documentary color, NGƯỜI ĐÀN ÔNG (40, white shirt, briefcase) waving his hand dismissively with an irritated face at BÀ BÁN VÉ SỐ (65, thin raincoat, conical hat, lottery ticket basket) offering tickets, pedestrians rushing past",
+      "motion": "Camera follows the man's dismissive hand wave in slow emphasis, then holds on Bà's polite nod as she steps back, tickets still held out hopefully",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "pho_xa_on_ao"
+        },
+        {
+          "at": 0.5,
+          "gain_db": -26,
+          "tag": "buoc_chan_voi"
+        }
+      ],
+      "subtitle_beats": [
+        "Lại vé số,",
+        "phiền quá,",
+        "xua tay cho xong."
+      ],
+      "vai_tro": "le_buc_boi",
+      "voiceover": "Lại vé số, phiền quá, xua tay cho xong."
+    },
+    {
+      "cap": 4,
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, quiet corner of a pharmacy at dusk, vivid documentary color, BÀ BÁN VÉ SỐ (65, conical hat) carefully counting small worn banknotes at the counter to buy medicine, a small photo of her sick husband tucked in her basket, gentle warm light on her wrinkled hands",
+      "motion": "Camera moves in close on her hands counting the small notes one by one; her thumb pauses on the husband's photo, then she smiles with quiet relief",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "dem_tien_giay"
+        },
+        {
+          "at": 3,
+          "gain_db": -28,
+          "tag": "tieng_tho_nhe"
+        }
+      ],
+      "subtitle_beats": [
+        "Tiền lẻ ấy,",
+        "là thuốc",
+        "cho chồng bà."
+      ],
+      "vai_tro": "chan_lat_goc_nhin",
+      "voiceover": "Tiền lẻ ấy, là thuốc cho chồng bà."
+    },
+    {
+      "cap": 5,
+      "clip": "scene_09.mp4",
+      "duration_s": 5.0,
+      "id": 9,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, heavy rain on a Vietnamese street, vivid documentary color, KHÁCH (30, hoodie) standing under a shop awning checking his phone with an annoyed face, rain pouring down, a delayed food delivery notification glowing on the screen, wet street reflections",
+      "motion": "Rain streaks across the frame as the camera pushes in on the phone screen showing the late delivery; Khách sighs and shakes his head",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -16,
+          "tag": "mua_rao"
+        },
+        {
+          "at": 1,
+          "gain_db": -24,
+          "tag": "thong_bao_dien_thoai"
+        }
+      ],
+      "subtitle_beats": [
+        "Mưa to,",
+        "đơn trễ,",
+        "đồ ăn nguội hết."
+      ],
+      "vai_tro": "le_buc_boi",
+      "voiceover": "Mưa to, đơn trễ, đồ ăn nguội hết."
+    },
+    {
+      "cap": 5,
+      "clip": "scene_10.mp4",
+      "duration_s": 5.0,
+      "id": 10,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI, same rainy street, vivid documentary color, SHIPPER (28, green uniform, helmet, delivery box) arriving soaked through, rain dripping from his helmet, handing the food bag to KHÁCH (30) with a warm tired smile, Khách's annoyed face softening into gratitude",
+      "motion": "Camera tracks the shipper stepping out of the rain into the awning light; water drips from his sleeve as he lifts the bag, and his smile widens as Khách reaches out with both hands",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "mua_rao"
+        },
+        {
+          "at": 3.5,
+          "gain_db": -24,
+          "tag": "tieng_cuoi_nhe"
+        }
+      ],
+      "subtitle_beats": [
+        "Mưa không ướt",
+        "người trong nhà,",
+        "chỉ ướt người",
+        "mang đồ ăn đến."
+      ],
+      "vai_tro": "chan_lat_goc_nhin",
+      "voiceover": "Mưa không ướt người trong nhà, chỉ ướt người mang đồ ăn đến."
+    }
+  ],
+  "series": "Góc Nhìn Cuộc Sống 3D",
+  "slug": "goc-nhin-cuoc-song-3d",
+  "title": "5 Lát Cắt Lật Góc Nhìn Cuộc Sống",
+  "vai": "3. Mỹ · Sản xuất nội dung"
+}
