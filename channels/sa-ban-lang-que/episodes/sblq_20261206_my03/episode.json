@@ -1,0 +1,123 @@
+{
+  "boi_canh": "làng chài ven biển thu nhỏ buổi sớm (bối cảnh thứ 3 trong 5 bối cảnh của Mỹ: giếng làng cổ, vườn rau sau nhà, làng chài ven biển, phố cổ đèn lồng, cầu khỉ qua kênh)",
+  "canh": [
+    {
+      "goc_may": "Top-down hơi nghiêng, thấy cả bàn tay và sa bàn",
+      "hanh_dong": "Bàn tay người thật (áo thun trắng) nhẹ nhàng đặt chiếc thuyền thúng tí hon xuống mặt biển thu nhỏ; nước gợn sóng lan ra.",
+      "hook": true,
+      "luu_y": "Hook 0-3s bắt buộc có bàn tay tương tác mô hình đang sống",
+      "sfx": [
+        "nước"
+      ],
+      "so": 1,
+      "thoai": "",
+      "thoi_gian": "0-5s"
+    },
+    {
+      "goc_may": "Cận bàn tay + thuyền, giữ tay trong khung hình",
+      "hanh_dong": "Bàn tay đặt hai ngư dân tí hon đang kéo lưới lên thuyền thúng; lưới nhấc lên, cá tí hon lấp lánh trong lưới.",
+      "luu_y": "Cảnh 2 vẫn có bàn tay thật; kiểm tra kỹ không lỗi bàn tay thừa ngón",
+      "sfx": [
+        "nước"
+      ],
+      "so": 2,
+      "thoai": "",
+      "thoi_gian": "5-10s"
+    },
+    {
+      "goc_may": "Ngang mặt nước, theo chuyển động chèo",
+      "hanh_dong": "Zoom vào trong sa bàn: ngư dân chèo thúng ra khơi, mái chèo chạm nước tạo vòng sóng nhỏ; sóng vỗ nhẹ vào mạn thuyền.",
+      "sfx": [
+        "nước"
+      ],
+      "so": 3,
+      "thoai": "",
+      "thoi_gian": "10-15s"
+    },
+    {
+      "goc_may": "Cận cảnh rổ cá + tay người tí hon",
+      "hanh_dong": "Chợ cá tí hon trên bãi cát: người bán xếp cá vào rổ tre, người mua cúi chọn cá; nắng sớm rọi qua mái lá.",
+      "luu_y": "Câu thoại duy nhất trong clip, 8 chữ, giọng nữ nhẹ thư giãn",
+      "sfx": [
+        "nước",
+        "gió lá"
+      ],
+      "so": 4,
+      "thoai": "Sáng nay biển hiền, cá về đầy thuyền.",
+      "thoi_gian": "15-20s"
+    },
+    {
+      "goc_may": "Thấp sát mặt cát, theo bước chân trẻ",
+      "hanh_dong": "Hai đứa trẻ tí hon đuổi theo con cua nhỏ trên bãi cát; cua chui vào vỏ ốc, trẻ cười rúc rích; mòng biển lượn trên cao.",
+      "sfx": [
+        "nước",
+        "gió lá"
+      ],
+      "so": 5,
+      "thoai": "",
+      "thoi_gian": "20-25s"
+    },
+    {
+      "goc_may": "Cận nồi cá + làn khói",
+      "hanh_dong": "Bếp củi tí hon ven biển nổi khói lam mỏng; nồi cá kho sôi lục bục, hơi nóng bốc lên trong nắng sớm.",
+      "sfx": [
+        "gió lá"
+      ],
+      "so": 6,
+      "thoai": "",
+      "thoi_gian": "25-30s"
+    },
+    {
+      "goc_may": "Rộng vừa, toàn bến thuyền",
+      "hanh_dong": "Thuyền trở về bến, lưới phơi trên sào tre rung nhẹ theo gió; lá dừa xào xạc, bóng thuyền in trên mặt nước lặng.",
+      "sfx": [
+        "nước",
+        "gió lá"
+      ],
+      "so": 7,
+      "thoai": "",
+      "thoi_gian": "30-35s"
+    },
+    {
+      "goc_may": "Rộng toàn sa bàn, kết clip yên bình",
+      "hanh_dong": "Pull-back toàn cảnh sa bàn làng chài rực nắng sớm; bàn tay thợ khẽ vẫy chào rồi rút ra khỏi khung hình, để lại làng chài sống động.",
+      "luu_y": "Không đốt phụ đề dày; kết thúc sạch cho vòng lặp xem lại",
+      "sfx": [
+        "nước"
+      ],
+      "so": 8,
+      "thoai": "",
+      "thoi_gian": "35-40s"
+    }
+  ],
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phong_cach": "AI photorealistic người thật lắp dựng mô hình mini + thế giới thu nhỏ sống",
+    "so_canh": 8,
+    "thoi_luong_canh_s": 5.0
+  },
+  "kenh": "Sa Bàn Làng Quê",
+  "khung_dang": "11:40",
+  "kiem_tra_truoc_khi_nop_duyet": [
+    "Không lỗi bàn tay thừa ngón (cảnh 1-2 và tay người tí hon)",
+    "Không cổ trang Trung Quốc, không chữ rách",
+    "Chỉ dùng chuyển động AI I2V thật + âm thanh ASMR, cấm zoompan giả",
+    "Phụ đề không đốt dày; tối đa 1 câu thoại ở cảnh 4"
+  ],
+  "ma_bai": "SBLQ-20261206-MY03",
+  "ngay": "2026-12-06",
+  "nhan_vat_tho": {
+    "khoa_ngoai_hinh": true,
+    "mo_ta": "Thợ nữ, áo thun trắng, kính mảnh, tóc buộc nửa, trong phòng trắng sáng",
+    "nguon": "payload task (character_bible.json không kèm theo task, chưa đối chiếu file gốc)"
+  },
+  "sfx_ghi_chu": "Chỉ dùng SFX thiên nhiên từ assets/sfx/ theo nhóm: nước, gió lá; tên file chính xác cần đối chiếu với thư mục assets/sfx/ trước khi dựng",
+  "slug": "sa-ban-lang-que",
+  "tieu_de": "Bàn tay khổng lồ thả thuyền thúng xuống biển thu nhỏ"
+}
