@@ -1,0 +1,318 @@
+{
+  "buoc": "3/5",
+  "caption": "Bố đến đón, con giả vờ không quen. Rồi có ngày, ta ước được nghe bố gọi tên mình thêm một lần nữa. 🤍 #GocNhinCuocSong #BaiHocCuocSong #HoatHinh3D #NhanVan #reels",
+  "cau_truc": "1BE8bu77Jc",
+  "character_bible": "BỐ ANCHOR: người cha Việt Nam khoảng 55 tuổi, dáng gầy, da sạm nắng, tóc hoa râm, mặc áo sơ mi cũ sờn cổ, quần vải bạc màu, đi dép tổ ong vàng, chạy xe Dream cũ cà tàng. CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai. Khóa ngoại hình Bố/Con theo luật kênh; 100% stylized 3D CGI Việt hóa; I2V thật, cấm zoompan giả; cấm cổ trang Trung Quốc / chữ rác.",
+  "episode": 1,
+  "format": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập x 2 cảnh: cảnh lẻ phiền (5s) -> cảnh chẵn lật góc nhìn (5s); mở đầu 0-3s vào thẳng tình huống; mỗi cảnh voiceover <= 15 chữ",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm, 3-4 từ/nhịp, ở 1/3 dưới khung hình",
+    "so_scene": 10,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json — TẠM DỪNG tạo video/ảnh trên Muse theo luật bắt buộc. SFX là tag theo assets/sfx/ của xưởng; tổ sản xuất xác nhận tên file thực tế khi dựng. Không tự đăng bài; chờ chủ page duyệt trên Telegram.",
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "hook": "Bố đến đón, con giả vờ không quen.",
+  "lich_dang_goi_y": "08:20",
+  "ma_bai": "GNCS-20261206-MY-BO-QUE",
+  "ngay": "2026-12-06",
+  "nhan_vien": "Mỹ",
+  "qc_luat_kenh": {
+    "chi_i2v_that_cam_zoompan_gia": true,
+    "khong_bia_so_lieu": true,
+    "khong_tu_dang_cho_chu_page_duyet_telegram": true,
+    "mo_dau_0_3s_vao_thang_tinh_huong": true,
+    "nam_cap_doi_lap": true,
+    "phu_de_3_4_chu_moi_nhip": true,
+    "stylized_3d_cgi_viet_hoa": true,
+    "voiceover_toi_da_15_chu_moi_canh": true
+  },
+  "scenes": [
+    {
+      "cap_doi_lap": "le: che giong que",
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (BỐ ANCHOR: người cha Việt Nam khoảng 55 tuổi, dáng gầy, da sạm nắng, tóc hoa râm, mặc áo sơ mi cũ sờn cổ, quần vải bạc màu, đi dép tổ ong vàng, chạy xe Dream cũ cà tàng.) (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) School gate in the afternoon, father calling his son's name with a strong rural accent in front of classmates, son bowing his head, pretending not to know him, classmates glancing, warm late-afternoon light, no text, no watermark",
+      "motion": "Camera holds on the father's hopeful face, then slow pan to the son turning away; father's outstretched hand lowers slowly",
+      "phu_de": [
+        "Bố gọi tên con",
+        "giọng quê",
+        "con giả vờ không quen"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "school_bell"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "crowd_murmur"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Bố gọi tên con bằng giọng quê, con cúi mặt giả vờ không quen."
+    },
+    {
+      "cap_doi_lap": "chan: uoc nghe bo goi ten",
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. A middle-aged Vietnamese man sitting alone on a wooden bench at dusk, holding an old phone, gazing at the empty school gate, soft blue evening light, a faint warm memory glow of a father's voice, no text, no watermark",
+      "motion": "Slow push-in on the man's face as he closes his eyes; the phone screen stays dark",
+      "phu_de": [
+        "Có người ước",
+        "được nghe bố",
+        "gọi tên mình"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "evening_crickets"
+        },
+        {
+          "at": 2,
+          "gain_db": -30,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người ước, được nghe bố gọi tên mình thêm một lần."
+    },
+    {
+      "cap_doi_lap": "le: ghet dep to ong ao cu",
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (BỐ ANCHOR: người cha Việt Nam khoảng 55 tuổi, dáng gầy, da sạm nắng, tóc hoa râm, mặc áo sơ mi cũ sờn cổ, quần vải bạc màu, đi dép tổ ong vàng, chạy xe Dream cũ cà tàng.) (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) Father in worn shirt and yellow plastic sandals waiting at the school gate on his old rusty Dream motorbike, son walking out annoyed, rolling his eyes, other parents on shiny new scooters nearby, warm afternoon light, no text, no watermark",
+      "motion": "Camera tracks the son's irritated walk past the father; father's smile fades as the boy passes",
+      "phu_de": [
+        "Bố đi dép tổ ong",
+        "áo cũ đến đón",
+        "con thấy bực bội"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "school_bell"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "motorbike_idle"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Bố đi dép tổ ong, áo cũ đến đón, con thấy bực bội."
+    },
+    {
+      "cap_doi_lap": "chan: uoc bo dung doi cong truong",
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. Empty school gate at golden hour, a small Vietnamese schoolgirl running joyfully into her father's open arms, father in simple old clothes lifting her up, laughing, warm golden light, no text, no watermark",
+      "motion": "Slow crane up as the girl runs into her father's arms; both spin gently in the golden light",
+      "phu_de": [
+        "Có người ước",
+        "mỗi chiều còn bố",
+        "đứng đợi cổng trường"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "children_laugh"
+        },
+        {
+          "at": 1,
+          "gain_db": -30,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người ước, mỗi chiều còn bố đứng đợi ở cổng trường."
+    },
+    {
+      "cap_doi_lap": "le: buc bo hoi an com chua",
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (BỐ ANCHOR: người cha Việt Nam khoảng 55 tuổi, dáng gầy, da sạm nắng, tóc hoa râm, mặc áo sơ mi cũ sờn cổ, quần vải bạc màu, đi dép tổ ong vàng, chạy xe Dream cũ cà tàng.) (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) Evening phone call: close-up of the son's annoyed face holding a phone, father's caring voice on the other end, father in his dim rural kitchen holding an old phone asking again if his son has eaten, warm lamp light, no text, no watermark",
+      "motion": "Cut between the son's impatient expression and the father's hopeful face; father repeats the question gently",
+      "phu_de": [
+        "Bố hỏi đi hỏi lại",
+        "ăn cơm chưa con?",
+        "con cáu gắt"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "phone_ring"
+        },
+        {
+          "at": 1,
+          "gain_db": -30,
+          "tag": "room_tone"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Bố hỏi đi hỏi lại: ăn cơm chưa con? Con cáu gắt."
+    },
+    {
+      "cap_doi_lap": "chan: uoc dien thoai do chuong",
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. A silent old mobile phone lying on a worn wooden table in a quiet rural house, an elderly hand reaching slowly to touch the dark screen, waiting for it to ring, soft morning window light, dust in the light beam, no text, no watermark",
+      "motion": "Slow push-in on the silent phone; the old hand hovers, then rests beside it",
+      "phu_de": [
+        "Có người ước",
+        "điện thoại còn",
+        "đổ chuông số bố"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -30,
+          "tag": "room_tone"
+        },
+        {
+          "at": 2,
+          "gain_db": -30,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người ước, điện thoại còn đổ chuông với số của bố."
+    },
+    {
+      "cap_doi_lap": "le: che xe bo ca tang",
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (BỐ ANCHOR: người cha Việt Nam khoảng 55 tuổi, dáng gầy, da sạm nắng, tóc hoa râm, mặc áo sơ mi cũ sờn cổ, quần vải bạc màu, đi dép tổ ong vàng, chạy xe Dream cũ cà tàng.) (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) Old rusty Dream motorbike sputtering slowly on a Vietnamese street, son refusing to ride behind, arms crossed, friends' parents passing on shiny new scooters, hot midday light, no text, no watermark",
+      "motion": "Camera follows the old bike's slow wobble; the son steps back and shakes his head",
+      "phu_de": [
+        "Xe bố cà tàng",
+        "cũ kỹ chạy chậm",
+        "con chê không ngồi"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "motorbike_idle"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "street_ambience"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Xe bố cà tàng, cũ kỹ, chạy chậm — con chê không dám ngồi."
+    },
+    {
+      "cap_doi_lap": "chan: uoc ngoi sau xe bo",
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (BỐ ANCHOR: người cha Việt Nam khoảng 55 tuổi, dáng gầy, da sạm nắng, tóc hoa râm, mặc áo sơ mi cũ sờn cổ, quần vải bạc màu, đi dép tổ ong vàng, chạy xe Dream cũ cà tàng.) A young boy hugging his father's waist riding behind on the old motorbike through a Vietnamese countryside road at sunset, rice fields passing, father's back warm and steady, wind in their hair, golden light, no text, no watermark",
+      "motion": "Slow tracking shot beside the bike; the boy rests his cheek on his father's back and smiles",
+      "phu_de": [
+        "Có người ước",
+        "được ngồi sau",
+        "xe bố thêm lần"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "wind_rural"
+        },
+        {
+          "at": 1,
+          "gain_db": -30,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người ước, được ngồi sau xe bố thêm một lần nữa."
+    },
+    {
+      "cap_doi_lap": "le: muon bo hien dai giau co",
+      "clip": "scene_09.mp4",
+      "duration_s": 5.0,
+      "id": 9,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (BỐ ANCHOR: người cha Việt Nam khoảng 55 tuổi, dáng gầy, da sạm nắng, tóc hoa râm, mặc áo sơ mi cũ sờn cổ, quần vải bạc màu, đi dép tổ ong vàng, chạy xe Dream cũ cà tàng.) Father counting small worn banknotes with calloused hands at a market stall, son standing nearby comparing him silently to a rich modern father in a suit with a new car, warm market light, no text, no watermark",
+      "motion": "Slow push-in on the father's weathered hands counting money; cut to the son's envious gaze, then back",
+      "phu_de": [
+        "Con muốn bố",
+        "hiện đại giàu có",
+        "như bố người ta"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "market_ambience"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "coins_soft"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Con muốn bố hiện đại, giàu có như bố người ta."
+    },
+    {
+      "cap_doi_lap": "chan: uoc bo con khoe + ket",
+      "clip": "scene_10.mp4",
+      "duration_s": 5.0,
+      "id": 10,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (BỐ ANCHOR: người cha Việt Nam khoảng 55 tuổi, dáng gầy, da sạm nắng, tóc hoa râm, mặc áo sơ mi cũ sờn cổ, quần vải bạc màu, đi dép tổ ong vàng, chạy xe Dream cũ cà tàng.) Early morning: father healthy and strong carrying goods to work on his old bike, adult son watching from the doorway with grateful tears and a soft smile, sunrise light over a Vietnamese village lane, hopeful warm color, no text, no watermark",
+      "motion": "Slow crane up following the father riding into the sunrise; the son waves gently, then the frame holds on the morning light",
+      "phu_de": [
+        "Có người chỉ ước",
+        "bố còn khỏe",
+        "để đi làm"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "morning_birds"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người chỉ ước, bố còn khỏe để đi làm nuôi mình."
+    }
+  ],
+  "series": "Góc Nhìn Cuộc Sống 3D",
+  "slug": "goc-nhin-cuoc-song-3d",
+  "tieu_de": "Chê bố quê mùa - Ước được nghe bố gọi tên mình"
+}
