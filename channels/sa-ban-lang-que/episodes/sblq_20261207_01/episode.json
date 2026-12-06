@@ -1,0 +1,100 @@
+{
+  "am_thanh": {
+    "nhac_nen": "curiosity",
+    "sfx": [
+      "assets/sfx/nuoc_chay.mp3",
+      "assets/sfx/mua_nhe.mp3",
+      "assets/sfx/gio_la.mp3",
+      "assets/sfx/de_dem.mp3"
+    ],
+    "tone_giong": "taplamcontent"
+  },
+  "canh": [
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Phong trang sang, the nu ao thun trang, kinh manh, toc buoc nua, cui nhe tren sa ban lang que Viet. Ban tay that 5 ngon dat khe mot chiec thuyen nan mini xuong dong song thu nho, nuoc gon song lanhtam.",
+      "loi_dan": "Cham nhe thoi, ca lang se thuc day.",
+      "ma_canh": "C01",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Ban tay that cham dau ngon tay vao mat nuoc sa ban, tao vong tron lanhtam; lua mini ven bo rung nhe theo song nuoc, mai nha tranh phan chieu tren mat nuoc.",
+      "loi_dan": "",
+      "ma_canh": "C02",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom vao ben trong sa ban: ga trong mini dung tren cong tre gay canh, nang sang xuyen la chuoi, suong mai mong tan dan.",
+      "loi_dan": "Ga gay, lang que bat dau mot ngay moi.",
+      "ma_canh": "C03",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom sat dong song thu nho: trau nuoc mini dam minh, nuoc chay quanh chan, bong cay da phan chieu rung nhe.",
+      "loi_dan": "",
+      "ma_canh": "C04",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/mua_nhe.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Con mua nho tren mai nha tranh thu nho: hat mua roi tren la chuoi, nuoc nho tung giot xuong tau la, khoi bep bay len.",
+      "loi_dan": "Mua nhe tren mai tranh, bep nha khoi bay.",
+      "ma_canh": "C05",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Cho que thu nho: ganh hang rau, ro tre, chieu coi mini; nguoi mua keo xe dap mini qua cau tre, la rung xao xac.",
+      "loi_dan": "Cho som hop, tieng rao khe vang ben cau.",
+      "ma_canh": "C06",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Buoi chieu tren sa ban: thuyen nan tro ve ben, nang vang do tren song, dua tre mini tha dieu giay tren bai co.",
+      "loi_dan": "Chieu xuong, thuyen ve ben, dieu bay cao.",
+      "ma_canh": "C07",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Hoang hon: den long mini trong sa ban sang dan, de keu ram ran, khoi bep bay nhe; camera rut xa, ca lang que thu nho chim trong anh den am.",
+      "loi_dan": "Dem ve, lang nho len den, yen binh.",
+      "ma_canh": "C08",
+      "thoi_luong_s": 5
+    }
+  ],
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "so_shot": 8
+  },
+  "hashtag": [
+    "#SaBanLangQue",
+    "#LangQueThuNho",
+    "#MiniatureVietnam",
+    "#ChuaLanh",
+    "#reels"
+  ],
+  "kenh": "Sa Ban Lang Que",
+  "ma_bai": "SBLQ-20261207-01",
+  "ngay": "2026-12-07",
+  "slug": "sa-ban-lang-que",
+  "tieu_de": "Lang que thu nho thuc giac - ban tay cham vao, ca lang song day"
+}
