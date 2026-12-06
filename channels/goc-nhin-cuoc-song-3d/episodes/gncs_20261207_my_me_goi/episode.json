@@ -1,0 +1,318 @@
+{
+  "buoc": "3/5",
+  "caption": "Mẹ gọi 10 cuộc, con tắt máy. Có người mất mẹ rồi, chỉ ước điện thoại reo thêm một lần. Gọi lại cho mẹ khi còn nghe được giọng mẹ. 🤍 #GocNhinCuocSong #BaiHocCuocSong #HoatHinh3D #NhanVan #reels",
+  "cau_truc": "1BE8bu77Jc",
+  "character_bible": "MẸ ANCHOR: người mẹ Việt Nam khoảng 50 tuổi, dáng nhỏ, da sạm nắng, tóc đen búi gọn sau gáy, mặc áo bà ba nâu sờn vai, quần vải đen, đi dép nhựa, tay chai sần vì việc nhà. CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai. Khóa ngoại hình Mẹ/Con theo luật kênh; 100% stylized 3D CGI Việt hóa; I2V thật, cấm zoompan giả; cấm cổ trang Trung Quốc / chữ rác.",
+  "episode": 1,
+  "format": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập x 2 cảnh: cảnh lẻ phiền (5s) -> cảnh chẵn lật góc nhìn (5s); mở đầu 0-3s vào thẳng tình huống; mỗi cảnh voiceover <= 15 chữ",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm, 3-4 từ/nhịp, ở 1/3 dưới khung hình",
+    "so_scene": 10,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json — TẠM DỪNG tạo video/ảnh trên Muse theo luật bắt buộc. SFX là tag theo assets/sfx/ của xưởng; tổ sản xuất xác nhận tên file thực tế khi dựng. Không tự đăng bài; chờ chủ page duyệt trên Telegram. MẸ ANCHOR tự định nghĩa theo phong cách episode GNCS-20261206 vì file character_bible.json không truy cập được cục bộ; tổ sản xuất đối chiếu lại với bible gốc trước khi vẽ.",
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "hook": "Mẹ gọi 10 cuộc, con tắt máy. Người mất mẹ ước 1 cuộc.",
+  "lich_dang_goi_y": "12:15",
+  "ma_bai": "GNCS-20261207-MY-ME-GOI",
+  "ngay": "2026-12-07",
+  "nhan_vien": "Mỹ",
+  "qc_luat_kenh": {
+    "chi_i2v_that_cam_zoompan_gia": true,
+    "khong_bia_so_lieu": true,
+    "khong_tu_dang_cho_chu_page_duyet_telegram": true,
+    "mo_dau_0_3s_vao_thang_tinh_huong": true,
+    "nam_cap_doi_lap": true,
+    "phu_de_3_4_chu_moi_nhip": true,
+    "stylized_3d_cgi_viet_hoa": true,
+    "voiceover_toi_da_15_chu_moi_canh": true
+  },
+  "scenes": [
+    {
+      "cap_doi_lap": "le: me goi luc choi game - buc boi",
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (MẸ ANCHOR: người mẹ Việt Nam khoảng 50 tuổi, dáng nhỏ, da sạm nắng, tóc đen búi gọn sau gáy, mặc áo bà ba nâu sờn vai, quần vải đen, đi dép nhựa.) (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) Night living room, teenage son playing a game on his phone on the sofa, mother's name flashing on the incoming call screen, son frowning and swiping to decline the call, mother in the dim kitchen doorway holding her old phone, warm lamp light, no text, no watermark",
+      "motion": "Camera holds on the glowing phone screen showing the call, then slow pan to the son's annoyed face as he declines",
+      "phu_de": [
+        "Mẹ gọi giữa",
+        "trận game",
+        "con tắt máy"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "phone_ring"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "game_bleeps"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Mẹ gọi giữa trận game, con bực bội tắt máy."
+    },
+    {
+      "cap_doi_lap": "chan: con xa nha cho mai khong ai goi",
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. A young Vietnamese man alone in a small rented room at night, sitting on the edge of his bed, holding a silent phone and staring at its dark screen, waiting for it to ring, a bowl of instant noodles untouched beside him, cold blue night light through the window, no text, no watermark",
+      "motion": "Slow push-in on the silent phone in his hand; his hopeful eyes dim as the screen stays dark",
+      "phu_de": [
+        "Con xa nhà",
+        "chờ mãi",
+        "điện thoại im lìm"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -30,
+          "tag": "room_tone"
+        },
+        {
+          "at": 2,
+          "gain_db": -30,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Con xa nhà chờ mãi, điện thoại vẫn im lìm."
+    },
+    {
+      "cap_doi_lap": "le: me dan an com - chan",
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (MẸ ANCHOR: người mẹ Việt Nam khoảng 50 tuổi, dáng nhỏ, da sạm nắng, tóc đen búi gọn sau gáy, mặc áo bà ba nâu sờn vai, quần vải đen, đi dép nhựa.) (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) Dinner table in a small Vietnamese home, mother serving rice into her son's bowl and reminding him to eat on time, son rolling his eyes and pushing the bowl away, steam rising from the hot rice, warm evening lamp light, no text, no watermark",
+      "motion": "Camera tracks the mother's hand offering the rice bowl, then cuts to the son's bored face turning away",
+      "phu_de": [
+        "Mẹ dặn ăn cơm",
+        "đúng bữa",
+        "con nghe mà chán"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "bowls_clink"
+        },
+        {
+          "at": 1,
+          "gain_db": -30,
+          "tag": "room_tone"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Mẹ dặn ăn cơm đúng bữa, con nghe mà chán."
+    },
+    {
+      "cap_doi_lap": "chan: nguoi vo gia cu uoc co nguoi dan an",
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. An elderly homeless Vietnamese man sitting alone under a shop awning at night, holding an empty tin bowl, gazing longingly at a family's warm dinner through a nearby window, cold street light, a faint warm glow from the family meal, no text, no watermark",
+      "motion": "Slow push-in on the man's weathered face as he looks at the warm window, then down at his empty bowl",
+      "phu_de": [
+        "Có người ước",
+        "được ai dặn",
+        "ăn một bữa cơm"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -28,
+          "tag": "street_night"
+        },
+        {
+          "at": 2,
+          "gain_db": -30,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người ước, được ai đó dặn ăn một bữa cơm."
+    },
+    {
+      "cap_doi_lap": "le: me hoi bao gio ve - phien",
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (MẸ ANCHOR: người mẹ Việt Nam khoảng 50 tuổi, dáng nhỏ, da sạm nắng, tóc đen búi gọn sau gáy, mặc áo bà ba nâu sờn vai, quần vải đen, đi dép nhựa.) (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) Evening phone call: close-up of the son's impatient face holding a phone, mother in her dim rural kitchen holding an old phone asking again when he will come home, warm lamp light on her hopeful face, no text, no watermark",
+      "motion": "Cut between the son's dismissive expression and the mother's hopeful face; she asks the question gently twice",
+      "phu_de": [
+        "Mẹ hỏi bao giờ",
+        "về",
+        "con đáp qua loa"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "phone_ring"
+        },
+        {
+          "at": 1,
+          "gain_db": -30,
+          "tag": "room_tone"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Mẹ hỏi bao giờ về, con đáp qua loa cho xong."
+    },
+    {
+      "cap_doi_lap": "chan: nguoi lam xa Tet khong ve duoc uoc duoc hoi",
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. A Vietnamese factory worker in a worn uniform sitting alone on a bus station bench on Tet eve, holding a train ticket he cannot use, watching families reunite and hug nearby, red lanterns and Tet decorations glowing, a quiet longing on his face, no text, no watermark",
+      "motion": "Slow crane up as the worker watches the reunions, then holds on his lonely figure on the bench",
+      "phu_de": [
+        "Có người Tết",
+        "không về được",
+        "ước được mẹ hỏi"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "station_murmur"
+        },
+        {
+          "at": 1,
+          "gain_db": -30,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người Tết không về được, ước được mẹ hỏi."
+    },
+    {
+      "cap_doi_lap": "le: me nhac mac am - thua",
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (MẸ ANCHOR: người mẹ Việt Nam khoảng 50 tuổi, dáng nhỏ, da sạm nắng, tóc đen búi gọn sau gáy, mặc áo bà ba nâu sờn vai, quần vải đen, đi dép nhựa.) (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) Cold morning at the front door, mother holding out a warm jacket to her son, son waving it away saying it is unnecessary, thin shirt in the chilly air, soft blue morning light, no text, no watermark",
+      "motion": "Camera follows the mother's outstretched hand with the jacket, then the son brushing past her out the door",
+      "phu_de": [
+        "Mẹ nhắc mặc ấm",
+        "con bảo",
+        "mẹ lo thừa"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "morning_birds"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "door_creak"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Mẹ nhắc mặc ấm, con bảo mẹ lo thừa."
+    },
+    {
+      "cap_doi_lap": "chan: nguoi lang thang dem lanh uoc co nguoi nhac",
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. A thin Vietnamese man wandering alone on a cold Saigon street at night, hugging himself against the chill in a torn shirt, no jacket, shivering under pale streetlights, rain mist in the air, distant warm windows glowing, no text, no watermark",
+      "motion": "Slow tracking shot beside the shivering man; he glances at a warm lit window and keeps walking",
+      "phu_de": [
+        "Có người đêm lạnh",
+        "lang thang",
+        "ước được nhắc"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "cold_wind"
+        },
+        {
+          "at": 1,
+          "gain_db": -30,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người đêm lạnh lang thang, ước ai nhắc mặc ấm."
+    },
+    {
+      "cap_doi_lap": "le: me goi nho 10 cuoc - kho chiu",
+      "clip": "scene_09.mp4",
+      "duration_s": 5.0,
+      "id": 9,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. (CON ANCHOR: cậu con trai 17 tuổi, học sinh áo trắng quần xanh, tóc ngắn, cặp sách đeo một quai.) Close-up of a phone screen showing 10 missed calls from 'Mẹ', the teenage son sighing and muting the phone, annoyed, late-night blue light on his face, no text, no watermark",
+      "motion": "Slow push-in on the missed-call list growing to 10, then the son's thumb muting the phone",
+      "phu_de": [
+        "Mười cuộc gọi nhỡ",
+        "của mẹ",
+        "con thấy khó chịu"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "phone_vibrate"
+        },
+        {
+          "at": 3,
+          "gain_db": -28,
+          "tag": "phone_mute_click"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Mười cuộc gọi nhỡ của mẹ, con thấy khó chịu."
+    },
+    {
+      "cap_doi_lap": "chan: nguoi mat me uoc 1 cuoc goi nho + ket",
+      "clip": "scene_10.mp4",
+      "duration_s": 5.0,
+      "id": 10,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid documentary color. Early morning: a grown Vietnamese man standing alone in a quiet room at dawn, holding a silent old phone with both hands, looking at it with tears and a soft smile, then slowly pressing call on his mother's number; through the window the first warm sunlight breaks over a Vietnamese village lane, hopeful warm color, no text, no watermark",
+      "motion": "Slow push-in on the man's tearful smile as he presses call; camera lifts gently toward the sunrise light",
+      "phu_de": [
+        "Có người mất mẹ",
+        "ước một",
+        "cuộc gọi nhỡ"
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "morning_birds"
+        },
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "soft_piano"
+        }
+      ],
+      "voice": "phonui",
+      "voiceover": "Có người mất mẹ rồi, ước một cuộc gọi nhỡ."
+    }
+  ],
+  "series": "Góc Nhìn Cuộc Sống 3D",
+  "slug": "goc-nhin-cuoc-song-3d",
+  "tieu_de": "Cuộc gọi của mẹ lúc nửa đêm - Người mất mẹ ước một cuộc gọi"
+}
