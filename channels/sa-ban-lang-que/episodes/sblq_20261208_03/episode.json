@@ -1,0 +1,87 @@
+{
+  "buoc": "3/5",
+  "canh": [
+    {
+      "canh": 1,
+      "chuyen_dong": "I2V: dolly-in chậm về phía bàn tay và ngôi nhà, không zoompan",
+      "loi_dan": "Bàn tay chạm nhẹ, làng quê thu nhỏ bừng tỉnh.",
+      "mo_ta": "Bàn tay thật đặt nhẹ ngôi nhà mái ngói tí hon xuống sa bàn làng quê; mặt ao nhỏ gợn sóng, nắng sớm chiếu qua cửa sổ phòng trắng.",
+      "sfx": "assets/sfx/nuoc (tiếng nước khẽ)",
+      "thoi_gian": "0-5s"
+    },
+    {
+      "canh": 2,
+      "chuyen_dong": "I2V: pan ngang chậm theo bàn tay dọc bờ ruộng",
+      "loi_dan": "Từng mầm lúa nhỏ, ký ức quê nhà ùa về.",
+      "mo_ta": "Bàn tay rắc từng mầm lúa tí hon dọc bờ ruộng; bóng người nông dân mini đứng bên luống cấy, gió lay nhẹ.",
+      "sfx": "assets/sfx/gio + assets/sfx/chim (gió nhẹ, chim hót xa)",
+      "thoi_gian": "5-10s"
+    },
+    {
+      "canh": 3,
+      "chuyen_dong": "I2V: dolly-in chậm vào guồng nước",
+      "loi_dan": "",
+      "mo_ta": "Zoom vào bên trong sa bàn: guồng nước tí hon quay đều trong dòng suối, bọt nước lấp lánh dưới nắng.",
+      "sfx": "assets/sfx/nuoc (tiếng suối chảy)",
+      "thoi_gian": "10-15s"
+    },
+    {
+      "canh": 4,
+      "chuyen_dong": "I2V: giữ khung tĩnh, chuyển động thật của nước và trâu",
+      "loi_dan": "Trâu thong dong, cá quẫy nhẹ mặt ao làng.",
+      "mo_ta": "Trâu mini thong dong bên ao làng, mặt nước gợn sóng; người câu cá tí hon buông câu, cá quẫy nhẹ.",
+      "sfx": "assets/sfx/nuoc + assets/sfx/chim",
+      "thoi_gian": "15-20s"
+    },
+    {
+      "canh": 5,
+      "chuyen_dong": "I2V: tilt-up chậm theo làn khói bếp",
+      "loi_dan": "Khói bếp bay lên, chiều quê thơm mùi rơm.",
+      "mo_ta": "Khói bếp mỏng bay lên từ mái tranh tí hon; ánh đèn vàng ấm hắt qua ô cửa sổ nhỏ.",
+      "sfx": "assets/sfx/gio + assets/sfx/chim (gió nhẹ, chim chiều)",
+      "thoi_gian": "20-25s"
+    },
+    {
+      "canh": 6,
+      "chuyen_dong": "I2V: giữ khung, mưa thật rơi trong khung hình",
+      "loi_dan": "",
+      "mo_ta": "Mưa rơi trên sa bàn: hạt mưa tí hon đọng trên lá chuối, ngói ướt bóng loáng, mặt ao lăn tăn.",
+      "sfx": "assets/sfx/mua (tiếng mưa rơi)",
+      "thoi_gian": "25-30s"
+    },
+    {
+      "canh": 7,
+      "chuyen_dong": "I2V: dolly-out chậm mở rộng khung làng sau mưa",
+      "loi_dan": "Mưa tạnh, nắng vàng rơi trên mái ngói xưa.",
+      "mo_ta": "Mưa tạnh, nắng vàng xuyên mây chiếu lên mái ngói xưa; đèn lồng tí hon dọc đường làng bật sáng, phản chiếu trên vũng nước.",
+      "sfx": "assets/sfx/chim + assets/sfx/nuoc (chim hót sau mưa)",
+      "thoi_gian": "30-35s"
+    },
+    {
+      "canh": 8,
+      "chuyen_dong": "I2V: pull-back chậm từ đèn lồng ra toàn sa bàn",
+      "loi_dan": "Làng quê thu nhỏ, giữ lại cả một trời thương.",
+      "mo_ta": "Pull-back toàn cảnh: bàn tay thật chỉnh nhẹ chiếc đèn lồng cuối cùng, cả làng quê thu nhỏ sáng ấm trong phòng trắng.",
+      "sfx": "assets/sfx/gio + assets/sfx/chim (gió nhẹ, chim hót)",
+      "thoi_gian": "35-40s"
+    }
+  ],
+  "ghi_chu_kiem_chung": "Tên file SFX (nuoc/gio/chim/mua) là tên gợi ý theo mô tả assets/sfx/ trong payload, chưa đối chiếu được thư mục assets thật — cần kiểm tra lại trước khi dựng. Ngoại hình nhân vật lấy từ mô tả trong payload vì file character_bible.json không truy cập được từ VPS này.",
+  "kenh": "Sa Bàn Làng Quê",
+  "luat_tuan_thu": [
+    "Hook 0-3s có bàn tay thật tương tác sa bàn",
+    "Khóa ngoại hình thể nữ: áo thun trắng, kính mảnh, tóc buộc nửa, phòng trắng sáng",
+    "Cấm lỗi bàn tay thừa ngón, cấm cổ trang Trung Quốc / chữ rác",
+    "Chỉ dùng chuyển động AI I2V thật + âm thanh ASMR, cấm zoompan giả",
+    "Lời dẫn mỗi cảnh <= 12 chữ; cảnh 3 và 6 ASMR thuần, để trống"
+  ],
+  "ma_bai": "SBLQ-20261208-03",
+  "ngay": "2026-12-08",
+  "nhan_vat": "Nữ, áo thun trắng, kính mảnh, tóc buộc nửa, trong phòng trắng sáng. Chỉ xuất hiện bàn tay thật (cảnh 1-2, 8) theo luật kênh.",
+  "phong_cach": "AI photorealistic, người thật lắp dựng mô hình mini + thế giới thu nhỏ sống, màu vivid_doc, khổ 1080x1920, chuyển động AI I2V thật, âm thanh ASMR, cấm zoompan giả",
+  "slug": "sa-ban-lang-que",
+  "so_canh": 8,
+  "thoi_luong_canh_s": 5,
+  "thoi_luong_tong_s": 40,
+  "tieu_de": "Sa bàn làng quê Việt bừng tỉnh dưới bàn tay"
+}
