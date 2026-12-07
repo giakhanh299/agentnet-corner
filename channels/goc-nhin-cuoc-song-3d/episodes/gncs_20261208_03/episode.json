@@ -1,0 +1,127 @@
+{
+  "buoc": "3/5",
+  "canh": [
+    {
+      "canh": 1,
+      "cap": 1,
+      "chuyen_dong": "I2V: dolly-in chậm về phía cửa sổ và chú chó đang sủa",
+      "loi_dan": "Nửa đêm rồi, chó nhà ai sủa mãi không thôi.",
+      "mo_ta": "Đêm khuya, chó nhà hàng xóm sủa inh ỏi không dứt; người đàn ông trẻ trong nhà trọ bịt tai, cau mày nhìn ra cửa sổ, ánh đèn vàng lờ mờ.",
+      "sfx": "tiếng chó sủa, tiếng quạt đêm",
+      "thoi_gian": "0-5s",
+      "vai": "le"
+    },
+    {
+      "canh": 2,
+      "cap": 1,
+      "chuyen_dong": "I2V: pan ngang chậm từ cửa sổ sang phía em bé và chú chó",
+      "loi_dan": "Nó sủa, để giữ em bé lạc khỏi lao ra đường.",
+      "mo_ta": "Góc máy lật sang phía bên kia hàng rào: chú chó đang sủa để giữ một em bé lạc đứng khóc, không cho em bước ra đường lớn có xe chạy.",
+      "sfx": "tiếng chó sủa dịu lại, tiếng em bé nức nở",
+      "thoi_gian": "5-10s",
+      "vai": "chan"
+    },
+    {
+      "canh": 3,
+      "cap": 2,
+      "chuyen_dong": "I2V: giữ khung ngang dòng xe, cụ già đi chậm ở giữa",
+      "loi_dan": "Đường đông thế này, cụ đi chậm làm tắc cả phố.",
+      "mo_ta": "Giờ tan tầm, cụ già chống gậy sang đường rất chậm giữa dòng xe máy; người đi đường nhăn mặt, bấm còi, lách vội qua.",
+      "sfx": "tiếng còi xe, tiếng xe máy",
+      "thoi_gian": "10-15s",
+      "vai": "le"
+    },
+    {
+      "canh": 4,
+      "cap": 2,
+      "chuyen_dong": "I2V: tilt-down chậm theo tay cụ nhặt chiếc ví",
+      "loi_dan": "Cụ chậm lại, để nhặt ví rơi trả cho người lạ.",
+      "mo_ta": "Góc máy hạ thấp: cụ già khựng lại, cúi nhặt chiếc ví ai đánh rơi giữa đường rồi giơ cao tìm chủ, dòng xe lặng đi một nhịp.",
+      "sfx": "tiếng xe lắng xuống, tiếng bước chân chậm",
+      "thoi_gian": "15-20s",
+      "vai": "chan"
+    },
+    {
+      "canh": 5,
+      "cap": 3,
+      "chuyen_dong": "I2V: dolly-in chậm về phía hai mẹ con giữa sạp hàng",
+      "loi_dan": "Mắng con giữa chợ, ai nghe cũng thấy xót.",
+      "mo_ta": "Trong chợ đông, người mẹ quát lớn đứa con đang nghịch hàng; mọi người xung quanh ngoái nhìn, đứa trẻ cúi gằm mặt, tay nắm chặt vạt áo mẹ.",
+      "sfx": "tiếng chợ ồn, giọng mẹ gay gắt",
+      "thoi_gian": "20-25s",
+      "vai": "le"
+    },
+    {
+      "canh": 6,
+      "cap": 3,
+      "chuyen_dong": "I2V: pan nhanh theo tay mẹ kéo con khỏi kệ đổ",
+      "loi_dan": "Mẹ quát, vì kệ hàng sau lưng con sắp đổ.",
+      "mo_ta": "Góc máy lật ngược: ngay sau lưng đứa trẻ, kệ hàng đang nghiêng đổ; người mẹ vừa kịp kéo con ra, ôm chặt con vào lòng.",
+      "sfx": "tiếng kệ nghiêng, tiếng mẹ thở gấp",
+      "thoi_gian": "25-30s",
+      "vai": "chan"
+    },
+    {
+      "canh": 7,
+      "cap": 4,
+      "chuyen_dong": "I2V: giữ khung sau lưng cô gái, xe giao hàng bấm còi phía sau",
+      "loi_dan": "Đèn đỏ còn dài, còi gì mà còi mãi thế.",
+      "mo_ta": "Đèn đỏ, người giao hàng bấm còi liên tục sau lưng một cô gái đi xe chậm; cô gái giật mình, liếc gương chiếu hậu khó chịu.",
+      "sfx": "tiếng còi dồn dập, tiếng máy xe",
+      "thoi_gian": "30-35s",
+      "vai": "le"
+    },
+    {
+      "canh": 8,
+      "cap": 4,
+      "chuyen_dong": "I2V: dolly-in chậm vào túi thuốc và chiếc đồng hồ",
+      "loi_dan": "Anh vội, vì túi thuốc kia đang chờ một người bệnh.",
+      "mo_ta": "Góc máy lật sang thùng hàng: bên trong là túi thuốc có ghi giờ uống gấp; người giao hàng nhìn đồng hồ, mồ hôi lăn trên trán.",
+      "sfx": "nhạc curiosity dâng nhẹ, tiếng còi lắng xuống",
+      "thoi_gian": "35-40s",
+      "vai": "chan"
+    },
+    {
+      "canh": 9,
+      "cap": 5,
+      "chuyen_dong": "I2V: pan ngang chậm dọc gánh hàng chắn lối đi",
+      "loi_dan": "Vỉa hè đã chật, gánh hàng còn chắn hết lối.",
+      "mo_ta": "Vỉa hè chật, gánh hàng rong của bà cụ chiếm gần hết lối đi; người qua đường phải bước xuống lòng đường, lắc đầu khó chịu.",
+      "sfx": "tiếng phố xá, tiếng bước chân tránh né",
+      "thoi_gian": "40-45s",
+      "vai": "le"
+    },
+    {
+      "canh": 10,
+      "cap": 5,
+      "chuyen_dong": "I2V: pull-back chậm từ bát cháo ra toàn cảnh gánh hàng dưới đèn đường",
+      "loi_dan": "Gánh hàng chắn lối, nhưng đêm nào cũng nuôi một người đói.",
+      "mo_ta": "Đêm xuống, bà cụ múc thêm một bát cháo nóng đưa cho người đàn ông vô gia cư ngồi nép bên gánh; ông cúi đầu cảm ơn, khói cháo bay nhẹ trong đèn đường vàng.",
+      "sfx": "nhạc curiosity ấm lại, tiếng thìa chạm bát",
+      "thoi_gian": "45-50s",
+      "vai": "chan"
+    }
+  ],
+  "ghi_chu_kiem_chung": "File character_bible.json không truy cập được từ VPS này; ngoại hình nhân vật 3D stylized lấy theo mô tả phong cách trong payload, cần Chief đối chiếu với bible thật trước khi dựng. Các tình huống trong kịch bản là câu chuyện hư cấu đời thường, không dựa trên sự kiện hay số liệu thật nào.",
+  "giong": "phonui",
+  "kenh": "Góc Nhìn Cuộc Sống 3D",
+  "kho": "1080x1920",
+  "luat_tuan_thu": [
+    "Đúng cấu trúc bắt buộc 5 cặp đối lập (10 cảnh x 5s = 50s): cảnh lẻ gây cảm giác bực bội/thờ ơ, cảnh chẵn lật ngược góc nhìn",
+    "Mở đầu 0-3s vào thẳng tình huống (chó sủa nửa đêm), không giới thiệu dài",
+    "Lời dẫn mỗi cảnh <= 15 chữ; phụ đề 3-4 chữ/nhịp ở 1/3 dưới khung hình",
+    "100% stylized 3D CGI Việt hóa theo character_bible.json, chuyển động AI I2V thật, cấm zoompan giả",
+    "Không bịa số liệu; không tự đăng bài; mọi bài phải qua chủ page duyệt trên Telegram",
+    "Không vi phạm bản quyền, không câu view bẩn"
+  ],
+  "ma_bai": "GNCS-20261208-03",
+  "mau": "vivid_doc",
+  "ngay": "2026-12-08",
+  "nhac": "curiosity",
+  "phong_cach": "100% stylized 3D CGI Việt hóa (Zack D. Films style), chuyển động AI I2V thật, cấm zoompan giả, phụ đề trắng to đậm 3-4 chữ/nhịp ở 1/3 dưới khung hình, không gắn nhãn AIGC",
+  "slug": "goc-nhin-cuoc-song-3d",
+  "so_canh": 10,
+  "thoi_luong_canh_s": 5,
+  "thoi_luong_tong_s": 50,
+  "tieu_de": "Chê người ta phiền, hóa ra họ đang cứu một ai đó"
+}
