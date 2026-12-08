@@ -1,0 +1,158 @@
+{
+  "am_thanh": {
+    "loi_dan_giong": "phonui",
+    "nhac_nen": "curiosity",
+    "sfx": [
+      "assets/sfx/coi-xe-ket-duong.mp3",
+      "assets/sfx/mua-rao.mp3",
+      "assets/sfx/thong-bao-pin-yeu.mp3",
+      "assets/sfx/dong-ho-tich-tac.mp3"
+    ]
+  },
+  "canh": [
+    {
+      "anh_sang": "nắng sớm gắt, khói xe mờ",
+      "cap": 1,
+      "hinh_anh": "Sáng sớm Sài Gòn, Anh Minh ngồi trên xe máy giữa dòng xe kẹt cứng, mặt nhăn nhó, tay bấm còi liên tục, đồng hồ đeo tay chỉ 7 giờ 55, nắng gắt chiếu qua hàng cây",
+      "loi_dan": "Kẹt xe. Muộn giờ. Bực mình.",
+      "ma_canh": "S01",
+      "sfx": "assets/sfx/coi-xe-ket-duong.mp3",
+      "thoi_luong_s": 5,
+      "tu": 0,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "camera close-up mặt nhăn nhó rồi kéo ra thấy dòng xe dài bất tận, tiếng còi rền vang"
+    },
+    {
+      "anh_sang": "nắng sớm vàng ấm xuyên lá",
+      "cap": 1,
+      "hinh_anh": "Cùng dòng xe kẹt, camera lật góc: Anh Minh ngẩng lên, nắng sớm xuyên qua tán lá chiếu lên mặt, anh hít một hơi sâu rồi mỉm cười nhẹ, vai thả lỏng",
+      "loi_dan": "Nhưng kẹt xe cho ta năm phút thở.",
+      "ma_canh": "S02",
+      "sfx": "assets/sfx/coi-xe-ket-duong.mp3",
+      "thoi_luong_s": 5,
+      "tu": 5,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera xoay chậm từ mặt cau có sang nụ cười, ánh nắng lấp lánh qua lá"
+    },
+    {
+      "anh_sang": "trời âm u, mưa xám trắng",
+      "cap": 2,
+      "hinh_anh": "Mưa rào bất chợt đổ xuống, Anh Minh chạy xe ướt sũng, áo sơ mi trắng dính sát người, tóc bết nước, mặt cau có nhìn bầu trời xám",
+      "loi_dan": "Mưa ập đến. Ướt hết. Phiền thật.",
+      "ma_canh": "S03",
+      "sfx": "assets/sfx/mua-rao.mp3",
+      "thoi_luong_s": 5,
+      "tu": 10,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "mưa xối xả, camera theo giọt mưa chảy trên mặt anh, xe chạy chậm qua vũng nước"
+    },
+    {
+      "anh_sang": "sau mưa sáng dần, cầu vồng nhạt",
+      "cap": 2,
+      "hinh_anh": "Cùng cơn mưa, camera lật góc: mưa tưới mát hàng cây bên đường, đứa trẻ cười đùa dưới mái hiên hứng nước mưa, cầu vồng nhạt hiện ra cuối phố",
+      "loi_dan": "Mưa tưới mát phố, trẻ con cười vang.",
+      "ma_canh": "S04",
+      "sfx": "assets/sfx/mua-rao.mp3",
+      "thoi_luong_s": 5,
+      "tu": 15,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera tilt từ mặt đường ướt lên cầu vồng, trẻ con cười vang"
+    },
+    {
+      "anh_sang": "ánh sáng màn hình vụt tắt, tối lại",
+      "cap": 3,
+      "hinh_anh": "Điện thoại Anh Minh báo pin 1% rồi tắt nguồn giữa lúc đang nhắn tin quan trọng, màn hình tối đen, anh hoảng hốt bấm nút nguồn liên tục",
+      "loi_dan": "Điện thoại tắt. Mất liên lạc. Hoảng thật.",
+      "ma_canh": "S05",
+      "sfx": "assets/sfx/thong-bao-pin-yeu.mp3",
+      "thoi_luong_s": 5,
+      "tu": 20,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "close-up màn hình pin đỏ 1% rồi tắt, tay anh run run bấm nút nguồn"
+    },
+    {
+      "anh_sang": "hoàng hôn tím cam ấm áp",
+      "cap": 3,
+      "hinh_anh": "Cùng khoảnh khắc mất điện thoại, camera lật góc: Anh Minh ngẩng đầu lên, hoàng hôn tím cam trải dài trên sông, người bên cạnh mỉm cười nhìn anh",
+      "loi_dan": "Ngẩng lên, hoàng hôn đẹp hơn màn hình.",
+      "ma_canh": "S06",
+      "sfx": "assets/sfx/thong-bao-pin-yeu.mp3",
+      "thoi_luong_s": 5,
+      "tu": 25,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera kéo từ tay cầm điện thoại tắt lên bầu trời hoàng hôn rộng lớn"
+    },
+    {
+      "anh_sang": "ánh đèn văn phòng lạnh, bóng đổ dài",
+      "cap": 4,
+      "hinh_anh": "Văn phòng, sếp chỉ tay mắng Anh Minh trước mặt đồng nghiệp, anh cúi đầu, mặt đỏ bừng, tay siết chặt tập tài liệu, không khí nặng nề",
+      "loi_dan": "Bị mắng trước mọi người. Xấu hổ quá.",
+      "ma_canh": "S07",
+      "sfx": "assets/sfx/dong-ho-tich-tac.mp3",
+      "thoi_luong_s": 5,
+      "tu": 30,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "camera close-up bàn tay siết tài liệu, đồng nghiệp ngoái nhìn, anh cúi đầu"
+    },
+    {
+      "anh_sang": "đèn bàn vàng ấm, đêm yên tĩnh",
+      "cap": 4,
+      "hinh_anh": "Tối cùng ngày, Anh Minh ngồi bên đèn bàn luyện lại kỹ năng, sách vở mở ra, nét mặt tập trung rồi mỉm cười tự tin khi làm đúng một bài khó",
+      "loi_dan": "Người ta mắng vì tin bạn làm được.",
+      "ma_canh": "S08",
+      "sfx": "assets/sfx/dong-ho-tich-tac.mp3",
+      "thoi_luong_s": 5,
+      "tu": 35,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera dolly chậm vào đèn bàn và nụ cười tự tin, trang sách lật nhẹ"
+    },
+    {
+      "anh_sang": "đêm xanh nhạt, ánh trăng lạnh",
+      "cap": 5,
+      "hinh_anh": "Hai giờ sáng, Anh Minh trằn trọc trên giường, mắt thâm quầng, đồng hồ treo tường tích tắc, chăn xô lệch, ánh sáng xanh nhạt từ cửa sổ",
+      "loi_dan": "Hai giờ sáng. Trằn trọc. Mệt mỏi quá.",
+      "ma_canh": "S09",
+      "sfx": "assets/sfx/dong-ho-tich-tac.mp3",
+      "thoi_luong_s": 5,
+      "tu": 40,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "camera quay chậm quanh giường, kim đồng hồ tích tắc, anh trở mình"
+    },
+    {
+      "anh_sang": "bình minh vàng hồng dâng lên",
+      "cap": 5,
+      "hinh_anh": "Cùng đêm mất ngủ, Anh Minh ngồi dậy viết nhật ký biết ơn bên cửa sổ, bình minh dần lên ngoài kia, anh mỉm cười nhìn trang giấy rồi nhìn ra thành phố thức giấc",
+      "loi_dan": "Đêm yên tĩnh dạy ta biết ơn ngày mới.",
+      "ma_canh": "S10",
+      "sfx": "assets/sfx/dong-ho-tich-tac.mp3",
+      "thoi_luong_s": 5,
+      "tu": 45,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera pull-back chậm từ trang nhật ký ra khung cửa sổ bình minh, nụ cười khép lại tập phim"
+    }
+  ],
+  "dinh_dang": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập × 2 cảnh (cảnh lẻ: điều ta phiền 5s → cảnh chẵn: góc nhìn khác ước mơ 5s)",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm 3-4 chữ/nhịp ở 1/3 dưới khung hình",
+    "so_canh": 10
+  },
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "kenh": "Góc Nhìn Cuộc Sống 3D",
+  "negative_prompt": "no text, no watermark, no extra fingers, no deformed hands, no realistic photo, no fake zoompan, no Chinese costume",
+  "nhan_vat_khoa": "Anh Minh, nam thanh niên Việt 28 tuổi, tóc đen ngắn, áo sơ mi trắng, quần tây xanh đậm, phong cách stylized 3D CGI, da vàng nhạt, mắt to biểu cảm (khóa xuyên suốt 10 cảnh; chi tiết đối chiếu character_bible.json trước khi sản xuất)",
+  "ten_tap": "Những điều tưởng phiền, hóa ra là quà",
+  "tom_tat": "5 cặp đối lập: kẹt xe → 5 phút thở; mưa ướt → mưa tưới mát phố; hết pin → hoàng hôn đẹp hơn màn hình; bị mắng → người ta mắng vì tin bạn làm được; mất ngủ → đêm yên dạy biết ơn. Mỗi cảnh lẻ gây bực bội, cảnh chẵn lật góc nhìn."
+}
