@@ -1,0 +1,83 @@
+{
+  "canh": [
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Phong trang sang, the nu ao thun trang, kinh manh, toc buoc nua, cui nhe tren sa ban lang que Viet. Ban tay that 5 ngon dat khe mot chau hoa van tho mini vang ruc xuong san gach nho truoc hien nha tranh, canh hoa rung nhe.",
+      "loi_dan": "Cham nhe thoi, Tet da ve toi lang.",
+      "ma_canh": "C01",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Ban tay that treo tung chiec den long giay mini do doc theo con ngo thu nho cua sa ban; anh den am lan dan tren mai tranh va tuong dat, khong loi dan, chi tieng de dem.",
+      "loi_dan": "",
+      "ma_canh": "C02",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom vao ben trong sa ban: ba cu mini ngoi goi banh chung tren chieu tre, la dong xanh xep ngay ngan; noi banh ben bep cui boc khoi mong, hoi nuoc lanhtam.",
+      "loi_dan": "Banh chung xanh, tay ba goi ca mot nam.",
+      "ma_canh": "C03",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Hai be mini mac ao dai do, vang khieng canh dao hong di doc ngo lang thu nho; hoa dao rung nhe theo buoc chan, nang chieu xien qua tan cay.",
+      "loi_dan": "Dao no dau ngo, tre con cuoi vang.",
+      "ma_canh": "C04",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Sạp hang Tet mini ben goc sa ban: ba hang xep mut gung, hat dua, cam quyt vao me; khoi huong tram mong bay len, den long phan chieu len mat hang.",
+      "loi_dan": "Cho chieu ti hon, mui mut gung bay xa.",
+      "ma_canh": "C05",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Hoang hon tren dong song thu nho: thuyen nan mini cho den long troi nhe theo dong nuoc, song lanhtam phan chieu anh den; khong loi dan, chi tieng nuoc.",
+      "loi_dan": "",
+      "ma_canh": "C06",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Toan canh sa ban len den: hang tram den long mini sang dan khap lang, khoi bep chieu bay len tu mai tranh, bong nguoi mini in tren cua so vang am.",
+      "loi_dan": "Den long sang len, lang thu nho am dan.",
+      "ma_canh": "C07",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Keo xa ve phong trang sang: ban tay that dat nhe day phao giay mini cuoi cung len mai hien sa ban roi dung lai ngam, anh den long am hien len guong mat the nu mim cuoi.",
+      "loi_dan": "Tet nay, que o ngay trong tay minh.",
+      "ma_canh": "C08",
+      "thoi_luong_s": 5
+    }
+  ],
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "so_shot": 8
+  },
+  "kenh": "Sa Ban Lang Que",
+  "ma_bai": "SBLQ-20261210-01",
+  "ngay": "2026-12-10",
+  "slug": "sa-ban-lang-que",
+  "tieu_de": "Tet ve lang thu nho - ban tay thap den, ca lang ron rang"
+}
