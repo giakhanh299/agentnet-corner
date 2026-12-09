@@ -1,0 +1,145 @@
+{
+  "am_thanh": {
+    "loi_dan_giong": "phonui",
+    "nhac_nen": "curiosity",
+    "sfx": [
+      "assets/sfx/chuong-bao-thuc.mp3",
+      "assets/sfx/com-trua-van-phong.mp3",
+      "assets/sfx/dien-thoai-reo.mp3",
+      "assets/sfx/tieng-con-cuoi.mp3",
+      "assets/sfx/dong-ho-tich-tac.mp3"
+    ]
+  },
+  "canh": [
+    {
+      "anh_sang": "sáng sớm xanh xám, đèn ngủ vàng mờ",
+      "cap": 1,
+      "hinh_anh": "5 giờ 50 sáng, phòng ngủ tối mờ, Anh Minh giật mình vì chuông báo thức reo inh ỏi, tay quờ quạng tắt chuông, mắt nhắm nghiền, tóc rối, chăn trượt xuống sàn",
+      "loi_dan": "Báo thức. Lại một ngày vội.",
+      "ma_canh": "S01",
+      "sfx": "assets/sfx/chuong-bao-thuc.mp3",
+      "thoi_luong_s": 5,
+      "tu": 0,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "camera close-up chuông báo thức rung bần bật rồi kéo ra thấy anh Minh vùi mặt vào gối"
+    },
+    {
+      "anh_sang": "bếp sáng ấm, hơi nước bốc lên từ nồi cơm",
+      "cap": 1,
+      "hinh_anh": "Cùng buổi sáng, camera lật góc xuống bếp: mẹ anh Minh đã dậy từ 5 giờ, lặng lẽ xếp cơm vào hộp, đặt thêm quả trứng luộc và tờ giấy nhỏ viết 'Ăn nóng nhé con'",
+      "loi_dan": "Nhưng có người dậy sớm hơn ta.",
+      "ma_canh": "S02",
+      "sfx": "assets/sfx/chuong-bao-thuc.mp3",
+      "thoi_luong_s": 5,
+      "tu": 5,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera xoay chậm từ bàn tay nhăn nheo xếp cơm sang nụ cười hiền của mẹ"
+    },
+    {
+      "anh_sang": "ánh đèn văn phòng trắng lạnh",
+      "cap": 2,
+      "hinh_anh": "Trưa văn phòng, Anh Minh ngồi một mình trước máy tính, mở hộp cơm đã nguội, gắp từng miếng chậm chạp, xung quanh đồng nghiệp đã ra ngoài ăn hết, màn hình vẫn sáng email chưa trả lời",
+      "loi_dan": "Cơm nguội. Ăn một mình. Chán.",
+      "ma_canh": "S03",
+      "sfx": "assets/sfx/com-trua-van-phong.mp3",
+      "thoi_luong_s": 5,
+      "tu": 10,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "camera quay chậm quanh bàn làm việc bừa bộn, hộp cơm bốc hơi yếu ớt"
+    },
+    {
+      "anh_sang": "nắng trưa vàng ấm tràn qua cửa sổ",
+      "cap": 2,
+      "hinh_anh": "Cùng bữa trưa, camera lật góc: chị đồng nghiệp quay lại, đặt lên bàn anh một hộp cá kho mẹ chị gửi từ quê, cười bảo 'Ăn chung cho vui, cơm nguội ăn một mình buồn lắm'",
+      "loi_dan": "Nhưng cơm nguội cũng ấm khi có người.",
+      "ma_canh": "S04",
+      "sfx": "assets/sfx/com-trua-van-phong.mp3",
+      "thoi_luong_s": 5,
+      "tu": 15,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera từ hộp cá kho bốc khói nghi ngút kéo lên nụ cười của hai người"
+    },
+    {
+      "anh_sang": "văn phòng chiều xám, ánh sáng từ màn hình hắt lên mặt",
+      "cap": 3,
+      "hinh_anh": "Chiều, điện thoại reo, Anh Minh nghe máy, khách hàng lớn tiếng trách móc vì đơn hàng chậm, mặt anh cứng lại, tay siết chặt bút, đồng nghiệp xung quanh im lặng nhìn sang",
+      "loi_dan": "Bị mắng. Oan ức. Muốn cúp máy.",
+      "ma_canh": "S05",
+      "sfx": "assets/sfx/dien-thoai-reo.mp3",
+      "thoi_luong_s": 5,
+      "tu": 20,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "camera close-up tay siết bút run nhẹ rồi lia sang gương mặt căng thẳng của anh"
+    },
+    {
+      "anh_sang": "ánh chiều ấm dần, dịu lại trên gương mặt anh",
+      "cap": 3,
+      "hinh_anh": "Cùng cuộc gọi, camera lật góc vào giọng nói bên kia: người khách thở gấp, giọng run run kể mẹ già đang nằm viện nên mới nóng ruột, Anh Minh khựng lại, ánh mắt dịu xuống, gật đầu lắng nghe",
+      "loi_dan": "Nhưng sau cơn giận là một người đang lo.",
+      "ma_canh": "S06",
+      "sfx": "assets/sfx/dien-thoai-reo.mp3",
+      "thoi_luong_s": 5,
+      "tu": 25,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera xoay chậm từ tai nghe sang ánh mắt anh Minh chuyển từ căng thẳng sang thấu hiểu"
+    },
+    {
+      "anh_sang": "đèn nhà vàng mờ, ngoài cửa trời tối hẳn",
+      "cap": 4,
+      "hinh_anh": "Tối về nhà, Anh Minh vừa mở cửa đã nghe tiếng con khóc đòi chơi, đồ chơi vương khắp sàn, anh thở dài, cởi giày, vai trĩu xuống sau một ngày dài mệt mỏi",
+      "loi_dan": "Về nhà. Mệt. Con lại khóc.",
+      "ma_canh": "S07",
+      "sfx": "assets/sfx/tieng-con-cuoi.mp3",
+      "thoi_luong_s": 5,
+      "tu": 30,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "camera theo bước chân nặng nề của anh qua đống đồ chơi vương vãi trên sàn"
+    },
+    {
+      "anh_sang": "đèn nhà vàng ấm, rực rỡ trên nụ cười của con",
+      "cap": 4,
+      "hinh_anh": "Cùng khoảnh khắc, camera lật góc: đứa con chạy ào tới ôm chầm lấy cổ ba, cười toe toét khoe bức tranh vẽ cả nhà, Anh Minh bật cười, bế con lên, mệt mỏi tan biến",
+      "loi_dan": "Nhưng cái ôm này xóa hết mệt.",
+      "ma_canh": "S08",
+      "sfx": "assets/sfx/tieng-con-cuoi.mp3",
+      "thoi_luong_s": 5,
+      "tu": 35,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera xoay từ bức tranh sáp màu nguệch ngoạc lên hai cha con cười vang"
+    },
+    {
+      "anh_sang": "đêm xanh thẫm, ánh trăng nhạt qua rèm cửa",
+      "cap": 5,
+      "hinh_anh": "Đêm khuya, Anh Minh nằm trằn trọc không ngủ được, mắt mở nhìn trần nhà, đồng hồ tích tắc từng giây, trong đầu vẫn quay cuồng chuyện ngày mai chưa xong",
+      "loi_dan": "Mất ngủ. Ngày mai lại lo.",
+      "ma_canh": "S09",
+      "sfx": "assets/sfx/dong-ho-tich-tac.mp3",
+      "thoi_luong_s": 5,
+      "tu": 40,
+      "vai_tro": "canh le - cam giac buc boi",
+      "van_dong": "camera chậm rãi lia từ đồng hồ tích tắc sang đôi mắt mở thao láo trong bóng tối"
+    },
+    {
+      "anh_sang": "ánh đèn thành phố vàng ấm, dịu dàng trong đêm",
+      "cap": 5,
+      "hinh_anh": "Cùng đêm đó, camera lật góc ra cửa sổ: thành phố lặng yên dưới ánh đèn vàng, vợ con ngủ say bên cạnh, Anh Minh mỉm cười, nhắm mắt lại, biết ơn một ngày bình thường đã trôi qua",
+      "loi_dan": "Nhưng bình thường cũng là hạnh phúc.",
+      "ma_canh": "S10",
+      "sfx": "assets/sfx/dong-ho-tich-tac.mp3",
+      "thoi_luong_s": 5,
+      "tu": 45,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera kéo chậm từ khung cửa sổ đầy đèn thành phố về gương mặt anh đang mỉm cười nhắm mắt"
+    }
+  ],
+  "dinh_dang": {
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "so_canh": 10,
+    "so_cap": 5
+  },
+  "tieu_de": "Một ngày bình thường, năm lần đổi góc nhìn"
+}
