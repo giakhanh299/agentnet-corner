@@ -1,0 +1,250 @@
+{
+  "boi_canh": "Ngõ nhỏ buổi sáng — gánh hàng rong của bà Tư đi qua, tiếng rao vang lên",
+  "buoc": "3/5",
+  "caption": "Tiếng rao ngoài ngõ — nghe thì ồn, mà vắng một hôm mới thấy thiếu. 🤍 #GocNhinCuocSong #BaiHocCuocSong #HoatHinh3D #NhanVan #reels",
+  "character_bible": "CHƯA CÓ FILE character_bible.json kèm payload và không tìm thấy cục bộ — tổ sản xuất đối chiếu bible thật trước khi đưa animator. Neo tạm theo payload kênh: 100% stylized 3D CGI Việt hóa (Zack D. Films style). Bà Tư: gánh hàng rong ngoài 60 tuổi, tóc bạc búi gọn, áo bà ba nâu, nón lá, xe đẩy bánh bao và trái cây. Minh: thanh niên văn phòng ngoài 20 tuổi, đeo kính, áo sơ mi trắng. Giữ nguyên ngoại hình, trang phục, màu da, tỉ lệ nhân vật suốt 10 cảnh; I2V thật, không zoompan giả.",
+  "episode": 1,
+  "format": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập × 2 cảnh (cảnh lẻ: điều ta chê phiền 5s -> cảnh chẵn: góc nhìn người khác ước mơ 5s)",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "ky_thuat_san_xuat": "Vẽ ảnh 3D stylized trước (artist) + chuyển động camera & biểu cảm 3D mượt (animator I2V)",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm 3-4 từ/nhịp ở 1/3 dưới khung hình, khóa phụ đề trước animator, không cắt giữa câu",
+    "so_scene": 10,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json theo nhiệm vụ được giao — video/ảnh do xưởng sản xuất thực hiện, không tự đăng bài; chờ chủ page duyệt trên Telegram. Tên file SFX là tag theo assets/sfx/ của xưởng; tổ sản xuất xác nhận tên file thực tế khi dựng. Chia animator tối đa 6 clip/lượt chat: lô A cảnh 1-6, lô B cảnh 7-10. Payload ghi tam_dung_tao_video_muse=false, nhưng nhiệm vụ giao chỉ viết episode.json nên bản nộp này không kèm ảnh/video.",
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "lich_dang_goi_y": "18:30",
+  "ma_bai": "GNCS-20261211-MY-RAO-HANG-RONG",
+  "ngay": "2026-12-11",
+  "nhan_vien": "Mỹ",
+  "nhom": "duong_pho",
+  "qc_luat_kenh": {
+    "cam_co_trang_trung_quoc_chu_rac": true,
+    "cam_zoompan_gia": true,
+    "chi_i2v_that": true,
+    "hook_0_3s_vao_thang_tinh_huong": true,
+    "khoa_ngoai_hinh_nhan_vat_theo_bible": true,
+    "moi_cap_doi_lap_co_twist_o_canh_cuoi": true,
+    "negative_prompt_o_root": true,
+    "phu_de_toi_da_15_chu_voiceover_moi_canh": true
+  },
+  "scenes": [
+    {
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "hook": true,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: early morning, young office worker Minh in white shirt and glasses at a small window desk, frowning and covering one ear as a street vendor's call echoes from the alley below, laptop open, warm dawn light, no text, no watermark",
+      "motion": "Camera pushes toward Minh's annoyed face as he closes the window; the vendor's cart wheels roll past below",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "tieng_rao_xa"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "cua_so_dong"
+        }
+      ],
+      "voiceover": "Sáng nào cũng rao, ồn ào không làm việc được."
+    },
+    {
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: same morning, elderly vendor Ba Tu in brown ba ba and conical hat pushing her steamed-bun cart down a narrow alley at dawn, calling out warmly, steam rising from the buns, hopeful smile, no text, no watermark",
+      "motion": "Ba Tu pushes her cart forward slowly; steam curls up from the buns as she calls out",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "tieng_rao_gan"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "banh_xe_day"
+        }
+      ],
+      "voiceover": "Bà Tư dậy từ bốn giờ, chỉ mong bán hết gánh hàng."
+    },
+    {
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: mid-morning alley, a resident waves Ba Tu away impatiently from a doorway, hand raised, shaking head, Ba Tu pausing with her cart, gentle embarrassed smile, no text, no watermark",
+      "motion": "The resident waves dismissively; Ba Tu nods politely and slowly moves her cart on",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "tieng_xua_tay"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "buoc_chan_roi_di"
+        }
+      ],
+      "voiceover": "Rao suốt ngày, ai cũng chê ồn, chẳng ai mua."
+    },
+    {
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: same alley, close on Ba Tu's weathered hands carefully counting small worn banknotes into a cloth pouch, a school notebook with a child's drawing tucked beside the buns, soft warm light, no text, no watermark",
+      "motion": "Ba Tu counts the small bills one by one; her fingers pause lovingly on the child's drawing",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "tien_giay"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "nhac_curiosity_nhe"
+        }
+      ],
+      "voiceover": "Mỗi đồng lẻ bà đếm, là tiền sách vở cho cháu."
+    },
+    {
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: noon alley, a hurried man in a hurry waves Ba Tu off without looking, saying no, Ba Tu stands still holding a warm steamed bun out, disappointed but kind, no text, no watermark",
+      "motion": "The man strides past without stopping; Ba Tu slowly lowers the bun she was offering",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "buoc_chan_voi"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "tho_dai_nhe"
+        }
+      ],
+      "voiceover": "Không mua đâu, đi đi — người ta xua bà như xua phiền."
+    },
+    {
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: same noon alley, Ba Tu kneels to hand a warm steamed bun to a small hungry schoolboy with a worn backpack, the boy's eyes lighting up, she pats his head gently, no text, no watermark",
+      "motion": "Ba Tu bends down and offers the bun; the boy takes it with both hands and smiles",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "giay_banh_bao"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "cuoi_tre_con"
+        }
+      ],
+      "voiceover": "Bà vẫn nhớ từng đứa trẻ đói, cho bánh chẳng lấy tiền."
+    },
+    {
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: sudden afternoon rain in the narrow alley, people rushing indoors under awnings, annoyed glances at Ba Tu's cart blocking the way, rain splashing on the pavement, grey-blue light, no text, no watermark",
+      "motion": "Rain pours down; people hurry past the cart, one man gestures impatiently at the blocked path",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -18,
+          "tag": "mua_roi"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "buoc_chan_voi_va"
+        }
+      ],
+      "voiceover": "Mưa rồi mà xe còn chắn ngõ, ai cũng khó chịu."
+    },
+    {
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: same rainy alley, Ba Tu shelters under a small awning, carefully covering her buns with a plastic sheet, rain dripping from her conical hat, she smiles faintly and waits patiently, no text, no watermark",
+      "motion": "Ba Tu tucks the plastic sheet around the buns; rain drips from her hat as she waits calmly",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "mua_roi_nhe"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "ao_mua_ni_long"
+        }
+      ],
+      "voiceover": "Bà che bánh kỹ hơn che mình, đợi mưa tạnh lại rao."
+    },
+    {
+      "clip": "scene_09.mp4",
+      "duration_s": 5.0,
+      "id": 9,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: next morning, Minh at his window desk looking out at the silent empty alley, no cart, no call, his face uneasy, coffee going cold, quiet dawn light, no text, no watermark",
+      "motion": "Camera drifts from Minh's uneasy face to the empty alley below; silence hangs in the frame",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "im_lang_buoi_sang"
+        },
+        {
+          "at": 2,
+          "gain_db": -28,
+          "tag": "nhac_curiosity_nhe"
+        }
+      ],
+      "voiceover": "Một sáng không tiếng rao, ngõ bỗng lặng đến lạ."
+    },
+    {
+      "clip": "scene_10.mp4",
+      "duration_s": 5.0,
+      "id": 10,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese street animation, Zack D. Films style, vivid documentary color: same morning, Minh walks down to Ba Tu's small house carrying a bag of fruit, she opens the door smiling weakly with a bandaged hand, he bows and offers the fruit, warm light returning, no text, no watermark",
+      "motion": "Minh holds out the fruit bag; Ba Tu's tired face breaks into a warm smile as she accepts it",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "go_cua"
+        },
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "nhac_curiosity_nhe"
+        }
+      ],
+      "voiceover": "Hôm nay đến lượt Minh gõ cửa, mang quà cho bà."
+    }
+  ],
+  "slug": "goc-nhin-cuoc-song-3d",
+  "tieu_de": "Tiếng Rao Hàng Rong — Nghe Thì Ồn, Vắng Một Hôm Mới Thấy Thiếu",
+  "twist": "Cặp 5: một sáng tiếng rao biến mất, Minh mới nhận ra tiếng ồn ấy là dấu hiệu ngõ còn sống — và chính anh là người gõ cửa hỏi thăm bà."
+}
