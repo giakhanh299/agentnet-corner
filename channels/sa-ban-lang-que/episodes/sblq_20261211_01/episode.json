@@ -1,0 +1,83 @@
+{
+  "canh": [
+    {
+      "am_thanh": "assets/sfx/mua.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Phong trang sang, the nu ao thun trang, kinh manh, toc buoc nua, cui nhe tren sa ban lang que Viet. Ban tay that 5 ngon dua tau la chuoi xuong che mua cho ba gia mini dang tuoi cay, hat mua roi lanh canh tren la.",
+      "loi_dan": "Mưa về bất chợt, tay che cho bà.",
+      "ma_canh": "C01",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/mua.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Ban tay that nghien nhe tau la chuoi, giot mua lan tron roi xuong mat sa ban; ba gia mini mim cuoi duoi mai la, khong loi dan, chi tieng mua ASMR.",
+      "loi_dan": "",
+      "ma_canh": "C02",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom vao ben trong sa ban: ba cu mini tuoi vuon rau sau con mua, giot nuoc tu me la roi lanh canh xuong chum sanh nho, mat nuoc lan tam.",
+      "loi_dan": "Giọt mưa rơi, vườn rau thêm xanh.",
+      "ma_canh": "C03",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Mưa tạnh, hai be mini chay ra bo suoi, tha tung chiec thuyen giay xuong dong nuoc trong; thuyen troi nhe giua la chuoi rung, anh nang lo dan sau may.",
+      "loi_dan": "Mưa tạnh rồi, thuyền giấy ra khơi.",
+      "ma_canh": "C04",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bac nong mini dan con trau xuong ruong nuoc sau mua; trau ngam dau uong nuoc, goc nuoc lan ra, lua non xanh rung nhe trong gio.",
+      "loi_dan": "Trâu xuống đồng, nước trong veo.",
+      "ma_canh": "C05",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Nang vang chieu xien qua tan cay sau con mua: mai tranh uot long lanh, khoi bep chieu bay nhe tren mai nha, chim ve dau canh cay da, khong loi dan, chi tieng gio la.",
+      "loi_dan": "",
+      "ma_canh": "C06",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Dan lang mini quay quan duoi goc da lang: ba cu rot tra nong, tre con ngoi nghe chuyen, den dau sang am, khoi tra mong bay len trong chieu ta.",
+      "loi_dan": "Sau cơn mưa, làng ấm lại rồi.",
+      "ma_canh": "C07",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Keo xa ve phong trang sang: ban tay that nhe nang tau la chuoi len, dat mot mam lua xanh ben hien nha ba roi dung lai ngam, anh chieu ta am hien len guong mat the nu mim cuoi.",
+      "loi_dan": "Cơn mưa qua, làng lại xanh tươi.",
+      "ma_canh": "C08",
+      "thoi_luong_s": 5
+    }
+  ],
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "so_shot": 8
+  },
+  "kenh": "Sa Ban Lang Que",
+  "ma_bai": "SBLQ-20261211-01",
+  "ngay": "2026-12-11",
+  "slug": "sa-ban-lang-que",
+  "tieu_de": "Mưa về làng thu nhỏ - bàn tay che lá, bà cười"
+}
