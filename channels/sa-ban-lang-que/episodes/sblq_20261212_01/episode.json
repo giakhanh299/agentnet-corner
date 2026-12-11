@@ -1,0 +1,85 @@
+{
+  "canh": [
+    {
+      "am_thanh": "assets/sfx/mua.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Phòng trắng sáng, thợ nữ áo thun trắng kính mảnh tóc buộc nửa cúi nhẹ trên sa bàn làng quê Việt. Bàn tay người thật đủ 5 ngón đặt khẽ một mái hiên lá cọ mini lên quán nước đầu làng thu nhỏ; giọt mưa đầu tiên rơi xuống sân gạch, người mini vội chạy trú.",
+      "loi_dan": "Mưa tới rồi, trú tạm hiên này nhé.",
+      "ma_canh": "C01",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/mua.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bàn tay người thật mở một chiếc ô lá sen mini che trên con ngõ thu nhỏ của sa bàn; mưa rào xiên qua mái tranh, vũng nước nhỏ gợn sóng dưới ô, hai bé mini nép sát nhau cười.",
+      "loi_dan": "",
+      "ma_canh": "C02",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/mua.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom vào trong sa bàn: quán nước mini dưới hiên lá, bà cụ rót trà nóng cho khách trú mưa, hơi trà bốc lên hòa với màn mưa mỏng ngoài hiên.",
+      "loi_dan": "Trà nóng đây, mưa tạnh rồi hãy về.",
+      "ma_canh": "C03",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bên trong sa bàn: đàn vịt mini lạch bạch chạy theo rãnh nước mưa dọc bờ ruộng thu nhỏ, lá lúa xanh rung trong gió, bọt nước trắng xóa.",
+      "loi_dan": "Vịt con thích mưa hơn cả nắng.",
+      "ma_canh": "C04",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Cầu tre mini bắc qua kênh thu nhỏ trong sa bàn: ông lão áo nâu dắt xe đạp chở rổ rau qua cầu, mưa rơi lộp bộp trên vành nón lá, nước kênh dâng nhẹ.",
+      "loi_dan": "",
+      "ma_canh": "C05",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Mưa ngớt dần trong sa bàn: trẻ mini thả thuyền giấy trôi theo dòng nước mưa dọc ngõ làng thu nhỏ, nắng hé qua tán cau, giọt nước long lanh trên lá.",
+      "loi_dan": "Thuyền giấy ơi, trôi về cuối ngõ nhé.",
+      "ma_canh": "C06",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Sau mưa, làng thu nhỏ bừng sáng: cầu vồng mỏng vắt qua mái tranh, khói bếp chiều bay lên, người mini ra sân quét nước, chim sẻ đậu trên dây phơi.",
+      "loi_dan": "Mưa qua rồi, làng lại thơm mùi đất.",
+      "ma_canh": "C07",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Kéo xa về phòng trắng sáng: bàn tay người thật gấp nhẹ chiếc ô lá sen mini, đặt cạnh sa bàn rồi dừng lại ngắm; thợ nữ mỉm cười, ánh sáng ấm phản chiếu trên vũng nước thu nhỏ cuối ngõ.",
+      "loi_dan": "Một cơn mưa nhỏ, cả làng bình yên.",
+      "ma_canh": "C08",
+      "thoi_luong_s": 5
+    }
+  ],
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "không đốt phụ đề dày; tối đa 1 câu thoại nữ nhẹ thư giãn ở giữa clip",
+    "so_shot": 8
+  },
+  "kenh": "Sa Bàn Làng Quê",
+  "ma_bai": "SBLQ-20261212-01",
+  "ngay": "2026-12-12",
+  "nhan_vat_khoa": "Thợ nữ áo thun trắng, kính mảnh, tóc buộc nửa, phòng trắng sáng; bàn tay người thật đủ 5 ngón, không thừa ngón; không cổ trang Trung Quốc, không chữ rác.",
+  "slug": "sa-ban-lang-que",
+  "tieu_de": "Mưa rào qua làng thu nhỏ — bàn tay mở ô lá, cả xóm trú mưa"
+}
