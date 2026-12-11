@@ -1,0 +1,244 @@
+{
+  "am_thanh": {
+    "loi_dan_giong": "phonui",
+    "nhac_nen": "curiosity",
+    "sfx_mo_ta": [
+      "tiếng phố sáng, xe máy lướt qua",
+      "tiếng cười nhẹ, giấy gói xôi sột soạt",
+      "tiếng nồi cơm sôi nhẹ",
+      "tiếng cười qua điện thoại, bát đũa khẽ chạm",
+      "nhạc quán xa, tiếng ly đá khẽ",
+      "tiếng lật sách, trà rót nhẹ",
+      "tiếng cười ngắn trong lớp",
+      "tiếng vỗ tay khích lệ",
+      "tiếng nước nhỏ giọt, im lặng",
+      "tiếng chim sáng, cửa mở nhẹ"
+    ]
+  },
+  "canh": [
+    {
+      "anh_sang": "nắng sớm gắt, bóng đổ dài",
+      "cap": 1,
+      "hinh_anh": "Bến xe buýt Việt Nam buổi sáng, Anh Minh ôm cặp đứng cuối hàng dài, liên tục nhìn đồng hồ, xe buýt chưa tới, nắng chiếu xiên qua mái che",
+      "loi_dan": "Xe buýt trễ. Đứng chờ. Sốt ruột.",
+      "ma_canh": "S01",
+      "phu_de_nhip": [
+        "Xe buýt trễ",
+        "Đứng chờ Sốt",
+        "ruột"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Bến xe buýt Việt Nam buổi sáng, Anh Minh ôm cặp đứng cuối hàng dài, liên tục nhìn đồng hồ, xe buýt chưa tới, nắng chiếu xiên qua mái che, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V close-up gương mặt sốt ruột, chân nhịp nhịp, rồi kéo ra hàng người chờ dài, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng phố sáng, xe máy lướt qua",
+      "thoi_luong_s": 5,
+      "tu": 0,
+      "vai_tro": "canh le - buc boi",
+      "van_dong": "camera I2V close-up gương mặt sốt ruột, chân nhịp nhịp, rồi kéo ra hàng người chờ dài"
+    },
+    {
+      "anh_sang": "nắng sớm vàng ấm",
+      "cap": 1,
+      "hinh_anh": "Cùng bến xe, camera lật góc: bà cụ bán xôi cười trao gói xôi cho cậu bé, Anh Minh hạ tay khỏi đồng hồ, mỉm cười lắng nghe",
+      "loi_dan": "Chờ xe, nghe được chuyện của phố.",
+      "ma_canh": "S02",
+      "phu_de_nhip": [
+        "Chờ xe nghe",
+        "được chuyện của",
+        "phố"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Cùng bến xe, camera lật góc: bà cụ bán xôi cười trao gói xôi cho cậu bé, Anh Minh hạ tay khỏi đồng hồ, mỉm cười lắng nghe, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V xoay chậm từ đồng hồ sang nụ cười của bà cụ và cậu bé, hơi xôi bốc nhẹ, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng cười nhẹ, giấy gói xôi sột soạt",
+      "thoi_luong_s": 5,
+      "tu": 5,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera I2V xoay chậm từ đồng hồ sang nụ cười của bà cụ và cậu bé, hơi xôi bốc nhẹ"
+    },
+    {
+      "anh_sang": "đèn bếp vàng nhạt, hơi buồn",
+      "cap": 2,
+      "hinh_anh": "Tối trong căn bếp nhỏ, Anh Minh mở ví chỉ còn vài tờ tiền lẻ, nhìn nồi cơm trắng và đĩa rau luộc, thở dài",
+      "loi_dan": "Cuối tháng. Ví mỏng. Ăn cơm nhà.",
+      "ma_canh": "S03",
+      "phu_de_nhip": [
+        "Cuối tháng Ví",
+        "mỏng Ăn cơm",
+        "nhà"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Tối trong căn bếp nhỏ, Anh Minh mở ví chỉ còn vài tờ tiền lẻ, nhìn nồi cơm trắng và đĩa rau luộc, thở dài, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V close-up ví mỏng rồi lia sang mâm cơm giản dị, vai anh chùng xuống, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng nồi cơm sôi nhẹ",
+      "thoi_luong_s": 5,
+      "tu": 10,
+      "vai_tro": "canh le - buc boi",
+      "van_dong": "camera I2V close-up ví mỏng rồi lia sang mâm cơm giản dị, vai anh chùng xuống"
+    },
+    {
+      "anh_sang": "đèn bếp vàng ấm, ấm cúng",
+      "cap": 2,
+      "hinh_anh": "Cùng mâm cơm, camera lật góc: mẹ gọi video cười, Anh Minh gắp rau chấm trứng, ăn ngon lành, bếp bỗng ấm cúng",
+      "loi_dan": "Cơm nhà đơn giản, lòng lại yên.",
+      "ma_canh": "S04",
+      "phu_de_nhip": [
+        "Cơm nhà đơn",
+        "giản lòng lại",
+        "yên"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Cùng mâm cơm, camera lật góc: mẹ gọi video cười, Anh Minh gắp rau chấm trứng, ăn ngon lành, bếp bỗng ấm cúng, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V dolly chậm vào nụ cười, hơi cơm bốc lên, màn hình điện thoại sáng ấm, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng cười qua điện thoại, bát đũa khẽ chạm",
+      "thoi_luong_s": 5,
+      "tu": 15,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera I2V dolly chậm vào nụ cười, hơi cơm bốc lên, màn hình điện thoại sáng ấm"
+    },
+    {
+      "anh_sang": "đèn quán trầm, ánh sáng lạnh",
+      "cap": 3,
+      "hinh_anh": "Anh Minh ngồi một mình ở quán cà phê, hai ly nước trên bàn, tin nhắn hủy hẹn hiện trên điện thoại, anh nhìn ghế trống đối diện",
+      "loi_dan": "Bạn hủy hẹn. Tối thứ bảy trống trơn.",
+      "ma_canh": "S05",
+      "phu_de_nhip": [
+        "Bạn hủy hẹn",
+        "Tối thứ bảy",
+        "trống trơn"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Anh Minh ngồi một mình ở quán cà phê, hai ly nước trên bàn, tin nhắn hủy hẹn hiện trên điện thoại, anh nhìn ghế trống đối diện, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V từ điện thoại kéo ra ghế trống, biểu cảm hụt hẫng rõ dần, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "nhạc quán xa, tiếng ly đá khẽ",
+      "thoi_luong_s": 5,
+      "tu": 20,
+      "vai_tro": "canh le - buc boi",
+      "van_dong": "camera I2V từ điện thoại kéo ra ghế trống, biểu cảm hụt hẫng rõ dần"
+    },
+    {
+      "anh_sang": "đèn bàn vàng ấm, đêm yên",
+      "cap": 3,
+      "hinh_anh": "Cùng tối đó ở nhà, Anh Minh pha trà, mở cuốn sách bỏ dở lâu ngày, tựa ghế đọc say sưa bên cửa sổ",
+      "loi_dan": "Trống lịch, mới có tối cho mình.",
+      "ma_canh": "S06",
+      "phu_de_nhip": [
+        "Trống lịch mới",
+        "có tối cho",
+        "mình"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Cùng tối đó ở nhà, Anh Minh pha trà, mở cuốn sách bỏ dở lâu ngày, tựa ghế đọc say sưa bên cửa sổ, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V lật trang sách chậm, camera vòng nhẹ quanh ghế đọc, nét mặt thư giãn, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng lật sách, trà rót nhẹ",
+      "thoi_luong_s": 5,
+      "tu": 25,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera I2V lật trang sách chậm, camera vòng nhẹ quanh ghế đọc, nét mặt thư giãn"
+    },
+    {
+      "anh_sang": "đèn lớp trắng lạnh",
+      "cap": 4,
+      "hinh_anh": "Lớp học ngoại ngữ buổi tối, Anh Minh đứng đọc to, phát âm sai, vài bạn cười, anh đỏ mặt cúi xuống cuốn vở",
+      "loi_dan": "Nói sai một chữ. Cả lớp cười.",
+      "ma_canh": "S07",
+      "phu_de_nhip": [
+        "Nói sai một",
+        "chữ Cả lớp",
+        "cười"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Lớp học ngoại ngữ buổi tối, Anh Minh đứng đọc to, phát âm sai, vài bạn cười, anh đỏ mặt cúi xuống cuốn vở, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V close-up mặt đỏ bừng, tay siết bút, tiếng cười quanh lớp, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng cười ngắn trong lớp",
+      "thoi_luong_s": 5,
+      "tu": 30,
+      "vai_tro": "canh le - buc boi",
+      "van_dong": "camera I2V close-up mặt đỏ bừng, tay siết bút, tiếng cười quanh lớp"
+    },
+    {
+      "anh_sang": "đèn lớp sáng ấm dần",
+      "cap": 4,
+      "hinh_anh": "Cùng lớp học ít phút sau, cô giáo gật đầu khích lệ, Anh Minh hít sâu đọc lại đúng, cả lớp vỗ tay, anh cười rạng rỡ",
+      "loi_dan": "Sai hôm nay, mai nói tự tin hơn.",
+      "ma_canh": "S08",
+      "phu_de_nhip": [
+        "Sai hôm nay",
+        "mai nói tự",
+        "tin hơn"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Cùng lớp học ít phút sau, cô giáo gật đầu khích lệ, Anh Minh hít sâu đọc lại đúng, cả lớp vỗ tay, anh cười rạng rỡ, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V đẩy chậm vào gương mặt tự tin, tay vỗ nhịp quanh khung hình, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng vỗ tay khích lệ",
+      "thoi_luong_s": 5,
+      "tu": 35,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera I2V đẩy chậm vào gương mặt tự tin, tay vỗ nhịp quanh khung hình"
+    },
+    {
+      "anh_sang": "ánh sáng gương trắng lạnh",
+      "cap": 5,
+      "hinh_anh": "Sáng trong phòng tắm, Anh Minh soi gương, phát hiện sợi tóc bạc, chạm nhẹ lên tóc, nét mặt chững lại lo lắng",
+      "loi_dan": "Soi gương. Thấy sợi tóc bạc đầu tiên.",
+      "ma_canh": "S09",
+      "phu_de_nhip": [
+        "Soi gương Thấy",
+        "sợi tóc bạc",
+        "đầu tiên"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Sáng trong phòng tắm, Anh Minh soi gương, phát hiện sợi tóc bạc, chạm nhẹ lên tóc, nét mặt chững lại lo lắng, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V close-up sợi tóc bạc trong gương, biểu cảm chuyển từ ngạc nhiên sang trầm ngâm, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng nước nhỏ giọt, im lặng",
+      "thoi_luong_s": 5,
+      "tu": 40,
+      "vai_tro": "canh le - buc boi",
+      "van_dong": "camera I2V close-up sợi tóc bạc trong gương, biểu cảm chuyển từ ngạc nhiên sang trầm ngâm"
+    },
+    {
+      "anh_sang": "nắng sớm vàng hồng tràn vào",
+      "cap": 5,
+      "hinh_anh": "Cùng chiếc gương, camera lật góc: Anh Minh mỉm cười, chỉnh áo sơ mi trắng, bước ra cửa đón nắng sớm, dáng đi vững vàng",
+      "loi_dan": "Tóc bạc là dấu vết mình đã sống.",
+      "ma_canh": "S10",
+      "phu_de_nhip": [
+        "Tóc bạc là",
+        "dấu vết mình",
+        "đã sống"
+      ],
+      "prompt_anh": "stylized 3D CGI, Vietnamese setting, vivid colors, vertical 1080x1920, Cùng chiếc gương, camera lật góc: Anh Minh mỉm cười, chỉnh áo sơ mi trắng, bước ra cửa đón nắng sớm, dáng đi vững vàng, Anh Minh consistent character: Vietnamese man 28, short black hair, white shirt, dark blue trousers, expressive big eyes",
+      "prompt_i2v": "camera I2V pull-back từ gương ra khung cửa đầy nắng, nụ cười khép lại tập phim, smooth 3D character motion and camera movement, ai_i2v_only, no zoompan, 5 seconds",
+      "sfx_mo_ta": "tiếng chim sáng, cửa mở nhẹ",
+      "thoi_luong_s": 5,
+      "tu": 45,
+      "vai_tro": "canh chan - lat goc nhin",
+      "van_dong": "camera I2V pull-back từ gương ra khung cửa đầy nắng, nụ cười khép lại tập phim"
+    }
+  ],
+  "dinh_dang": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập × 2 cảnh (cảnh lẻ: điều ta phiền 5s → cảnh chẵn: góc nhìn khác ước mơ 5s)",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "ky_thuat_san_xuat": "Vẽ ảnh 3D stylized trước (artist) + chuyển động camera & biểu cảm 3D mượt (animator I2V)",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm 3-4 chữ/nhịp ở 1/3 dưới khung hình",
+    "so_canh": 10
+  },
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "kenh": "Góc Nhìn Cuộc Sống 3D",
+  "lich_dang_goi_y": [
+    "08:20",
+    "12:15",
+    "18:30",
+    "21:30"
+  ],
+  "negative_prompt": "no text, no watermark, no extra fingers, no deformed hands, no realistic photo, no fake zoompan, no Chinese costume",
+  "ngay": "2026-12-12",
+  "nhan_vat_khoa": "Anh Minh, nam thanh niên Việt 28 tuổi, tóc đen ngắn, áo sơ mi trắng, quần tây xanh đậm, stylized 3D CGI, mắt to biểu cảm (khóa xuyên suốt 10 cảnh; đối chiếu character_bible.json trước khi sản xuất — file không kèm trong payload)",
+  "slug": "goc-nhin-cuoc-song-3d",
+  "ten_tap": "Điều phiền hôm nay, quà của ngày mai",
+  "tom_tat": "5 cặp đối lập: chờ xe buýt trễ → nghe chuyện của phố; ví mỏng ăn cơm nhà → lòng yên; bạn hủy hẹn → tối cho mình; nói sai bị cười → tự tin hơn; tóc bạc đầu tiên → dấu vết đã sống.",
+  "trang_thai": "cho_chu_page_duyet_telegram_khong_tu_dang"
+}
