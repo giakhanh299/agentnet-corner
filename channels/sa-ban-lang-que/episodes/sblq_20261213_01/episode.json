@@ -1,0 +1,84 @@
+{
+  "canh": [
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Phòng trắng sáng, thợ nữ áo thun trắng kính mảnh tóc buộc nửa cúi nhẹ trên sa bàn làng quê Việt. Bàn tay thật 5 ngón nhẹ nhàng đặt cây cầu tre mini bắc qua kênh nước trong; bên kia kênh, bà cụ mini gánh thúng rau đứng chờ, ngẩng nhìn cây cầu vừa nối.",
+      "loi_dan": "Bắc cầu tre nhỏ, chợ quê sang kênh.",
+      "ma_canh": "C01",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bàn tay thật gõ khẽ hai nhịp lên thành cầu tre, cầu rung nhẹ, gợn nước lan dưới chân cầu, lá sen đung đưa; bà cụ mini bước thử một bước lên cầu, thúng rau lắc nhẹ. Không lời dẫn, chỉ ASMR tre và nước.",
+      "loi_dan": "",
+      "ma_canh": "C02",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom vào trong sa bàn: bà cụ mini gánh rau qua cầu tre, nắng sớm xuyên qua hàng tre, bóng cầu in xuống mặt kênh, hai bé mini chạy theo sau vẫy tay.",
+      "loi_dan": "Bà gánh rau qua, nắng vừa lên.",
+      "ma_canh": "C03",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Trong sa bàn, xuồng ba lá mini chở hoa sen chui nhẹ dưới gầm cầu tre, sóng nhỏ vỗ bờ kênh, người chèo mini cúi đầu mỉm cười khi qua cầu.",
+      "loi_dan": "Xuồng sen qua cầu, nước khẽ reo.",
+      "ma_canh": "C04",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom sâu vào chợ quê mini bên kia kênh: sạp rau xanh, thúng cam, mẹt bánh, người mini mua bán rộn ràng dưới mái lá, khói bếp sáng bay nhẹ phía sau.",
+      "loi_dan": "Chợ quê họp sớm, rau xanh đầy thúng.",
+      "ma_canh": "C05",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Trong sân nhà mini cạnh chợ, bé gái mini rắc thóc cho đàn gà, gà mổ thóc lanh canh, lá chuối rung trong gió sớm. Không lời dẫn, chỉ ASMR gió lá và sân quê.",
+      "loi_dan": "",
+      "ma_canh": "C06",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bên bờ kênh trong sa bàn, bác nông mini dắt trâu xuống uống nước, cò trắng bay ngang qua cầu tre, ruộng lúa non xanh rung nhẹ phía xa.",
+      "loi_dan": "Trâu xuống kênh uống, cò bay qua cầu.",
+      "ma_canh": "C07",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Toàn cảnh bên trong sa bàn lúc nắng vàng: cầu tre đông người qua lại, chợ quê rộn ràng, xuồng sen trôi dưới kênh, mái tranh và hàng tre ôm lấy cả làng thu nhỏ yên bình.",
+      "loi_dan": "Một cây cầu nhỏ, nối cả làng quê.",
+      "ma_canh": "C08",
+      "thoi_luong_s": 5
+    }
+  ],
+  "character_bible": "Thợ nữ áo thun trắng, kính mảnh, tóc buộc nửa, trong phòng trắng sáng; sa bàn làng quê Việt thu nhỏ sống động. Bàn tay người thật đúng 5 ngón, không thừa ngón. Không cổ trang Trung Quốc, không chữ rác, không phụ đề dày, tối đa 1 câu thoại nữ nhẹ ở giữa clip.",
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "so_shot": 8
+  },
+  "kenh": "Sa Bàn Làng Quê",
+  "ma_bai": "SBLQ-20261213-01",
+  "ngay": "2026-12-13",
+  "slug": "sa-ban-lang-que",
+  "tieu_de": "Bàn tay bắc cầu tre qua kênh, chợ quê họp sáng"
+}
