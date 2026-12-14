@@ -1,0 +1,184 @@
+{
+  "canh": [
+    {
+      "am_thanh": "nhạc curiosity nhẹ, tiếng bát đũa khẽ",
+      "cam_xuc": "bực bội, thờ ơ quen thuộc",
+      "cap": 1,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, bếp nhà Việt ấm sáng. Chàng trai hoodie vàng ngồi trước mâm cơm nhà có canh rau, cá kho, nhăn mặt đẩy bát cơm ra xa, tay xua xua chê nhạt; camera I2V dolly-in nhẹ vào biểu cảm bực bội, hơi cơm bốc lên mờ phía trước. Vào thẳng tình huống trong 0-3s đầu.",
+      "loi_dan": "Cơm nhà nhạt thế này, ăn sao nổi?",
+      "ma_canh": "C01",
+      "phu_de_nhip": [
+        "Cơm nhà",
+        "nhạt thế này",
+        "ăn sao nổi?"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "le_phien"
+    },
+    {
+      "am_thanh": "nhạc curiosity chùng xuống, tiếng mưa ngoài cửa sổ rất nhẹ",
+      "cam_xuc": "chững lại, nhớ nhà",
+      "cap": 1,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, phòng trọ nhỏ đêm khuya, một cô gái Việt trẻ xa nhà ngồi ăn mì gói một mình, nhìn ảnh gia đình trên điện thoại, mắt rưng rưng rồi mỉm cười buồn; camera I2V pan chậm từ bát mì lên gương mặt, ánh đèn vàng ấm tương phản cảnh trước.",
+      "loi_dan": "Có người chỉ ước một bữa cơm mẹ nấu.",
+      "ma_canh": "C02",
+      "phu_de_nhip": [
+        "Có người chỉ ước",
+        "một bữa cơm",
+        "mẹ nấu"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "chan_lat_goc_nhin"
+    },
+    {
+      "am_thanh": "nhạc curiosity, tiếng quạt cây quay",
+      "cam_xuc": "than phiền, khó chịu",
+      "cap": 2,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, phòng trọ Việt chật nhưng sạch, chàng trai hoodie vàng dang tay đo khoảng phòng, đá nhẹ thùng đồ, mặt chán nản; camera I2V orbit nhẹ quanh nhân vật cho cảm giác bí bách, đồ đạc sinh hoạt Việt hóa (quạt cây, nồi cơm điện nhỏ).",
+      "loi_dan": "Phòng bé tí thế này, ở sao được?",
+      "ma_canh": "C03",
+      "phu_de_nhip": [
+        "Phòng bé tí",
+        "thế này",
+        "ở sao được?"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "le_phien"
+    },
+    {
+      "am_thanh": "nhạc curiosity trầm, tiếng mưa rơi nhẹ",
+      "cam_xuc": "lặng người, biết ơn",
+      "cap": 2,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, vỉa hè thành phố Việt về đêm mưa nhẹ, một người đàn ông trung niên ngồi co ro dưới mái hiên với túi đồ nhỏ, ngước nhìn ô cửa sổ sáng đèn phía trên, ánh mắt ước ao lặng lẽ; camera I2V tilt-up chậm từ người lên ô cửa sáng. Tôn trọng, không bi lụy quá mức.",
+      "loi_dan": "Có người chỉ ước một mái nhà che mưa.",
+      "ma_canh": "C04",
+      "phu_de_nhip": [
+        "Có người chỉ ước",
+        "một mái nhà",
+        "che mưa"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "chan_lat_goc_nhin"
+    },
+    {
+      "am_thanh": "nhạc curiosity, tiếng còi xe xa, động cơ nổ máy nhẹ",
+      "cam_xuc": "sốt ruột, mệt mỏi",
+      "cap": 3,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, phố Việt giờ cao điểm đầy xe máy, chàng trai hoodie vàng đội mũ bảo hiểm ngồi trên xe máy, gõ tay lên tay lái, nhìn đồng hồ, mặt sốt ruột; camera I2V tracking ngang nhẹ qua dòng xe đứng yên, màu vivid_doc rực.",
+      "loi_dan": "Tắc đường thế này, đi làm mệt quá!",
+      "ma_canh": "C05",
+      "phu_de_nhip": [
+        "Tắc đường",
+        "thế này",
+        "đi làm mệt quá!"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "le_phien"
+    },
+    {
+      "am_thanh": "nhạc curiosity sáng dần, tiếng bước chân, chim sớm",
+      "cam_xuc": "hy vọng, chững lại",
+      "cap": 3,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, sáng sớm trước cổng khu công nghiệp Việt, một thanh niên cầm hồ sơ xin việc đứng nhìn dòng công nhân vào ca, siết chặt tập hồ sơ, ánh mắt hy vọng; camera I2V dolly-in chậm vào gương mặt và tập hồ sơ không chữ đọc được.",
+      "loi_dan": "Có người chỉ ước có việc để đi.",
+      "ma_canh": "C06",
+      "phu_de_nhip": [
+        "Có người chỉ ước",
+        "có việc",
+        "để đi"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "chan_lat_goc_nhin"
+    },
+    {
+      "am_thanh": "nhạc curiosity, tiếng quán cà phê nền nhẹ",
+      "cam_xuc": "chê bai, so sánh",
+      "cap": 4,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, quán cà phê Việt, chàng trai hoodie vàng bấm điện thoại cũ màn hình chờ tải, nhíu mày, gõ gõ vào máy, liếc điện thoại mới của bạn bên cạnh; camera I2V push-in vào biểu cảm chê bai, màn hình điện thoại không hiện chữ/logo.",
+      "loi_dan": "Điện thoại cũ chậm quá, chán thật!",
+      "ma_canh": "C07",
+      "phu_de_nhip": [
+        "Điện thoại cũ",
+        "chậm quá",
+        "chán thật!"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "le_phien"
+    },
+    {
+      "am_thanh": "nhạc curiosity lắng xuống, tiếng gió hiên, gà xa",
+      "cam_xuc": "ngóng trông, nghẹn lại",
+      "cap": 4,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, hiên nhà quê Việt chiều muộn, cụ bà tóc bạc áo bà ba nâu ngồi cạnh chiếc điện thoại bàn cũ im lìm, tay chạm nhẹ lên máy, nhìn ra cổng ngóng; camera I2V pan chậm từ điện thoại lên gương mặt cụ, nắng chiều ấm.",
+      "loi_dan": "Có người chỉ ước một cuộc gọi con.",
+      "ma_canh": "C08",
+      "phu_de_nhip": [
+        "Có người chỉ ước",
+        "một cuộc gọi",
+        "của con"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "chan_lat_goc_nhin"
+    },
+    {
+      "am_thanh": "nhạc curiosity, tiếng rung điện thoại, rồi im bặt",
+      "cam_xuc": "thờ ơ, trì hoãn",
+      "cap": 5,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, văn phòng Việt, chàng trai hoodie vàng nhìn điện thoại rung liên tục hiện biểu tượng cuộc gọi 'Mẹ' (chỉ chữ Mẹ, không số), thở dài úp máy xuống bàn, quay lại màn hình máy tính; camera I2V dolly-in nhẹ vào hành động úp máy.",
+      "loi_dan": "Mẹ gọi hoài, để lúc khác nghe vậy.",
+      "ma_canh": "C09",
+      "phu_de_nhip": [
+        "Mẹ gọi hoài",
+        "để lúc khác",
+        "nghe vậy"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "le_phien"
+    },
+    {
+      "am_thanh": "nhạc curiosity kết ấm, im lặng ngắn ở nhịp cuối",
+      "cam_xuc": "xúc động, đọng lại, muốn gọi về nhà",
+      "cap": 5,
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Stylized 3D CGI, căn phòng yên tĩnh ánh sáng dịu, một người phụ nữ trẻ cầm điện thoại cũ áp lên tai, mắt nhắm, nước mắt lăn nhẹ nhưng mỉm cười như đang nghe lại giọng nói quen thuộc trong ký ức; khung ảnh gia đình mờ phía sau không rõ mặt. Camera I2V push-in rất chậm, giữ nhịp cuối để người xem chững lại, fade nhẹ cuối cảnh.",
+      "loi_dan": "Có người ước nghe lại tiếng mẹ một lần.",
+      "ma_canh": "C10",
+      "phu_de_nhip": [
+        "Có người ước",
+        "nghe lại tiếng mẹ",
+        "một lần"
+      ],
+      "thoi_luong_s": 5,
+      "vai_canh": "chan_lat_goc_nhin"
+    }
+  ],
+  "cau_truc": "5 cặp đối lập x 2 cảnh (cảnh lẻ: điều ta chê phiền 5s -> cảnh chẵn: góc nhìn người khác ước mơ 5s), đúng cấu trúc 1BE8bu77Jc theo payload",
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "ky_thuat_san_xuat": "Vẽ ảnh 3D stylized trước (artist) + chuyển động camera & biểu cảm 3D mượt (animator I2V), không zoompan",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm 3-4 từ/nhịp ở 1/3 dưới khung hình",
+    "so_shot": 10,
+    "thoi_luong_shot_s": 5
+  },
+  "kenh": "Góc Nhìn Cuộc Sống 3D",
+  "ma_bai": "GNCS3D-20261215-01",
+  "ngay": "2026-12-15",
+  "nhan_vat_khoa": "Nhân vật chính xuyên suốt cảnh lẻ: chàng trai Việt khoảng 28 tuổi, tóc đen ngắn, áo hoodie vàng mustard, quần jean xanh, biểu cảm phóng đại kiểu stylized 3D CGI. Cảnh chẵn dùng nhân vật đối lập riêng từng cặp, cùng phong cách 3D. Payload nhắc character_bible.json nhưng không kèm nội dung file, nên khóa nhân vật ở đây là mô tả tạm để artist đối chiếu character_bible.json trước khi vẽ; nếu bible khác, ưu tiên bible. Không chữ rác trong ảnh, không logo thương hiệu.",
+  "slug": "goc-nhin-cuoc-song-3d",
+  "tieu_de": "Điều bạn chê phiền, có người đang ước"
+}
