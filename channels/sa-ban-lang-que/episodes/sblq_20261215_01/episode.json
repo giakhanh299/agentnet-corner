@@ -1,0 +1,86 @@
+{
+  "canh": [
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Phòng trắng sáng, thợ nữ áo thun trắng kính mảnh tóc buộc nửa cúi nhẹ trên sa bàn làng quê Việt. Bàn tay người thật đủ 5 ngón cầm cào gỗ mini cào đều lớp lúa vàng trên sân gạch thu nhỏ; người mini né sang bên, hạt lúa lăn rào rào dưới nắng sớm.",
+      "loi_dan": "Nắng lên rồi, phơi lúa thôi nào.",
+      "ma_canh": "C01",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bàn tay người thật đặt một nong tre mini đầy thóc xuống mép sân phơi của sa bàn sống, rồi phẩy nhẹ chiếc quạt nan; bụi trấu bay mỏng trong nắng, hai người mini cúi xuống nhặt hạt lép.",
+      "loi_dan": "",
+      "ma_canh": "C02",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom vào trong sa bàn: bà cụ mini ngồi bên hiên nhà mái tranh sàng gạo bằng nong tre, gạo trắng nhảy nhịp nhàng, chim sẻ đậu trên bờ rào tre chờ hạt rơi.",
+      "loi_dan": "Sàng cho sạch, gạo mới thơm lâu.",
+      "ma_canh": "C03",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bên trong sa bàn: đàn gà mini lén chạy vào sân phơi mổ thóc, bé mini cầm chổi rơm chạy đuổi vòng quanh đống rơm, lông gà bay nhẹ, cả sân rộn tiếng cười.",
+      "loi_dan": "Ê gà kia, thóc này chưa khô đâu!",
+      "ma_canh": "C04",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Đường làng thu nhỏ trong sa bàn: chú nông dân mini gánh hai thúng thóc qua cổng tre, xe bò chở bao tải chờ sẵn, lá cau đung đưa trên mái nhà, bóng nắng dài trên ngõ đất.",
+      "loi_dan": "",
+      "ma_canh": "C05",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Giếng nước mini cuối sân: cô gái mini kéo gàu nước trong veo lên rửa tay, mặt nước gợn sóng phản chiếu trời xanh, chum sành và gáo dừa đặt ngay ngắn bên thành giếng đá.",
+      "loi_dan": "Nghỉ tay chút, uống ngụm nước mát đã.",
+      "ma_canh": "C06",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Nắng đứng bóng nhẹ trên làng thu nhỏ: sân lúa vàng óng, khói bếp bay lên từ mái tranh, mâm cơm mini dọn dưới bóng cây mít, người mini quây quần sau buổi phơi.",
+      "loi_dan": "Lúa khô, cơm chín, trưa nay thật yên.",
+      "ma_canh": "C07",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Kéo xa về phòng trắng sáng: bàn tay người thật gom nhẹ mép lúa mini thành một đống nhỏ gọn giữa sân, thợ nữ mỉm cười ngắm sa bàn; ánh nắng ấm phủ lên mái tranh và sân gạch thu nhỏ.",
+      "loi_dan": "Một sân nắng nhỏ, cả làng no ấm.",
+      "ma_canh": "C08",
+      "thoi_luong_s": 5
+    }
+  ],
+  "dinh_dang": {
+    "aigc_label": false,
+    "do_dai_s": 40,
+    "giong": "taplamcontent",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "không đốt phụ đề dày; tối đa 1 câu thoại nữ nhẹ thư giãn ở giữa clip",
+    "so_shot": 8,
+    "thoi_luong_shot_s": 5
+  },
+  "kenh": "Sa Bàn Làng Quê",
+  "ma_bai": "SBLQ-20261215-01",
+  "ngay": "2026-12-15",
+  "nhan_vat_khoa": "Thợ nữ áo thun trắng, kính mảnh, tóc buộc nửa, phòng trắng sáng; bàn tay người thật đủ 5 ngón, không thừa ngón; không cổ trang Trung Quốc, không chữ rác.",
+  "slug": "sa-ban-lang-que",
+  "tieu_de": "Nắng sớm trên sân phơi thu nhỏ — bàn tay cào lúa, cả làng ra sân"
+}
