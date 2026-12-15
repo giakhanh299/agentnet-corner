@@ -1,0 +1,88 @@
+{
+  "cam": [
+    "lỗi bàn tay thừa ngón",
+    "cổ trang Trung Quốc",
+    "chữ rác",
+    "zoompan giả",
+    "đốt phụ đề dày"
+  ],
+  "canh": [
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Hook 0-3s: phòng trắng sáng, thợ nữ áo thun trắng kính mảnh tóc buộc nửa cúi trên sa bàn làng quê Việt đang sống; bàn tay thật 5 ngón nhẹ đặt chiếc cầu tre mini bắc qua con suối, hai bé mini đứng chờ bên bờ ngước nhìn.",
+      "loi_dan": "Hôm nay làng có cầu mới.",
+      "ma_canh": "C01",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bàn tay thật chỉnh hai đầu cầu tre cho khớp bờ đất, rồi thả một chiếc lá nhỏ trôi dưới gầm cầu; nước suối mini gợn sóng, lá xoay tròn trôi đi, ASMR thuần không lời.",
+      "loi_dan": "",
+      "ma_canh": "C02",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom vào trong sa bàn: hai bé mini đeo cặp sách vải, nắm tay nhau bước qua cầu tre mới, ván tre nhún nhẹ, nắng sáng xuyên qua tán chuối.",
+      "loi_dan": "Qua cầu rồi, đi học thôi.",
+      "ma_canh": "C03",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bà cụ mini gánh đôi quang rau xanh qua cầu, dừng giữa cầu nhìn xuống suối mỉm cười; vịt con bơi vòng dưới gầm cầu, mặt nước lấp lánh.",
+      "loi_dan": "Bà qua cầu, gánh rau còn tươi.",
+      "ma_canh": "C04",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Dưới suối, đàn vịt mini rỉa lông bên bờ cỏ, một chú vịt con lạc bơi vội theo mẹ; bèo tấm trôi chậm, chuồn chuồn đậu trên ngọn cỏ.",
+      "loi_dan": "",
+      "ma_canh": "C05",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bác nông dân mini đắp lại bờ suối bằng đất sét ướt, trồng thêm khóm hoa mười giờ ven lối lên cầu; gió nhẹ làm lá tre xào xạc.",
+      "loi_dan": "Bờ suối gọn, hoa lại nở.",
+      "ma_canh": "C06",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Chiều xuống trong sa bàn: ông bà mini ngồi uống trà dưới gốc đa đầu cầu, khói bếp bay nhẹ trên mái tranh, trẻ con thả diều giấy phía bãi cỏ.",
+      "loi_dan": "Chiều quê, trà nóng bên cầu.",
+      "ma_canh": "C07",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Chạng vạng, đèn dầu mini lần lượt sáng hai đầu cầu tre, bóng cầu in trên mặt suối; máy kéo nhẹ ra toàn cảnh làng thu nhỏ ấm đèn, kết loop về cảnh đầu.",
+      "loi_dan": "Đèn lên rồi, làng ngủ yên.",
+      "ma_canh": "C08",
+      "thoi_luong_s": 5
+    }
+  ],
+  "giong": "taplamcontent",
+  "kenh": "Sa Bàn Làng Quê",
+  "kho": "1080x1920",
+  "kieu_chuyen_dong": "ai_i2v_only",
+  "ma_bai": "SBLQ-20261216-01",
+  "mau": "vivid_doc",
+  "ngay": "2026-12-16",
+  "nhac": "curiosity",
+  "nhan_vat_khoa": "Thợ nữ áo thun trắng, kính mảnh, tóc buộc nửa, trong phòng trắng sáng; bàn tay thật đúng 5 ngón, không thừa ngón",
+  "phong_cach": "AI photorealistic người thật lắp dựng mô hình mini + thế giới thu nhỏ sống",
+  "slug": "sa-ban-lang-que",
+  "so_canh": 8,
+  "tong_thoi_luong_s": 40
+}
