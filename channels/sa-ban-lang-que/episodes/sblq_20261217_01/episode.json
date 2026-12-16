@@ -1,0 +1,86 @@
+{
+  "cam": [
+    "lỗi bàn tay thừa ngón",
+    "cổ trang Trung Quốc",
+    "chữ rác trên bao lì xì/câu đối",
+    "zoompan giả",
+    "đốt phụ đề dày"
+  ],
+  "canh": [
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Hook 0-3s: phòng trắng sáng, thợ nữ áo thun trắng kính mảnh tóc buộc nửa cúi trên sa bàn làng quê Việt đang sống; bàn tay thật 5 ngón nhẹ đặt chậu đào mini đầy nụ hồng giữa sân gạch, bà cụ mini đứng hiên nhà ngước nhìn, khói bếp bay nhẹ.",
+      "loi_dan": "Tết về sân nhà ngoại rồi.",
+      "ma_canh": "C01",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Bàn tay thật treo từng chiếc đèn lồng giấy đỏ trơn không chữ lên cành đào mini, chỉnh lại cành cong cho cân; vài cánh hoa rơi xuống sân gạch, ASMR thuần tiếng giấy và gió lá, không lời.",
+      "loi_dan": "",
+      "ma_canh": "C02",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Zoom vào trong sa bàn: bà cụ mini áo bà ba quét sân gạch bằng chổi tre, cháu gái mini ôm bó hoa cúc vàng chạy vòng quanh chậu đào, nắng sáng xuyên qua hàng rào tre.",
+      "loi_dan": "Bà quét sân, đón Tết sớm.",
+      "ma_canh": "C03",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Hiên nhà tranh mini: ông cụ ngồi xếp lá dong, đong gạo nếp trắng và đậu xanh vào khuôn gỗ, tay buộc lạt tre thoăn thoắt; chậu nước rửa lá gợn sóng nhẹ bên cạnh.",
+      "loi_dan": "Ông gói bánh, lá dong còn xanh.",
+      "ma_canh": "C04",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Hai bé mini bắc ghế tre nhỏ treo bao lì xì đỏ trơn không chữ lên cành đào thấp, một bé kiễng chân với tay, bé kia giữ ghế; hoa đào rung nhẹ, nắng lấp lánh trên sân.",
+      "loi_dan": "Treo lì xì, chờ cháu về.",
+      "ma_canh": "C05",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/gio_la.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Mẹ mini bày mâm ngũ quả trên bàn gỗ hiên nhà: chuối xanh, bưởi vàng, cam, táo đỏ, phật thủ; bà cụ gật đầu cười, chỉnh lại nải chuối cho ngay ngắn.",
+      "loi_dan": "Mâm ngũ quả, đủ đầy năm mới.",
+      "ma_canh": "C06",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/nuoc_chay.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Chiều xuống trong sa bàn: nồi bánh chưng mini sôi sùng sục trên bếp củi góc sân, hơi nước bốc lên; cả nhà ngồi quanh bếp uống trà, trẻ con nướng khoai, khói bếp quyện qua mái tranh.",
+      "loi_dan": "Nồi bánh sôi, cả nhà quây quần.",
+      "ma_canh": "C07",
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "assets/sfx/de_dem.mp3",
+      "chuyen_dong": "ai_i2v_only",
+      "hinh_anh": "Chạng vạng, đèn lồng giấy trên cây đào mini lần lượt sáng ấm, hoa đào hồng rực dưới ánh đèn; máy kéo nhẹ ra toàn cảnh sân nhà ngoại thu nhỏ, kết loop về cảnh đầu.",
+      "loi_dan": "Đèn lồng sáng, Tết đã về.",
+      "ma_canh": "C08",
+      "thoi_luong_s": 5
+    }
+  ],
+  "giong": "taplamcontent",
+  "kenh": "Sa Bàn Làng Quê",
+  "kho": "1080x1920",
+  "kieu_chuyen_dong": "ai_i2v_only",
+  "ma_bai": "SBLQ-20261217-01",
+  "mau": "vivid_doc",
+  "ngay": "2026-12-17",
+  "nhac": "curiosity",
+  "nhan_vat_khoa": "Thợ nữ áo thun trắng, kính mảnh, tóc buộc nửa, trong phòng trắng sáng; khóa ngoại hình mọi cảnh có thợ.",
+  "so_canh": 8,
+  "tong_thoi_luong_s": 40
+}
