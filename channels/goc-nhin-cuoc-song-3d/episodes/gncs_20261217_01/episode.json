@@ -1,0 +1,163 @@
+{
+  "cam": [
+    "chữ rác trên màn hình điện thoại/biển hiệu (màn hình chỉ hiện biểu tượng cuộc gọi, không chữ đọc được)",
+    "zoompan giả thay I2V thật",
+    "lỗi bàn tay thừa ngón",
+    "phụ đề dày che mặt nhân vật",
+    "giảng đạo dài ở cảnh kết"
+  ],
+  "canh": [
+    {
+      "am_thanh": "tiếng rung điện thoại, nhạc curiosity vào nhẹ",
+      "cap": 1,
+      "chuyen_dong": "ai_i2v_only: camera đẩy nhẹ vào mặt, điện thoại rung trên bàn, biểu cảm chuyển từ tập trung sang ngán ngẩm.",
+      "hinh_anh": "Hook 0-3s vào thẳng tình huống: con trai ngồi bàn làm việc tối, điện thoại rung hiện biểu tượng cuộc gọi đến, anh thở dài ngả lưng ghế, tay xoa trán bực bội.",
+      "loai": "canh_le_chan",
+      "loi_dan": "Mẹ gọi nữa rồi, chỉ hỏi ăn chưa thôi.",
+      "ma_canh": "C01",
+      "phu_de": [
+        "Mẹ gọi nữa rồi",
+        "chỉ hỏi ăn chưa"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "nhạc chùng xuống, tiếng đồng hồ tích tắc",
+      "cap": 1,
+      "chuyen_dong": "ai_i2v_only: camera trôi chậm quanh bàn ăn, hơi nóng mâm cơm tan dần, tay anh siết nhẹ điện thoại.",
+      "hinh_anh": "Người đàn ông trung niên ngồi một mình trong căn bếp vắng, cầm chiếc điện thoại cũ áp tai nghe khoảng lặng, mắt đỏ hoe, mâm cơm một người nguội dần.",
+      "loai": "canh_chan_lat",
+      "loi_dan": "Có người giữ số mẹ, không nỡ xóa đi.",
+      "ma_canh": "C02",
+      "phu_de": [
+        "Giữ số của mẹ",
+        "không nỡ xóa đi"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "tiếng xe máy nổ, gió sáng sớm",
+      "cap": 2,
+      "chuyen_dong": "ai_i2v_only: camera lia theo xe rời cổng, mẹ vẫn giơ khăn nhìn theo, hơi thở phả khói lạnh.",
+      "hinh_anh": "Sáng lạnh, con trai dắt xe máy ra cổng, mẹ đứng hiên nhà cầm khăn len gọi với theo, anh xua tay cười trừ rồi phóng đi.",
+      "loai": "canh_le_chan",
+      "loi_dan": "Mặc ấm chưa con? Mẹ nhắc hoài không chán.",
+      "ma_canh": "C03",
+      "phu_de": [
+        "Mặc ấm chưa con",
+        "mẹ nhắc hoài"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "tiếng gió lùa khe cửa, nhạc lặng một nhịp",
+      "cap": 2,
+      "chuyen_dong": "ai_i2v_only: camera tiến gần gương, tay trẻ vụng về thắt khăn, ánh mắt cố tỏ ra cứng cỏi.",
+      "hinh_anh": "Đứa trẻ khoảng 10 tuổi tự quàng khăn len sờn trước gương trong căn phòng trọ nhỏ lạnh, tự gật đầu với chính mình rồi đeo cặp đi học.",
+      "loai": "canh_chan_lat",
+      "loi_dan": "Có đứa trẻ tự nhắc mình mỗi sáng lạnh.",
+      "ma_canh": "C04",
+      "phu_de": [
+        "Tự nhắc chính mình",
+        "mỗi sáng lạnh"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "tiếng quạt trần, giọng mẹ kể mờ xa dần",
+      "cap": 3,
+      "chuyen_dong": "ai_i2v_only: camera đổi góc qua vai mẹ sang con, ngón tay con lướt điện thoại, mẹ vẫn cười kể không hay biết.",
+      "hinh_anh": "Mẹ ngồi ghế mây kể chuyện say sưa, tay múa theo lời kể; con trai ngồi đối diện gật gù, mắt lén nhìn điện thoại dưới bàn.",
+      "loai": "canh_le_chan",
+      "loi_dan": "Mẹ kể chuyện hàng xóm, dài ơi là dài.",
+      "ma_canh": "C05",
+      "phu_de": [
+        "Chuyện hàng xóm",
+        "dài ơi là dài"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "nhạc piano mỏng, tiếng chim chiều xa",
+      "cap": 3,
+      "chuyen_dong": "ai_i2v_only: camera đẩy chậm vào tấm ảnh rồi lên mặt mẹ, nắng chiều hắt qua song cửa.",
+      "hinh_anh": "Mẹ ngồi bên cửa sổ cầm tấm ảnh gia đình, nheo mắt cố nhớ, ngón tay chạm nhẹ lên từng khuôn mặt trong ảnh, nụ cười lạc đi.",
+      "loai": "canh_chan_lat",
+      "loi_dan": "Mai này mẹ quên dần, chẳng kể nữa đâu.",
+      "ma_canh": "C06",
+      "phu_de": [
+        "Mẹ quên dần rồi",
+        "chẳng kể nữa đâu"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "tiếng rung dồn dập rồi im bặt",
+      "cap": 4,
+      "chuyen_dong": "ai_i2v_only: camera rung nhẹ theo nhịp điện thoại, cận cảnh ngón tay bấm tắt, rồi ngước lên cố cười với phòng họp.",
+      "hinh_anh": "Phòng họp căng thẳng, con trai thuyết trình trước đồng nghiệp, điện thoại trong túi rung liên hồi, anh lén bấm tắt máy, mặt nóng bừng.",
+      "loai": "canh_le_chan",
+      "loi_dan": "Đang họp mà mẹ gọi, con tắt máy luôn.",
+      "ma_canh": "C07",
+      "phu_de": [
+        "Đang họp mà mẹ gọi",
+        "con tắt máy luôn"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "tiếng tích tắc, chuông gọi chờ nối máy",
+      "cap": 4,
+      "chuyen_dong": "ai_i2v_only: kim đồng hồ quay nhanh, ánh sáng cửa sổ đổi từ đêm sang rạng đông, ngón tay cuối cùng bấm gọi.",
+      "hinh_anh": "Người con xa xứ ngồi trong căn hộ tối ở nước ngoài lúc nửa đêm, nhìn đồng hồ treo tường, chờ đúng giờ mẹ thức dậy ở quê nhà mới dám bấm gọi.",
+      "loai": "canh_chan_lat",
+      "loi_dan": "Nửa vòng trái đất, con canh giờ mẹ thức.",
+      "ma_canh": "C08",
+      "phu_de": [
+        "Nửa vòng trái đất",
+        "canh giờ mẹ thức"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "tiếng bát đũa, quạt máy chạy đều",
+      "cap": 5,
+      "chuyen_dong": "ai_i2v_only: camera trôi quanh mâm cơm, đũa mẹ gắp thêm, con lắc đầu nhẹ, không khí chùng xuống.",
+      "hinh_anh": "Bữa cơm nhà, mẹ gắp thêm thức ăn vào bát con và hỏi dồn dập, con trai cúi mặt ăn nhanh, tránh ánh mắt mẹ, vai rụt lại khó chịu.",
+      "loai": "canh_le_chan",
+      "loi_dan": "Lương bao nhiêu, có người yêu chưa con?",
+      "ma_canh": "C09",
+      "phu_de": [
+        "Lương bao nhiêu rồi",
+        "có người yêu chưa"
+      ],
+      "thoi_luong_s": 5
+    },
+    {
+      "am_thanh": "nhạc curiosity khép lại bằng một nốt piano, im lặng cuối",
+      "cap": 5,
+      "chuyen_dong": "ai_i2v_only: camera lùi chậm ra xa, cụ vẫn ngồi yên bên điện thoại không reo, khung hình lặng dần.",
+      "hinh_anh": "Cụ bà tóc bạc ngồi một mình bên chiếc điện thoại bàn im lặng trong viện dưỡng lão, nắng chiều đổ dài, cụ nhìn điện thoại chờ đợi, kết dừng ngay tại đây không giảng thêm.",
+      "loai": "canh_chan_lat",
+      "loi_dan": "Có người chờ cả ngày, điện thoại chẳng reo.",
+      "ma_canh": "C10",
+      "phu_de": [
+        "Chờ cả ngày dài",
+        "điện thoại chẳng reo"
+      ],
+      "thoi_luong_s": 5
+    }
+  ],
+  "cau_truc": "5 cặp đối lập x 2 cảnh: cảnh lẻ điều ta chê phiền 5s -> cảnh chẵn góc nhìn người khác ước mơ 5s",
+  "giong": "phonui",
+  "kenh": "Góc Nhìn Cuộc Sống 3D",
+  "kho": "1080x1920",
+  "kieu_chuyen_dong": "ai_i2v_only",
+  "ma_bai": "GNCS-20261217-01",
+  "mau": "vivid_doc",
+  "ngay": "2026-12-17",
+  "nhac": "curiosity",
+  "nhan_vat_khoa": "100% stylized 3D CGI Việt hóa: mẹ khoảng 60 tuổi, tóc búi thấp điểm bạc, áo bà ba nâu nhạt, nếp nhăn cười hiền; con trai khoảng 28 tuổi, áo sơ mi xanh nhạt, tóc ngắn đen. Khóa ngoại hình hai nhân vật này mọi cảnh họ xuất hiện; nhân vật phụ mỗi cảnh chẵn là người khác, cùng phong cách 3D.",
+  "so_canh": 10,
+  "tong_thoi_luong_s": 50
+}
