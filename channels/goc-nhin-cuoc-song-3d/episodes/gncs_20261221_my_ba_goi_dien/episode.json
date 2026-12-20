@@ -1,0 +1,195 @@
+{
+  "boi_canh": "Buổi tối - bà ở quê gọi điện cho cháu ở thành phố mỗi tối",
+  "buoc": "3/5",
+  "caption": "Có những cuộc gọi ta thấy phiền, đến khi điện thoại im lặng mới thấy nhớ. 🤍 #GocNhinCuocSong #BaiHocCuocSong #HoatHinh3D #NhanVan #reels",
+  "character_bible": "CHƯA CÓ FILE character_bible.json kèm payload — tổ sản xuất đối chiếu bible thật trước khi đưa animator. Neo tạm: 100% stylized 3D CGI Việt hóa, bà tóc bạc búi gọn, áo bà ba nâu; cháu gái trẻ tóc buộc, áo thun ở phòng trọ thành phố; giữ nguyên ngoại hình, trang phục, tỉ lệ nhân vật suốt 10 cảnh; I2V thật, không zoompan giả.",
+  "format": {
+    "aigc_label": false,
+    "cau_truc": "5 cặp đối lập × 2 cảnh (cảnh lẻ: điều ta chê phiền 5s -> cảnh chẵn: góc nhìn người khác ước mơ 5s)",
+    "do_dai_s": 50,
+    "giong": "phonui",
+    "kho": "1080x1920",
+    "kieu_chuyen_dong": "ai_i2v_only",
+    "ky_thuat_san_xuat": "Vẽ ảnh 3D stylized trước (artist) + chuyển động camera & biểu cảm 3D mượt (animator I2V)",
+    "mau": "vivid_doc",
+    "nhac": "curiosity",
+    "phu_de": "chữ trắng to đậm 3-4 từ/nhịp ở 1/3 dưới khung hình",
+    "so_scene": 10,
+    "thoi_luong_scene_s": 5.0
+  },
+  "ghi_chu_san_xuat": "Chỉ là kịch bản episode.json, không tạo video/ảnh, không tự đăng; chờ chủ page duyệt trên Telegram. SFX là tag gợi ý, xác nhận file thực tế khi dựng.",
+  "hashtag": [
+    "#GocNhinCuocSong",
+    "#BaiHocCuocSong",
+    "#HoatHinh3D",
+    "#NhanVan",
+    "#reels"
+  ],
+  "lich_dang_goi_y": "21:30",
+  "ma_bai": "GNCS-20261221-MY-BA-GOI-DIEN",
+  "ngay": "2026-12-21",
+  "nhan_vien": "Mỹ",
+  "nhom": "gia_dinh",
+  "qc_luat_kenh": {
+    "cau_truc_5_cap_doi_lap": true,
+    "chi_i2v_that_khong_zoompan": true,
+    "hook_0_3s_vao_thang_tinh_huong": true,
+    "khoa_ngoai_hinh_theo_bible": true,
+    "phu_de_3_4_chu_moi_nhip": true,
+    "voiceover_moi_canh_toi_da_15_chu": true
+  },
+  "scenes": [
+    {
+      "clip": "scene_01.mp4",
+      "duration_s": 5.0,
+      "hook": true,
+      "id": 1,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation, vivid color: young woman in a meeting room, phone buzzing on table showing a grandmother calling, colleagues glancing, she looks annoyed, no text, no watermark",
+      "motion": "Phone vibrates repeatedly; she silences it with an impatient sigh as camera pushes in",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -20,
+          "tag": "dien_thoai_rung"
+        }
+      ],
+      "voiceover": "Bà gọi đúng lúc tôi đang họp, điện thoại rung không ngừng."
+    },
+    {
+      "clip": "scene_02.mp4",
+      "duration_s": 5.0,
+      "id": 2,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI Vietnamese animation: elderly grandmother in a quiet rural kitchen holding an old phone, a bowl of rice untouched beside her, worried gentle expression, warm lamp, no text",
+      "motion": "Grandmother listens to the ringing tone, glancing at the empty chair opposite",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "chuong_cho_dien_thoai"
+        }
+      ],
+      "voiceover": "Bà chỉ sợ tối nay tôi lại ăn mì một mình."
+    },
+    {
+      "clip": "scene_03.mp4",
+      "duration_s": 5.0,
+      "id": 3,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI: granddaughter on a small city balcony at night, phone to ear, rolling her eyes while city lights glow, no text",
+      "motion": "She mouths along boredly to a story she has heard many times",
+      "sfx": [
+        {
+          "at": 1,
+          "gain_db": -28,
+          "tag": "dem_thanh_pho"
+        }
+      ],
+      "voiceover": "Chuyện xóm cũ bà kể đi kể lại bao lần."
+    },
+    {
+      "clip": "scene_04.mp4",
+      "duration_s": 5.0,
+      "id": 4,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI: grandmother smiling on the phone in her old house, soft memory-like glow of her late husband sitting beside her drinking tea, tender, no text",
+      "motion": "Camera drifts to the empty chair as a warm memory glow fades in and out",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "rot_tra_nhe"
+        }
+      ],
+      "voiceover": "Mỗi lần kể, bà lại thấy ông còn ngồi cạnh."
+    },
+    {
+      "clip": "scene_05.mp4",
+      "duration_s": 5.0,
+      "id": 5,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI: granddaughter eating instant noodles in a tiny rented room, phone on speaker, slightly exasperated smile, no text",
+      "motion": "She nods repeatedly at each question while lifting noodles",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -26,
+          "tag": "an_mi_nhe"
+        }
+      ],
+      "voiceover": "Bà hỏi mãi: ăn chưa, mặc ấm chưa, ngủ sớm nhé."
+    },
+    {
+      "clip": "scene_06.mp4",
+      "duration_s": 5.0,
+      "id": 6,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI: a lonely neighbor in the next room staring at a silent phone on an empty table, dim light, no text",
+      "motion": "Slow push toward the silent phone; the neighbor lowers his head",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -30,
+          "tag": "im_lang_phong_trong"
+        }
+      ],
+      "voiceover": "Câu hỏi ấy, nhiều người chẳng còn ai để nghe."
+    },
+    {
+      "clip": "scene_07.mp4",
+      "duration_s": 5.0,
+      "id": 7,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI: granddaughter typing fast on a laptop late at night, phone wedged at her shoulder, distracted, no text",
+      "motion": "She types without looking up, answering shortly and reaching to hang up",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -24,
+          "tag": "go_phim_nhanh"
+        }
+      ],
+      "voiceover": "Tôi bận, chỉ đáp cụt: dạ, con biết rồi bà."
+    },
+    {
+      "clip": "scene_08.mp4",
+      "duration_s": 5.0,
+      "id": 8,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI: grandmother forcing a small smile on the phone, then lowering it slowly in the quiet house, eyes glistening, no text",
+      "motion": "Her smile fades after the call ends; she holds the phone a moment longer",
+      "sfx": [
+        {
+          "at": 2,
+          "gain_db": -26,
+          "tag": "tho_dai_nhe"
+        }
+      ],
+      "voiceover": "Bà cười khẽ, giấu tiếng thở dài sau máy."
+    },
+    {
+      "clip": "scene_09.mp4",
+      "duration_s": 5.0,
+      "id": 9,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI: granddaughter staring at her silent phone on the dinner table, untouched meal, uneasy expression, clock on wall, no text",
+      "motion": "Camera pushes in on the silent phone as her smile disappears",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -28,
+          "tag": "dong_ho_tich_tac"
+        }
+      ],
+      "voiceover": "Hôm nay bà không gọi, điện thoại im lặng lạ thường."
+    },
+    {
+      "clip": "scene_10.mp4",
+      "duration_s": 5.0,
+      "id": 10,
+      "image_prompt": "Vertical 9:16 stylized 3D CGI: split warm feeling, granddaughter calling with tears and a smile, grandmother answering surprised and happy in her kitchen, golden light, no text",
+      "motion": "Grandmother lights up answering; granddaughter settles in to listen, nodding warmly",
+      "sfx": [
+        {
+          "at": 0,
+          "gain_db": -22,
+          "tag": "chuong_dien_thoai_am"
+        }
+      ],
+      "voiceover": "Tôi gọi lại ngay: bà ơi, kể con nghe nữa đi."
+    }
+  ],
+  "tieu_de": "Bà gọi điện mỗi tối"
+}
