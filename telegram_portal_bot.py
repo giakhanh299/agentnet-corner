@@ -538,19 +538,34 @@ class PortalBridge:
 
         if cmd == '/tim':
             if not is_admin:
-                self.tg.send(chat_id, '⛔ Chỉ Admin mới giao từ khóa tìm hàng.')
+                self.tg.send(chat_id, '⛔ Chỉ Admin mới dùng lệnh tìm hàng.')
                 return
             if not arg:
-                self.tg.send(chat_id, '🛒 Ví dụ: <code>/tim ram ddr4 16gb</code> hoặc <code>/tim may in 3d bambu</code>')
+                self.tg.send(chat_id, '🛒 Ví dụ: <code>/tim ram ddr4 16gb</code> hoặc <code>/tim ssd nvme 1tb</code> hoặc <code>/tim may in 3d</code>')
                 return
-            self._create_sales_task(
-                chat_id,
-                role='sales',
-                kind='sales_price_scout',
-                keyword=arg,
-                objective=f'Tìm giá công khai trên Chợ Tốt cho từ khóa: "{arg}". Lọc tin trùng/giá ảo, xếp từ rẻ đến cao, tóm tắt giá thấp nhất/trung bình và trả về JSON tab BANG_GIA theo /roles/sales.md.',
-                criteria='Đủ sản phẩm, giá VNĐ, tình trạng mới/cũ, khu vực, link thật. Không vượt CAPTCHA.',
-            )
+            self.tg.send(chat_id, f'🔍 Đang quét giá Chợ Tốt cho <b>{esc(arg)}</b>...')
+            try:
+                res = sales_board.chotot_search_prices(arg, limit=25)
+            except Exception as e:
+                self.tg.send(chat_id, f'❌ Lỗi tìm giá Chợ Tốt: {esc(e)}')
+                return
+            items = res['items']
+            if not items:
+                self.tg.send(chat_id, f'📭 Không thấy tin giá hợp lệ trên Chợ Tốt cho <b>{esc(arg)}</b>.')
+                return
+            lines = [
+                f"💰 <b>Giá Chợ Tốt: {esc(arg)}</b> (tổng {res['total_found']} tin)",
+                f"• Thấp nhất: <b>{esc(sales_board._fmt_vnd(res['min_price']))}</b> | Trung bình: <b>{esc(sales_board._fmt_vnd(res['avg_price']))}</b>",
+                f"• Đã lưu thêm <b>{res['saved_new']}</b> tin mới vào bảng /sales",
+                '',
+            ]
+            for i, it in enumerate(items, 1):
+                lines.append(
+                    f"{i}. <b>{esc(sales_board._fmt_vnd(it['price_vnd']))}</b> — {esc(trunc(it['product'], 65))}\n"
+                    f"   📍 {esc(it['area'])} ({esc(it['condition'])}) | <a href=\"{esc(it['url'])}\">Mở tin ↗</a>"
+                )
+            lines.append(f'\n📊 Xem full bảng & xuất Excel: {esc(PUBLIC_BASE_URL)}/sales?q=' + urllib.parse.quote(arg))
+            self.tg.send(chat_id, '\n'.join(lines))
             return
 
         if cmd == '/khach':

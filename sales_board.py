@@ -456,3 +456,70 @@ function copyPitch(id, btn){{
 }}
 </script>
 </body></html>"""
+
+
+def chotot_search_prices(keyword: str, limit: int = 25) -> dict:
+    """Instant public Chợ Tốt listing search -> filter junk -> save top items to sales.sqlite3."""
+    import json
+    import urllib.parse
+    import urllib.request
+
+    init_db()
+    kw = (keyword or '').strip()
+    qs = urllib.parse.urlencode({'q': kw, 'limit': str(limit), 'st': 's,k'})
+    url = f'https://gateway.chotot.com/v1/public/ad-listing?{qs}'
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode('utf-8', errors='replace'))
+
+    ads = data.get('ads') or []
+    total = int(data.get('total') or len(ads))
+    cleaned = []
+    for a in ads:
+        price = _to_int(a.get('price', 0))
+        if price < 20000:
+            continue
+        lid = a.get('list_id')
+        item_url = f'https://www.chotot.com/{lid}.htm' if lid else ''
+        area = ', '.join(x for x in [a.get('area_name'), a.get('region_name')] if x)
+        cond = a.get('condition_ad_name') or ('Mới' if a.get('condition_ad') == 2 else 'Đã sử dụng')
+        cleaned.append({
+            'product': str(a.get('subject') or '').strip(),
+            'price_vnd': price,
+            'condition': str(cond),
+            'seller': str(a.get('account_name') or 'Chợ Tốt'),
+            'area': area,
+            'url': item_url,
+            'note': str(a.get('date') or ''),
+        })
+
+    cleaned.sort(key=lambda x: x['price_vnd'])
+    top_save = cleaned[:15]
+    now_str = time.strftime('%Y-%m-%d %H:%M')
+    saved = 0
+    with get_db() as c:
+        for it in top_save:
+            if it['url']:
+                ex = c.execute('SELECT id FROM prices WHERE url=?', (it['url'],)).fetchone()
+                if ex:
+                    c.execute(
+                        'UPDATE prices SET created_at=?, keyword=?, price_vnd=?, area=?, note=? WHERE id=?',
+                        (now_str, kw, it['price_vnd'], it['area'], it['note'], ex['id']),
+                    )
+                    continue
+            c.execute(
+                'INSERT INTO prices(created_at,keyword,product,price_vnd,condition,seller,area,url,task_id,note) VALUES(?,?,?,?,?,?,?,?,?,?)',
+                (now_str, kw, it['product'], it['price_vnd'], it['condition'], it['seller'], it['area'], it['url'], 'auto-ct', it['note']),
+            )
+            saved += 1
+
+    prices = [x['price_vnd'] for x in cleaned]
+    return {
+        'keyword': kw,
+        'total_found': total,
+        'valid_count': len(cleaned),
+        'saved_new': saved,
+        'min_price': min(prices) if prices else 0,
+        'avg_price': int(sum(prices) / len(prices)) if prices else 0,
+        'items': cleaned[:8],
+    }
