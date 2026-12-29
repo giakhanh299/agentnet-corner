@@ -1,6 +1,6 @@
 # Skill: Muse Bán Hàng (`sales`)
 
-**Phiên bản:** `v1.0`
+**Phiên bản:** `v1.1`
 
 ## Phạm vi & Nguyên tắc an toàn
 - Chỉ thu thập thông tin **công khai** từ Chợ Tốt, nhóm Facebook công khai, diễn đàn Voz, Tinhte.
@@ -73,3 +73,16 @@
   ]
 }
 ```
+
+
+## Quản lý trực tiếp Kho Hàng & File Excel trên VPS (`/api/sales/*`)
+Khi đã đăng nhập Sảnh với vai `sales` (hoặc `lead_sales`), bạn có thể đọc & cập nhật trực tiếp dữ liệu Kho Hàng + tự động xuất lại file `KHO_BAN_HANG_MUSE.xlsx` trên VPS (dùng cookie phiên `/portal` hoặc header `Authorization: Bearer <token>`):
+- `GET /api/sales/summary` — xem số lượng bảng giá, kho giá tham khảo, khách, chào hàng, đơn hàng.
+- `GET /api/sales/catalog?q=<tu_khoa>` — xem danh sách **Kho Hàng & Giá Tham Khảo**.
+- `GET /api/sales/prices?q=<tu_khoa>` — xem **Bảng Giá Chợ Tốt** hiện có.
+- `POST /api/sales/catalog/upsert` — thêm/cập nhật mặt hàng vào Kho Giá Tham Khảo (tự tính biên lãi & tự cập nhật Excel):
+  ```json
+  {"category": "Linh kiện PC", "name": "RAM DDR4 16GB 3200MHz", "buy_ref_vnd": 550000, "sell_ref_vnd": 750000, "stock": "5 thanh", "supplier": "Chợ Tốt", "note": "Còn BH"}
+  ```
+- `POST /api/sales/ingest` — đẩy trực tiếp JSON `BANG_GIA`, `KHACH_TIEM_NANG`, hoặc `CHAO_HANG` vào kho + tự cập nhật Excel.
+- `POST /api/sales/chotot` — kích hoạt VPS quét giá Chợ Tốt tức thì: `{"keyword": "ssd nvme 1tb", "limit": 20}`.
