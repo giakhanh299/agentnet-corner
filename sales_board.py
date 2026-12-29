@@ -1,0 +1,458 @@
+"""Self-hosted Sales Board (SQLite + responsive HTML + UTF-8 BOM CSV) for AgentNet Corner."""
+import csv
+import html
+import io
+import sqlite3
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+ROOT = Path('/opt/agentnet-corner')
+DB_PATH = ROOT / 'state' / 'sales.sqlite3'
+
+
+def _esc(val: object) -> str:
+    return html.escape(str(val if val is not None else ''), quote=True)
+
+
+def _fmt_vnd(val: object) -> str:
+    try:
+        n = int(float(str(val).replace(',', '').replace('.', '').strip()))
+        return f'{n:,}'.replace(',', '.') + ' đ'
+    except Exception:
+        return str(val or '')
+
+
+def _to_int(val: object) -> int:
+    try:
+        s = ''.join(ch for ch in str(val or '') if ch.isdigit() or ch == '-')
+        return int(s) if s and s != '-' else 0
+    except Exception:
+        return 0
+
+
+@contextmanager
+def get_db():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(str(DB_PATH), timeout=10)
+    con.row_factory = sqlite3.Row
+    con.execute('PRAGMA journal_mode=WAL')
+    con.execute('PRAGMA busy_timeout=5000')
+    try:
+        yield con
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise
+    finally:
+        con.close()
+
+
+def init_db() -> None:
+    with get_db() as c:
+        c.executescript("""
+            CREATE TABLE IF NOT EXISTS prices (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                keyword TEXT DEFAULT '',
+                product TEXT NOT NULL,
+                price_vnd INTEGER DEFAULT 0,
+                condition TEXT DEFAULT '',
+                seller TEXT DEFAULT '',
+                area TEXT DEFAULT '',
+                url TEXT DEFAULT '',
+                task_id TEXT DEFAULT '',
+                note TEXT DEFAULT ''
+            );
+            CREATE TABLE IF NOT EXISTS leads (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                category TEXT DEFAULT '',
+                need TEXT NOT NULL,
+                source TEXT DEFAULT '',
+                url TEXT DEFAULT '',
+                area TEXT DEFAULT '',
+                budget TEXT DEFAULT '',
+                hot_level TEXT DEFAULT 'Trung bình',
+                status TEXT DEFAULT 'Mới',
+                task_id TEXT DEFAULT ''
+            );
+            CREATE TABLE IF NOT EXISTS pitches (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                lead_url TEXT DEFAULT '',
+                category TEXT DEFAULT '',
+                draft_message TEXT NOT NULL,
+                status TEXT DEFAULT 'Chưa gửi',
+                task_id TEXT DEFAULT ''
+            );
+            CREATE TABLE IF NOT EXISTS orders (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                customer TEXT NOT NULL,
+                contact TEXT DEFAULT '',
+                item TEXT NOT NULL,
+                qty INTEGER DEFAULT 1,
+                sell_price INTEGER DEFAULT 0,
+                cost_price INTEGER DEFAULT 0,
+                profit INTEGER DEFAULT 0,
+                status TEXT DEFAULT 'Mới',
+                note TEXT DEFAULT ''
+            );
+        """)
+
+
+def ingest_sales_json(data: dict, task_id: str, fallback_keyword: str = '') -> tuple[str, int]:
+    """Ingest structured JSON block from an approved sales task into sales.sqlite3."""
+    init_db()
+    if not isinstance(data, dict) or not isinstance(data.get('items'), list):
+        return '', 0
+    tab = str(data.get('sheet_tab', '')).strip().upper()
+    now_str = time.strftime('%Y-%m-%d %H:%M')
+    short_id = (task_id or '')[:8]
+    items = data['items'][:50]
+    count = 0
+
+    with get_db() as c:
+        if tab == 'BANG_GIA':
+            kw = str(data.get('keyword') or fallback_keyword or '').strip()
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                prod = str(it.get('product') or '').strip()
+                if not prod:
+                    continue
+                c.execute(
+                    'INSERT INTO prices(created_at,keyword,product,price_vnd,condition,seller,area,url,task_id,note) VALUES(?,?,?,?,?,?,?,?,?,?)',
+                    (
+                        now_str, kw, prod, _to_int(it.get('price_vnd', 0)),
+                        str(it.get('condition', '')), str(it.get('seller', '')),
+                        str(it.get('area', '')), str(it.get('url', '')),
+                        short_id, str(it.get('note', '')),
+                    ),
+                )
+                count += 1
+            return 'Bảng Giá', count
+
+        if tab == 'KHACH_TIEM_NANG':
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                need = str(it.get('need') or '').strip()
+                if not need:
+                    continue
+                c.execute(
+                    'INSERT INTO leads(created_at,category,need,source,url,area,budget,hot_level,status,task_id) VALUES(?,?,?,?,?,?,?,?,?,?)',
+                    (
+                        now_str, str(it.get('category', '')), need,
+                        str(it.get('source', '')), str(it.get('url', '')),
+                        str(it.get('area', '')), str(it.get('budget', '')),
+                        str(it.get('hot_level', 'Trung bình')), 'Mới', short_id,
+                    ),
+                )
+                count += 1
+            return 'Khách Tiềm Năng', count
+
+        if tab == 'CHAO_HANG':
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                msg = str(it.get('draft_message') or '').strip()
+                if not msg:
+                    continue
+                c.execute(
+                    'INSERT INTO pitches(created_at,lead_url,category,draft_message,status,task_id) VALUES(?,?,?,?,?,?)',
+                    (
+                        now_str, str(it.get('lead_url', '')),
+                        str(it.get('category', '')), msg, 'Chưa gửi', short_id,
+                    ),
+                )
+                count += 1
+            return 'Tin Chào Hàng', count
+
+    return '', 0
+
+
+def summary_counts() -> dict:
+    init_db()
+    with get_db() as c:
+        return {
+            'prices': c.execute('SELECT COUNT(*) FROM prices').fetchone()[0],
+            'leads': c.execute('SELECT COUNT(*) FROM leads').fetchone()[0],
+            'pitches': c.execute('SELECT COUNT(*) FROM pitches').fetchone()[0],
+            'orders': c.execute('SELECT COUNT(*) FROM orders').fetchone()[0],
+            'profit': c.execute('SELECT COALESCE(SUM(profit),0) FROM orders').fetchone()[0],
+        }
+
+
+def update_lead_status(row_id: int, status: str) -> None:
+    if status not in ('Mới', 'Đã nhắn', 'Đang trao đổi', 'Chốt', 'Bỏ qua'):
+        return
+    init_db()
+    with get_db() as c:
+        c.execute('UPDATE leads SET status=? WHERE id=?', (status, row_id))
+
+
+def update_pitch_status(row_id: int, status: str) -> None:
+    if status not in ('Chưa gửi', 'Đã gửi', 'Khách phản hồi'):
+        return
+    init_db()
+    with get_db() as c:
+        c.execute('UPDATE pitches SET status=? WHERE id=?', (status, row_id))
+
+
+def add_order(customer: str, contact: str, item: str, qty: int, sell_price: int, cost_price: int, note: str) -> None:
+    init_db()
+    qty = max(1, qty)
+    profit = (sell_price - cost_price) * qty
+    with get_db() as c:
+        c.execute(
+            'INSERT INTO orders(created_at,customer,contact,item,qty,sell_price,cost_price,profit,status,note) VALUES(?,?,?,?,?,?,?,?,?,?)',
+            (time.strftime('%Y-%m-%d %H:%M'), customer.strip(), contact.strip(), item.strip(), qty, sell_price, cost_price, profit, 'Mới', note.strip()),
+        )
+
+
+def delete_row(tab: str, row_id: int) -> None:
+    if tab not in ('prices', 'leads', 'pitches', 'orders'):
+        return
+    init_db()
+    with get_db() as c:
+        c.execute(f'DELETE FROM {tab} WHERE id=?', (row_id,))
+
+
+def export_csv(tab: str) -> bytes:
+    init_db()
+    if tab not in ('prices', 'leads', 'pitches', 'orders'):
+        tab = 'prices'
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    with get_db() as c:
+        rows = c.execute(f'SELECT * FROM {tab} ORDER BY id DESC').fetchall()
+        if rows:
+            writer.writerow(rows[0].keys())
+            for r in rows:
+                writer.writerow([r[k] for k in r.keys()])
+        else:
+            writer.writerow(['empty'])
+    return b'\xef\xbb\xbf' + buf.getvalue().encode('utf-8')
+
+
+def render_sales_html(active_tab: str, q: str, csrf: str, msg: str = '') -> str:
+    init_db()
+    if active_tab not in ('prices', 'leads', 'pitches', 'orders'):
+        active_tab = 'prices'
+    q_clean = (q or '').strip()
+    like = f'%{q_clean}%'
+    stats = summary_counts()
+
+    with get_db() as c:
+        if active_tab == 'prices':
+            if q_clean:
+                rows = c.execute(
+                    'SELECT * FROM prices WHERE keyword LIKE ? OR product LIKE ? OR area LIKE ? OR seller LIKE ? ORDER BY CASE WHEN price_vnd > 0 THEN 0 ELSE 1 END, price_vnd ASC, id DESC LIMIT 200',
+                    (like, like, like, like),
+                ).fetchall()
+            else:
+                rows = c.execute(
+                    'SELECT * FROM prices ORDER BY CASE WHEN price_vnd > 0 THEN 0 ELSE 1 END, price_vnd ASC, id DESC LIMIT 200'
+                ).fetchall()
+        elif active_tab == 'leads':
+            if q_clean:
+                rows = c.execute(
+                    'SELECT * FROM leads WHERE category LIKE ? OR need LIKE ? OR source LIKE ? OR area LIKE ? ORDER BY id DESC LIMIT 200',
+                    (like, like, like, like),
+                ).fetchall()
+            else:
+                rows = c.execute('SELECT * FROM leads ORDER BY id DESC LIMIT 200').fetchall()
+        elif active_tab == 'pitches':
+            if q_clean:
+                rows = c.execute(
+                    'SELECT * FROM pitches WHERE category LIKE ? OR draft_message LIKE ? ORDER BY id DESC LIMIT 200',
+                    (like, like),
+                ).fetchall()
+            else:
+                rows = c.execute('SELECT * FROM pitches ORDER BY id DESC LIMIT 200').fetchall()
+        else:
+            if q_clean:
+                rows = c.execute(
+                    'SELECT * FROM orders WHERE customer LIKE ? OR item LIKE ? OR contact LIKE ? ORDER BY id DESC LIMIT 200',
+                    (like, like, like),
+                ).fetchall()
+            else:
+                rows = c.execute('SELECT * FROM orders ORDER BY id DESC LIMIT 200').fetchall()
+
+    def tab_cls(t: str) -> str:
+        return 'tab active' if t == active_tab else 'tab'
+
+    flash_html = f'<div class="flash">{_esc(msg)}</div>' if msg else ''
+
+    body_section = ''
+    if active_tab == 'prices':
+        valid_prices = [r['price_vnd'] for r in rows if r['price_vnd'] and r['price_vnd'] > 0]
+        banner = ''
+        if valid_prices:
+            lo = min(valid_prices)
+            avg = int(sum(valid_prices) / len(valid_prices))
+            banner = f'<div class="summary-bar">💡 Giá thấp nhất: <b>{_fmt_vnd(lo)}</b> &nbsp;|&nbsp; Trung bình: <b>{_fmt_vnd(avg)}</b> &nbsp;|&nbsp; Tổng tin khớp: <b>{len(rows)}</b></div>'
+        trs = []
+        for r in rows:
+            link_html = f'<a class="link" href="{_esc(r["url"])}" target="_blank" rel="noopener">Mở tin ↗</a>' if r['url'] else '—'
+            trs.append(
+                f'<tr><td>{_esc(r["created_at"])}</td><td><span class="badge">{_esc(r["keyword"])}</span></td>'
+                f'<td><b>{_esc(r["product"])}</b><div class="sub">{_esc(r["note"])}</div></td>'
+                f'<td class="price">{_fmt_vnd(r["price_vnd"])}</td><td>{_esc(r["condition"])}</td>'
+                f'<td>{_esc(r["seller"])}<div class="sub">{_esc(r["area"])}</div></td><td>{link_html}</td>'
+                f'<td><form method="post" action="/sales/delete" onsubmit="return confirm(\'Xóa dòng này?\')"><input type="hidden" name="csrf" value="{_esc(csrf)}"><input type="hidden" name="tab" value="prices"><input type="hidden" name="id" value="{r["id"]}"><button class="btn-sm danger">Xóa</button></form></td></tr>'
+            )
+        body_section = banner + (
+            '<div class="tbl-wrap"><table><thead><tr><th>Ngày</th><th>Từ khóa</th><th>Sản phẩm</th><th>Giá</th><th>Tình trạng</th><th>Nơi bán / Khu vực</th><th>Link</th><th></th></tr></thead><tbody>'
+            + (''.join(trs) if trs else '<tr><td colspan="8" class="empty">Chưa có dữ liệu bảng giá. Gõ <code>/tim ram ddr4 16gb</code> trên Telegram rồi duyệt bài nộp để tự đổ vào đây!</td></tr>')
+            + '</tbody></table></div>'
+        )
+    elif active_tab == 'leads':
+        trs = []
+        for r in rows:
+            link_html = f'<a class="link" href="{_esc(r["url"])}" target="_blank" rel="noopener">Xem bài ↗</a>' if r['url'] else '—'
+            opts = ''.join(
+                f'<option value="{st}" {"selected" if r["status"] == st else ""}>{st}</option>'
+                for st in ('Mới', 'Đã nhắn', 'Đang trao đổi', 'Chốt', 'Bỏ qua')
+            )
+            trs.append(
+                f'<tr><td>{_esc(r["created_at"])}</td><td><span class="badge">{_esc(r["category"])}</span></td>'
+                f'<td>{_esc(r["need"])}</td><td>{_esc(r["source"])}<div class="sub">{_esc(r["area"])}</div></td>'
+                f'<td>{_esc(r["budget"])}<div class="sub">🔥 {_esc(r["hot_level"])}</div></td><td>{link_html}</td>'
+                f'<td><form method="post" action="/sales/lead-status" class="inline-f"><input type="hidden" name="csrf" value="{_esc(csrf)}"><input type="hidden" name="id" value="{r["id"]}"><select name="status" onchange="this.form.submit()">{opts}</select></form></td>'
+                f'<td><form method="post" action="/sales/delete" onsubmit="return confirm(\'Xóa dòng này?\')"><input type="hidden" name="csrf" value="{_esc(csrf)}"><input type="hidden" name="tab" value="leads"><input type="hidden" name="id" value="{r["id"]}"><button class="btn-sm danger">Xóa</button></form></td></tr>'
+            )
+        body_section = (
+            '<div class="tbl-wrap"><table><thead><tr><th>Ngày</th><th>Mặt hàng</th><th>Nhu cầu khách</th><th>Nguồn / Khu vực</th><th>Ngân sách / Độ nóng</th><th>Link</th><th>Trạng thái</th><th></th></tr></thead><tbody>'
+            + (''.join(trs) if trs else '<tr><td colspan="8" class="empty">Chưa có khách tiềm năng. Gõ <code>/khach may in 3d</code> trên Telegram!</td></tr>')
+            + '</tbody></table></div>'
+        )
+    elif active_tab == 'pitches':
+        trs = []
+        for r in rows:
+            link_html = f'<a class="link" href="{_esc(r["lead_url"])}" target="_blank" rel="noopener">Link khách ↗</a>' if r['lead_url'] else '—'
+            opts = ''.join(
+                f'<option value="{st}" {"selected" if r["status"] == st else ""}>{st}</option>'
+                for st in ('Chưa gửi', 'Đã gửi', 'Khách phản hồi')
+            )
+            trs.append(
+                f'<tr><td>{_esc(r["created_at"])}</td><td><span class="badge">{_esc(r["category"])}</span><div class="sub">{link_html}</div></td>'
+                f'<td><div class="pitch-box" id="pitch-{r["id"]}">{_esc(r["draft_message"])}</div>'
+                f'<button type="button" class="btn-sm copy-btn" onclick="copyPitch({r["id"]}, this)">📋 Copy tin nhắn</button></td>'
+                f'<td><form method="post" action="/sales/pitch-status" class="inline-f"><input type="hidden" name="csrf" value="{_esc(csrf)}"><input type="hidden" name="id" value="{r["id"]}"><select name="status" onchange="this.form.submit()">{opts}</select></form></td>'
+                f'<td><form method="post" action="/sales/delete" onsubmit="return confirm(\'Xóa dòng này?\')"><input type="hidden" name="csrf" value="{_esc(csrf)}"><input type="hidden" name="tab" value="pitches"><input type="hidden" name="id" value="{r["id"]}"><button class="btn-sm danger">Xóa</button></form></td></tr>'
+            )
+        body_section = (
+            '<div class="tbl-wrap"><table><thead><tr><th>Ngày</th><th>Mặt hàng / Khách</th><th>Nội dung chào hàng (Copy 1 chạm)</th><th>Trạng thái</th><th></th></tr></thead><tbody>'
+            + (''.join(trs) if trs else '<tr><td colspan="5" class="empty">Chưa có tin chào hàng. Gõ <code>/chaohang &lt;mô tả khách&gt;</code> trên Telegram!</td></tr>')
+            + '</tbody></table></div>'
+        )
+    else:
+        add_form = f"""
+        <form method="post" action="/sales/order-add" class="order-form">
+          <input type="hidden" name="csrf" value="{_esc(csrf)}">
+          <input name="customer" placeholder="Tên khách *" required>
+          <input name="contact" placeholder="SĐT / Zalo / FB">
+          <input name="item" placeholder="Mặt hàng *" required>
+          <input name="qty" type="number" min="1" value="1" placeholder="SL">
+          <input name="sell_price" type="number" min="0" placeholder="Giá bán (VNĐ)" required>
+          <input name="cost_price" type="number" min="0" placeholder="Giá vốn (VNĐ)" required>
+          <input name="note" placeholder="Ghi chú">
+          <button class="btn" type="submit">➕ Thêm đơn</button>
+        </form>"""
+        trs = []
+        for r in rows:
+            trs.append(
+                f'<tr><td>{_esc(r["created_at"])}</td><td><b>{_esc(r["customer"])}</b><div class="sub">{_esc(r["contact"])}</div></td>'
+                f'<td>{_esc(r["item"])}<div class="sub">{_esc(r["note"])}</div></td><td>{r["qty"]}</td>'
+                f'<td>{_fmt_vnd(r["sell_price"])}</td><td>{_fmt_vnd(r["cost_price"])}</td>'
+                f'<td class="price">{_fmt_vnd(r["profit"])}</td><td>{_esc(r["status"])}</td>'
+                f'<td><form method="post" action="/sales/delete" onsubmit="return confirm(\'Xóa đơn này?\')"><input type="hidden" name="csrf" value="{_esc(csrf)}"><input type="hidden" name="tab" value="orders"><input type="hidden" name="id" value="{r["id"]}"><button class="btn-sm danger">Xóa</button></form></td></tr>'
+            )
+        body_section = add_form + (
+            '<div class="tbl-wrap"><table><thead><tr><th>Ngày</th><th>Khách / Liên hệ</th><th>Mặt hàng</th><th>SL</th><th>Giá bán</th><th>Giá vốn</th><th>Lãi</th><th>Trạng thái</th><th></th></tr></thead><tbody>'
+            + (''.join(trs) if trs else '<tr><td colspan="9" class="empty">Chưa có đơn hàng nào. Nhập nhanh đơn mới ở thanh phía trên!</td></tr>')
+            + '</tbody></table></div>'
+        )
+
+    return f"""<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kho Bán Hàng Muse — AgentNet</title>
+<style>
+  :root{{--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#f8fafc;--sub:#94a3b8;--accent:#facc15;--ok:#22c55e;--danger:#ef4444;}}
+  *{{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}
+  body{{margin:0;background:var(--bg);color:var(--txt);padding:16px}}
+  .wrap{{max-width:1280px;margin:0 auto}}
+  .top{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}}
+  .top h1{{margin:0;font-size:22px;color:var(--accent)}}
+  .nav-links a{{color:#cbd5e1;text-decoration:none;margin-left:12px;font-size:14px}}
+  .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}}
+  .kpi{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}}
+  .kpi .lbl{{font-size:12px;color:var(--sub)}}
+  .kpi .val{{font-size:20px;font-weight:700;margin-top:4px;color:var(--txt)}}
+  .kpi .val.ok{{color:var(--ok)}}
+  .bar{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}}
+  .tabs{{display:flex;flex-wrap:wrap;gap:6px}}
+  .tab{{padding:8px 14px;border-radius:8px;background:var(--card);color:var(--txt);text-decoration:none;border:1px solid var(--line);font-size:14px}}
+  .tab.active{{background:var(--accent);color:#0f172a;font-weight:700;border-color:var(--accent)}}
+  .search{{display:flex;gap:6px;flex-wrap:wrap}}
+  input,select{{background:#0b1220;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}}
+  .btn{{background:var(--accent);color:#0f172a;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}}
+  .btn.sec{{background:var(--card);color:var(--txt);border:1px solid var(--line)}}
+  .btn-sm{{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px}}
+  .btn-sm.danger{{color:#fca5a5;border-color:#7f1d1d}}
+  .copy-btn{{margin-top:6px;background:#1d4ed8;border-color:#2563eb;color:#fff}}
+  .summary-bar,.flash{{background:#172554;border:1px solid #1d4ed8;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:14px}}
+  .flash{{background:#14532d;border-color:#15803d}}
+  .tbl-wrap{{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}}
+  table{{width:100%;border-collapse:collapse;font-size:14px}}
+  th,td{{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}
+  th{{background:#0b1220;color:var(--sub);font-weight:600;white-space:nowrap}}
+  .price{{font-weight:700;color:var(--accent);white-space:nowrap}}
+  .badge{{display:inline-block;background:#334155;padding:2px 8px;border-radius:999px;font-size:12px}}
+  .sub{{font-size:12px;color:var(--sub);margin-top:3px}}
+  .link{{color:#60a5fa;text-decoration:none;white-space:nowrap}}
+  .pitch-box{{white-space:pre-wrap;background:#0b1220;padding:8px 10px;border-radius:8px;border:1px solid var(--line);max-width:520px}}
+  .order-form{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;background:var(--card);padding:12px;border-radius:10px;border:1px solid var(--line);margin-bottom:12px}}
+  .empty{{text-align:center;color:var(--sub);padding:28px}}
+</style></head>
+<body><div class="wrap">
+  <div class="top">
+    <h1>🛒 Kho Bán Hàng Muse</h1>
+    <div class="nav-links">
+      <a href="/admin">⚙️ Admin Sảnh</a>
+      <a href="/portal">📋 Portal</a>
+      <a href="/sales/export.csv?tab={_esc(active_tab)}">⬇️ Xuất CSV (Excel)</a>
+    </div>
+  </div>
+  {flash_html}
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">💰 Tin Bảng Giá</div><div class="val">{stats["prices"]}</div></div>
+    <div class="kpi"><div class="lbl">🎯 Khách Tiềm Năng</div><div class="val">{stats["leads"]}</div></div>
+    <div class="kpi"><div class="lbl">✉️ Tin Chào Hàng</div><div class="val">{stats["pitches"]}</div></div>
+    <div class="kpi"><div class="lbl">📦 Đơn Hàng / Tổng Lãi</div><div class="val ok">{stats["orders"]} / {_fmt_vnd(stats["profit"])}</div></div>
+  </div>
+  <div class="bar">
+    <div class="tabs">
+      <a class="{tab_cls('prices')}" href="/sales?tab=prices">💰 Bảng Giá</a>
+      <a class="{tab_cls('leads')}" href="/sales?tab=leads">🎯 Khách Tiềm Năng</a>
+      <a class="{tab_cls('pitches')}" href="/sales?tab=pitches">✉️ Tin Chào Hàng</a>
+      <a class="{tab_cls('orders')}" href="/sales?tab=orders">📦 Đơn Hàng</a>
+    </div>
+    <form method="get" action="/sales" class="search">
+      <input type="hidden" name="tab" value="{_esc(active_tab)}">
+      <input name="q" value="{_esc(q_clean)}" placeholder="Lọc theo từ khóa, khu vực...">
+      <button class="btn sec" type="submit">🔍 Lọc</button>
+    </form>
+  </div>
+  {body_section}
+</div>
+<script>
+function copyPitch(id, btn){{
+  const txt = document.getElementById('pitch-'+id).innerText;
+  navigator.clipboard.writeText(txt).then(()=>{{btn.innerText='✅ Đã copy!'; setTimeout(()=>btn.innerText='📋 Copy tin nhắn', 1800);}});
+}}
+</script>
+</body></html>"""

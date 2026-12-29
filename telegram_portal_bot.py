@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 from research_queue import ResearchQueue, QueueError  # noqa: E402
 import corner as corner_mod  # noqa: E402
 from hub_portal import HubManager  # noqa: E402
+import sales_board  # noqa: E402
 
 STATE_DIR = ROOT / 'state'
 BOT_STATE_FILE = STATE_DIR / 'tele_bot_state.json'
@@ -183,7 +184,7 @@ class TelegramAPI:
             {'command': 'tim', 'description': 'Tìm giá mặt hàng (Chợ Tốt & công khai)'},
             {'command': 'khach', 'description': 'Tìm khách đang hỏi mua (FB, Voz, Tinhte)'},
             {'command': 'chaohang', 'description': 'Soạn tin chào hàng để duyệt'},
-            {'command': 'sheet', 'description': 'Mở Google Sheet KHO_BAN_HANG_MUSE'},
+            {'command': 'bang', 'description': 'Mở bảng Kho Bán Hàng trực quan (/sales)'},
             {'command': 'queue', 'description': 'Xem task đang chờ (QUEUED)'},
             {'command': 'submitted', 'description': 'Xem bài nộp chờ duyệt'},
             {'command': 'newtask', 'description': 'Đẩy nhiệm vụ mới lên /portal'},
@@ -270,13 +271,16 @@ class PortalBridge:
             return self.queue.decode(row) if row else None
 
     def _sync_approved_sales_to_sheet(self, t: dict) -> str:
-        if not self.sheets.enabled():
-            return ''
         res = t.get('result') or {}
         summary = str(res.get('summary', ''))
         data = _extract_json_block(summary)
         if not data or not isinstance(data.get('items'), list):
             return ''
+        kw_fb = (t.get('payload') or {}).get('keyword', '')
+        tab_label, n_local = sales_board.ingest_sales_json(data, t['id'], fallback_keyword=kw_fb)
+        local_msg = f' | 🛒 Đã lưu {n_local} dòng vào Kho Bán Hàng ({tab_label})' if n_local else ''
+        if not self.sheets.enabled():
+            return local_msg
         tab = str(data.get('sheet_tab', '')).strip()
         today = time.strftime('%Y-%m-%d %H:%M')
         short_id = t['id'][:8]
@@ -518,12 +522,18 @@ class PortalBridge:
             self.tg.send(chat_id, '\n'.join(lines))
             return
 
-        if cmd == '/sheet':
-            if SALES_SHEET_URL:
-                st = '✅ Đã kết nối tự ghi' if self.sheets.enabled() else '⏳ Chờ cấp quyền Google'
-                self.tg.send(chat_id, f'📊 <b>KHO_BAN_HANG_MUSE</b> ({st})\n{esc(SALES_SHEET_URL)}')
-            else:
-                self.tg.send(chat_id, '⏳ Chưa gắn link Google Sheet `KHO_BAN_HANG_MUSE`. Hoàn tất bước cấp quyền Google trên PC3 để tự kích hoạt.')
+        if cmd in ('/bang', '/sheet'):
+            st = sales_board.summary_counts()
+            msg = (
+                f'🛒 <b>Kho Bán Hàng Muse (Web trực quan — không cần Google Sheet)</b>\n'
+                f'🔗 {esc(PUBLIC_BASE_URL)}/sales\n\n'
+                f'• 💰 Bảng giá: <b>{st["prices"]}</b> tin\n'
+                f'• 🎯 Khách tiềm năng: <b>{st["leads"]}</b> người\n'
+                f'• ✉️ Tin chào hàng: <b>{st["pitches"]}</b> mẫu\n'
+                f'• 📦 Đơn hàng: <b>{st["orders"]}</b> đơn (Lãi: <b>{esc(sales_board._fmt_vnd(st["profit"]))}</b>)\n'
+                f'<i>(Đăng nhập bằng mã Quản trị /admin của bạn, có nút xuất Excel .CSV)</i>'
+            )
+            self.tg.send(chat_id, msg)
             return
 
         if cmd == '/tim':
