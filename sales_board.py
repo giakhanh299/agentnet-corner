@@ -99,6 +99,18 @@ def init_db() -> None:
                 status TEXT DEFAULT 'Mới',
                 note TEXT DEFAULT ''
             );
+            CREATE TABLE IF NOT EXISTS catalog (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                updated_at TEXT NOT NULL,
+                category TEXT DEFAULT 'Linh kiện PC',
+                name TEXT NOT NULL,
+                buy_ref_vnd INTEGER DEFAULT 0,
+                sell_ref_vnd INTEGER DEFAULT 0,
+                margin_vnd INTEGER DEFAULT 0,
+                stock TEXT DEFAULT '',
+                supplier TEXT DEFAULT '',
+                note TEXT DEFAULT ''
+            );
         """)
 
 
@@ -182,6 +194,7 @@ def summary_counts() -> dict:
             'pitches': c.execute('SELECT COUNT(*) FROM pitches').fetchone()[0],
             'orders': c.execute('SELECT COUNT(*) FROM orders').fetchone()[0],
             'profit': c.execute('SELECT COALESCE(SUM(profit),0) FROM orders').fetchone()[0],
+            'catalog': c.execute('SELECT COUNT(*) FROM catalog').fetchone()[0],
         }
 
 
@@ -212,8 +225,59 @@ def add_order(customer: str, contact: str, item: str, qty: int, sell_price: int,
         )
 
 
+
+
+def add_catalog_item(category: str, name: str, buy_ref_vnd: int, sell_ref_vnd: int, stock: str = '', supplier: str = '', note: str = '') -> None:
+    init_db()
+    margin = sell_ref_vnd - buy_ref_vnd
+    now_str = time.strftime('%Y-%m-%d %H:%M')
+    with get_db() as c:
+        ex = c.execute('SELECT id FROM catalog WHERE lower(name)=lower(?)', (name.strip(),)).fetchone()
+        if ex:
+            c.execute(
+                'UPDATE catalog SET updated_at=?, category=?, buy_ref_vnd=?, sell_ref_vnd=?, margin_vnd=?, stock=?, supplier=?, note=? WHERE id=?',
+                (now_str, category.strip() or 'Chung', buy_ref_vnd, sell_ref_vnd, margin, stock.strip(), supplier.strip(), note.strip(), ex['id']),
+            )
+        else:
+            c.execute(
+                'INSERT INTO catalog(updated_at,category,name,buy_ref_vnd,sell_ref_vnd,margin_vnd,stock,supplier,note) VALUES(?,?,?,?,?,?,?,?,?)',
+                (now_str, category.strip() or 'Chung', name.strip(), buy_ref_vnd, sell_ref_vnd, margin, stock.strip(), supplier.strip(), note.strip()),
+            )
+    build_xlsx_file()
+
+
+def list_catalog(q: str = '', limit: int = 50) -> list[dict]:
+    init_db()
+    q_clean = (q or '').strip()
+    with get_db() as c:
+        if q_clean:
+            like = f'%{q_clean}%'
+            rows = c.execute(
+                'SELECT * FROM catalog WHERE name LIKE ? OR category LIKE ? OR note LIKE ? OR supplier LIKE ? ORDER BY id DESC LIMIT ?',
+                (like, like, like, like, limit),
+            ).fetchall()
+        else:
+            rows = c.execute('SELECT * FROM catalog ORDER BY id DESC LIMIT ?', (limit,)).fetchall()
+    return [dict(r) for r in rows]
+
+
+def seed_catalog_if_empty() -> None:
+    init_db()
+    with get_db() as c:
+        cnt = c.execute('SELECT COUNT(*) FROM catalog').fetchone()[0]
+    if cnt == 0:
+        samples = [
+            ('Linh kiện PC', 'RAM DDR4 16GB 3200MHz (Cũ)', 550000, 750000, 'Mẫu', 'Chợ Tốt / Sỉ', 'Giá tham khảo mẫu — sửa hoặc xóa tùy ý'),
+            ('Linh kiện PC', 'SSD NVMe 1TB Gen3/Gen4', 1100000, 1450000, 'Mẫu', 'Sỉ linh kiện', 'Giá tham khảo mẫu — sửa hoặc xóa tùy ý'),
+            ('Máy in 3D', 'Máy in 3D Bambu Lab A1 Mini', 5200000, 6200000, 'Mẫu', 'Kho 3D', 'Giá tham khảo mẫu — sửa hoặc xóa tùy ý'),
+            ('Dịch vụ in 3D', 'In 3D nhựa PLA theo yêu cầu (100g)', 40000, 120000, 'Nhận in', 'Xưởng nhà', 'Giá tham khảo mẫu — sửa hoặc xóa tùy ý'),
+        ]
+        for cat, name, b, s, st, sup, note in samples:
+            add_catalog_item(cat, name, b, s, st, sup, note)
+
+
 def delete_row(tab: str, row_id: int) -> None:
-    if tab not in ('prices', 'leads', 'pitches', 'orders'):
+    if tab not in ('prices', 'leads', 'pitches', 'orders', 'catalog'):
         return
     init_db()
     with get_db() as c:
@@ -222,7 +286,7 @@ def delete_row(tab: str, row_id: int) -> None:
 
 def export_csv(tab: str) -> bytes:
     init_db()
-    if tab not in ('prices', 'leads', 'pitches', 'orders'):
+    if tab not in ('prices', 'leads', 'pitches', 'orders', 'catalog'):
         tab = 'prices'
     buf = io.StringIO()
     writer = csv.writer(buf)
@@ -272,6 +336,14 @@ def render_sales_html(active_tab: str, q: str, csrf: str, msg: str = '') -> str:
                 ).fetchall()
             else:
                 rows = c.execute('SELECT * FROM pitches ORDER BY id DESC LIMIT 200').fetchall()
+        elif active_tab == 'catalog':
+            if q_clean:
+                rows = c.execute(
+                    'SELECT * FROM catalog WHERE name LIKE ? OR category LIKE ? OR supplier LIKE ? OR note LIKE ? ORDER BY id DESC LIMIT 200',
+                    (like, like, like, like),
+                ).fetchall()
+            else:
+                rows = c.execute('SELECT * FROM catalog ORDER BY id DESC LIMIT 200').fetchall()
         else:
             if q_clean:
                 rows = c.execute(
@@ -347,6 +419,40 @@ def render_sales_html(active_tab: str, q: str, csrf: str, msg: str = '') -> str:
         body_section = (
             '<div class="tbl-wrap"><table><thead><tr><th>Ngày</th><th>Mặt hàng / Khách</th><th>Nội dung chào hàng (Copy 1 chạm)</th><th>Trạng thái</th><th></th></tr></thead><tbody>'
             + (''.join(trs) if trs else '<tr><td colspan="5" class="empty">Chưa có tin chào hàng. Gõ <code>/chaohang &lt;mô tả khách&gt;</code> trên Telegram!</td></tr>')
+            + '</tbody></table></div>'
+        )
+    elif active_tab == 'catalog':
+        add_cat = f"""
+        <form method="post" action="/sales/catalog-add" class="order-form">
+          <input type="hidden" name="csrf" value="{_esc(csrf)}">
+          <select name="category">
+            <option value="Linh kiện PC">Linh kiện PC</option>
+            <option value="Máy in 3D">Máy in 3D</option>
+            <option value="Dịch vụ in 3D">Dịch vụ in 3D</option>
+            <option value="Laptop cũ">Laptop cũ</option>
+            <option value="Khác">Khác</option>
+          </select>
+          <input name="name" placeholder="Tên mặt hàng *" required>
+          <input name="buy_ref_vnd" type="number" min="0" placeholder="Giá nhập tham khảo (VNĐ)" required>
+          <input name="sell_ref_vnd" type="number" min="0" placeholder="Giá bán tham khảo (VNĐ)" required>
+          <input name="stock" placeholder="Tồn kho (vd: 5 cái)">
+          <input name="supplier" placeholder="Nguồn hàng">
+          <input name="note" placeholder="Ghi chú">
+          <button class="btn" type="submit">➕ Lưu vào kho</button>
+        </form>"""
+        trs = []
+        for r in rows:
+            trs.append(
+                f'<tr><td>{_esc(r["updated_at"])}</td><td><span class="badge">{_esc(r["category"])}</span></td>'
+                f'<td><b>{_esc(r["name"])}</b><div class="sub">{_esc(r["note"])}</div></td>'
+                f'<td>{_fmt_vnd(r["buy_ref_vnd"])}</td><td class="price">{_fmt_vnd(r["sell_ref_vnd"])}</td>'
+                f'<td style="color:#22c55e;font-weight:700">{_fmt_vnd(r["margin_vnd"])}</td>'
+                f'<td>{_esc(r["stock"])}<div class="sub">{_esc(r["supplier"])}</div></td>'
+                f'<td><form method="post" action="/sales/delete" onsubmit="return confirm(\'Xóa mặt hàng này?\')"><input type="hidden" name="csrf" value="{_esc(csrf)}"><input type="hidden" name="tab" value="catalog"><input type="hidden" name="id" value="{r["id"]}"><button class="btn-sm danger">Xóa</button></form></td></tr>'
+            )
+        body_section = add_cat + (
+            '<div class="tbl-wrap"><table><thead><tr><th>Cập nhật</th><th>Danh mục</th><th>Mặt hàng</th><th>Giá nhập TK</th><th>Giá bán TK</th><th>Biên lãi</th><th>Tồn kho / Nguồn</th><th></th></tr></thead><tbody>'
+            + (''.join(trs) if trs else '<tr><td colspan="8" class="empty">Chưa có mặt hàng nào. Thêm ở thanh trên hoặc gõ <code>/themkho</code> trên Telegram!</td></tr>')
             + '</tbody></table></div>'
         )
     else:
@@ -433,6 +539,7 @@ def render_sales_html(active_tab: str, q: str, csrf: str, msg: str = '') -> str:
     <div class="kpi"><div class="lbl">💰 Tin Bảng Giá</div><div class="val">{stats["prices"]}</div></div>
     <div class="kpi"><div class="lbl">🎯 Khách Tiềm Năng</div><div class="val">{stats["leads"]}</div></div>
     <div class="kpi"><div class="lbl">✉️ Tin Chào Hàng</div><div class="val">{stats["pitches"]}</div></div>
+    <div class="kpi"><div class="lbl">📚 Kho Giá Tham Khảo</div><div class="val">{stats["catalog"]}</div></div>
     <div class="kpi"><div class="lbl">📦 Đơn Hàng / Tổng Lãi</div><div class="val ok">{stats["orders"]} / {_fmt_vnd(stats["profit"])}</div></div>
   </div>
   <div class="bar">
@@ -440,6 +547,7 @@ def render_sales_html(active_tab: str, q: str, csrf: str, msg: str = '') -> str:
       <a class="{tab_cls('prices')}" href="/sales?tab=prices">💰 Bảng Giá</a>
       <a class="{tab_cls('leads')}" href="/sales?tab=leads">🎯 Khách Tiềm Năng</a>
       <a class="{tab_cls('pitches')}" href="/sales?tab=pitches">✉️ Tin Chào Hàng</a>
+      <a class="{tab_cls('catalog')}" href="/sales?tab=catalog">📚 Kho Giá Tham Khảo</a>
       <a class="{tab_cls('orders')}" href="/sales?tab=orders">📦 Đơn Hàng</a>
     </div>
     <form method="get" action="/sales" class="search">
@@ -596,6 +704,12 @@ def build_xlsx_file() -> Path:
             for r in c.execute('SELECT * FROM orders ORDER BY id DESC LIMIT 1000').fetchall()
         ]
         sheets.append(('DON_HANG', ['Ngày', 'Khách', 'Liên hệ', 'Mặt hàng', 'SL', 'Giá bán', 'Giá vốn', 'Lãi', 'Trạng thái', 'Ghi chú'], o_rows))
+
+        c_rows = [
+            [r['updated_at'], r['category'], r['name'], r['buy_ref_vnd'], r['sell_ref_vnd'], r['margin_vnd'], r['stock'], r['supplier'], r['note']]
+            for r in c.execute('SELECT * FROM catalog ORDER BY id DESC LIMIT 1000').fetchall()
+        ]
+        sheets.append(('KHO_GIA_THAM_KHAO', ['Cập nhật', 'Danh mục', 'Mặt hàng', 'Giá nhập TK', 'Giá bán TK', 'Biên lãi', 'Tồn kho', 'Nguồn hàng', 'Ghi chú'], c_rows))
 
     content_types = [
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',

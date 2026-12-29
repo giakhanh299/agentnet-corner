@@ -212,7 +212,9 @@ class TelegramAPI:
             {'command': 'khach', 'description': 'Tìm khách đang hỏi mua (FB, Voz, Tinhte)'},
             {'command': 'chaohang', 'description': 'Soạn tin chào hàng để duyệt'},
             {'command': 'bang', 'description': 'Mở bảng Kho Bán Hàng trực quan (/sales)'},
-            {'command': 'excel', 'description': 'Gửi file Excel 4 sheet KHO_BAN_HANG_MUSE.xlsx'},
+            {'command': 'kho', 'description': 'Xem Kho Hàng & Giá Tham Khảo'},
+            {'command': 'themkho', 'description': 'Thêm/sửa mặt hàng trong kho giá tham khảo'},
+            {'command': 'excel', 'description': 'Gửi file Excel 5 sheet KHO_BAN_HANG_MUSE.xlsx'},
             {'command': 'queue', 'description': 'Xem task đang chờ (QUEUED)'},
             {'command': 'submitted', 'description': 'Xem bài nộp chờ duyệt'},
             {'command': 'newtask', 'description': 'Đẩy nhiệm vụ mới lên /portal'},
@@ -550,13 +552,56 @@ class PortalBridge:
             self.tg.send(chat_id, '\n'.join(lines))
             return
 
+        if cmd == '/kho':
+            items = sales_board.list_catalog(arg, limit=20)
+            if not items:
+                self.tg.send(chat_id, '📚 Kho giá tham khảo chưa có mặt hàng khớp. Thêm nhanh bằng:\n<code>/themkho RAM DDR4 16GB | 550000 | 750000 | Có sẵn 5 thanh</code>')
+                return
+            lines = [f'📚 <b>Kho Hàng & Giá Tham Khảo</b> ({len(items)} mục):']
+            for i, it in enumerate(items, 1):
+                lines.append(
+                    f"{i}. <b>{esc(it['name'])}</b> [{esc(it['category'])}]\n"
+                    f"   Nhập: {esc(sales_board._fmt_vnd(it['buy_ref_vnd']))} | Bán: <b>{esc(sales_board._fmt_vnd(it['sell_ref_vnd']))}</b> | Lãi: <b>{esc(sales_board._fmt_vnd(it['margin_vnd']))}</b>"
+                    + (f" | Kho: {esc(it['stock'])}" if it.get('stock') else '')
+                )
+            lines.append(f'\n🔗 Quản lý trên web: {esc(PUBLIC_BASE_URL)}/sales?tab=catalog')
+            self.tg.send(chat_id, '\n'.join(lines))
+            return
+
+        if cmd == '/themkho':
+            if not is_admin:
+                self.tg.send(chat_id, '⛔ Chỉ Admin mới sửa kho giá tham khảo.')
+                return
+            parts = [p.strip() for p in arg.split('|')]
+            if len(parts) < 3 or not parts[0]:
+                self.tg.send(
+                    chat_id,
+                    '📝 Cú pháp thêm/cập nhật kho giá tham khảo:\n'
+                    '<code>/themkho Tên hàng | Giá nhập | Giá bán | Tồn kho (tùy chọn) | Danh mục (tùy chọn)</code>\n'
+                    'Ví dụ: <code>/themkho SSD NVMe 1TB | 1100000 | 1450000 | 3 cái | Linh kiện PC</code>',
+                )
+                return
+            name = parts[0]
+            buy_p = sales_board._to_int(parts[1])
+            sell_p = sales_board._to_int(parts[2])
+            stock = parts[3] if len(parts) > 3 else ''
+            cat = parts[4] if len(parts) > 4 else 'Linh kiện PC'
+            sales_board.add_catalog_item(cat, name, buy_p, sell_p, stock=stock)
+            self.tg.send(
+                chat_id,
+                f'✅ <b>Đã lưu vào Kho Giá Tham Khảo + Excel!</b>\n'
+                f'• Hàng: <b>{esc(name)}</b> ({esc(cat)})\n'
+                f'• Giá nhập: {esc(sales_board._fmt_vnd(buy_p))} | Giá bán: <b>{esc(sales_board._fmt_vnd(sell_p))}</b> | Lãi dự kiến: <b>{esc(sales_board._fmt_vnd(sell_p - buy_p))}</b>',
+            )
+            return
+
         if cmd == '/excel':
             if not is_admin:
                 self.tg.send(chat_id, '⛔ Chỉ Admin mới tải được file Excel.')
                 return
             fp = sales_board.build_xlsx_file()
             st = sales_board.summary_counts()
-            cap = f'📗 KHO_BAN_HANG_MUSE.xlsx — {st["prices"]} giá | {st["leads"]} khách | {st["pitches"]} chào hàng | {st["orders"]} đơn'
+            cap = f'📗 KHO_BAN_HANG_MUSE.xlsx (5 sheet) — {st["prices"]} giá | {st["catalog"]} kho TK | {st["leads"]} khách | {st["pitches"]} chào hàng | {st["orders"]} đơn'
             self.tg.send_document(chat_id, fp, caption=cap)
             return
 
