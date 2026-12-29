@@ -424,7 +424,8 @@ def render_sales_html(active_tab: str, q: str, csrf: str, msg: str = '') -> str:
     <div class="nav-links">
       <a href="/admin">⚙️ Admin Sảnh</a>
       <a href="/portal">📋 Portal</a>
-      <a href="/sales/export.csv?tab={_esc(active_tab)}">⬇️ Xuất CSV (Excel)</a>
+      <a href="/sales/export.xlsx">📗 Tải Excel (.xlsx)</a>
+      <a href="/sales/export.csv?tab={_esc(active_tab)}">⬇️ Xuất CSV</a>
     </div>
   </div>
   {flash_html}
@@ -513,6 +514,7 @@ def chotot_search_prices(keyword: str, limit: int = 25) -> dict:
             )
             saved += 1
 
+    build_xlsx_file()
     prices = [x['price_vnd'] for x in cleaned]
     return {
         'keyword': kw,
@@ -523,3 +525,132 @@ def chotot_search_prices(keyword: str, limit: int = 25) -> dict:
         'avg_price': int(sum(prices) / len(prices)) if prices else 0,
         'items': cleaned[:8],
     }
+
+
+XLSX_PATH = ROOT / 'state' / 'KHO_BAN_HANG_MUSE.xlsx'
+
+
+def _xml_esc(val: object) -> str:
+    s = str(val if val is not None else '')
+    # Strip illegal XML control chars
+    s = ''.join(ch for ch in s if ord(ch) >= 32 or ch in ('\n', '\r', '\t'))
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
+def _col_letter(idx: int) -> str:
+    res = ''
+    n = idx + 1
+    while n > 0:
+        n, rem = divmod(n - 1, 26)
+        res = chr(65 + rem) + res
+    return res
+
+
+def _build_sheet_xml(headers: list[str], rows: list[list]) -> str:
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>',
+    ]
+    all_rows = [headers] + rows
+    for r_idx, row in enumerate(all_rows, start=1):
+        cells = []
+        style = ' s="1"' if r_idx == 1 else ''
+        for c_idx, val in enumerate(row):
+            ref = f'{_col_letter(c_idx)}{r_idx}'
+            if r_idx > 1 and isinstance(val, (int, float)) and not isinstance(val, bool):
+                cells.append(f'<c r="{ref}"{style}><v>{val}</v></c>')
+            else:
+                cells.append(f'<c r="{ref}" t="inlineStr"{style}><is><t>{_xml_esc(val)}</t></is></c>')
+        lines.append(f'<row r="{r_idx}">' + ''.join(cells) + '</row>')
+    lines.append('</sheetData></worksheet>')
+    return ''.join(lines)
+
+
+def build_xlsx_file() -> Path:
+    """Generate/update 4-sheet KHO_BAN_HANG_MUSE.xlsx directly on VPS 1 (pure stdlib)."""
+    import zipfile
+
+    init_db()
+    sheets = []
+    with get_db() as c:
+        p_rows = [
+            [r['created_at'], r['keyword'], r['product'], r['price_vnd'], r['condition'], r['seller'], r['area'], r['url'], r['task_id'], r['note']]
+            for r in c.execute('SELECT * FROM prices ORDER BY CASE WHEN price_vnd > 0 THEN 0 ELSE 1 END, price_vnd ASC, id DESC LIMIT 1000').fetchall()
+        ]
+        sheets.append(('BANG_GIA', ['Ngày', 'Từ khóa', 'Sản phẩm', 'Giá (VNĐ)', 'Tình trạng', 'Nơi bán', 'Khu vực', 'Link', 'Task ID', 'Ghi chú'], p_rows))
+
+        l_rows = [
+            [r['created_at'], r['category'], r['need'], r['source'], r['url'], r['area'], r['budget'], r['hot_level'], r['status'], r['task_id']]
+            for r in c.execute('SELECT * FROM leads ORDER BY id DESC LIMIT 1000').fetchall()
+        ]
+        sheets.append(('KHACH_TIEM_NANG', ['Ngày', 'Mặt hàng', 'Nhu cầu khách', 'Nguồn', 'Link bài', 'Khu vực', 'Ngân sách', 'Mức độ nóng', 'Trạng thái', 'Task ID'], l_rows))
+
+        m_rows = [
+            [r['created_at'], r['lead_url'], r['category'], r['draft_message'], r['status'], r['task_id']]
+            for r in c.execute('SELECT * FROM pitches ORDER BY id DESC LIMIT 1000').fetchall()
+        ]
+        sheets.append(('CHAO_HANG', ['Ngày', 'Link khách', 'Mặt hàng', 'Nội dung chào hàng', 'Trạng thái', 'Task ID'], m_rows))
+
+        o_rows = [
+            [r['created_at'], r['customer'], r['contact'], r['item'], r['qty'], r['sell_price'], r['cost_price'], r['profit'], r['status'], r['note']]
+            for r in c.execute('SELECT * FROM orders ORDER BY id DESC LIMIT 1000').fetchall()
+        ]
+        sheets.append(('DON_HANG', ['Ngày', 'Khách', 'Liên hệ', 'Mặt hàng', 'SL', 'Giá bán', 'Giá vốn', 'Lãi', 'Trạng thái', 'Ghi chú'], o_rows))
+
+    content_types = [
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
+        '<Default Extension="xml" ContentType="application/xml"/>',
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>',
+    ]
+    wb_sheets = []
+    wb_rels = [
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">',
+        '<Relationship Id="rIdStyle" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>',
+    ]
+    for i, (name, _, _) in enumerate(sheets, start=1):
+        content_types.append(f'<Override PartName="/xl/worksheets/sheet{i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>')
+        wb_sheets.append(f'<sheet name="{_xml_esc(name)}" sheetId="{i}" r:id="rId{i}"/>')
+        wb_rels.append(f'<Relationship Id="rId{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{i}.xml"/>')
+    content_types.append('</Types>')
+    wb_rels.append('</Relationships>')
+
+    root_rels = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+        '</Relationships>'
+    )
+    workbook_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        '<sheets>' + ''.join(wb_sheets) + '</sheets></workbook>'
+    )
+    styles_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+        '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFFFD43B"/><bgColor indexed="64"/></patternFill></fill></fills>'
+        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+        '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+        '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>'
+        '</styleSheet>'
+    )
+
+    tmp = XLSX_PATH.with_suffix('.tmp.xlsx')
+    with zipfile.ZipFile(tmp, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr('[Content_Types].xml', ''.join(content_types))
+        zf.writestr('_rels/.rels', root_rels)
+        zf.writestr('xl/workbook.xml', workbook_xml)
+        zf.writestr('xl/_rels/workbook.xml.rels', ''.join(wb_rels))
+        zf.writestr('xl/styles.xml', styles_xml)
+        for i, (_, headers, rows) in enumerate(sheets, start=1):
+            zf.writestr(f'xl/worksheets/sheet{i}.xml', _build_sheet_xml(headers, rows))
+    tmp.replace(XLSX_PATH)
+    return XLSX_PATH

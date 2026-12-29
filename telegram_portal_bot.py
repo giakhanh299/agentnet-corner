@@ -171,6 +171,33 @@ class TelegramAPI:
             body['reply_markup'] = reply_markup
         return self.call('sendMessage', body, timeout=20)
 
+    def send_document(self, chat_id: int, file_path: Path, caption: str = '') -> dict:
+        boundary = f'----MuseBoundary{int(time.time() * 1000)}'
+        parts = []
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{chat_id}\r\n'.encode('utf-8'))
+        if caption:
+            parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="caption"\r\n\r\n{caption}\r\n'.encode('utf-8'))
+        fname = file_path.name
+        parts.append(
+            f'--{boundary}\r\nContent-Disposition: form-data; name="document"; filename="{fname}"\r\n'
+            f'Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\r\n\r\n'.encode('utf-8')
+        )
+        parts.append(file_path.read_bytes())
+        parts.append(f'\r\n--{boundary}--\r\n'.encode('utf-8'))
+        body = b''.join(parts)
+        req = urllib.request.Request(
+            f'{self.base}/sendDocument',
+            data=body,
+            headers={'Content-Type': f'multipart/form-data; boundary={boundary}'},
+            method='POST',
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode('utf-8', errors='replace'))
+        except Exception as e:
+            log(f'TG sendDocument ERR: {e}')
+            return {'ok': False, 'description': str(e)}
+
     def answer_cb(self, callback_query_id: str, text: str = '', alert: bool = False) -> dict:
         return self.call(
             'answerCallbackQuery',
@@ -185,6 +212,7 @@ class TelegramAPI:
             {'command': 'khach', 'description': 'Tìm khách đang hỏi mua (FB, Voz, Tinhte)'},
             {'command': 'chaohang', 'description': 'Soạn tin chào hàng để duyệt'},
             {'command': 'bang', 'description': 'Mở bảng Kho Bán Hàng trực quan (/sales)'},
+            {'command': 'excel', 'description': 'Gửi file Excel 4 sheet KHO_BAN_HANG_MUSE.xlsx'},
             {'command': 'queue', 'description': 'Xem task đang chờ (QUEUED)'},
             {'command': 'submitted', 'description': 'Xem bài nộp chờ duyệt'},
             {'command': 'newtask', 'description': 'Đẩy nhiệm vụ mới lên /portal'},
@@ -520,6 +548,16 @@ class PortalBridge:
                 '• <code>/claim [role]</code> | <code>/my</code> | <code>/submit &lt;kết quả&gt;</code> | <code>/release</code>',
             ]
             self.tg.send(chat_id, '\n'.join(lines))
+            return
+
+        if cmd == '/excel':
+            if not is_admin:
+                self.tg.send(chat_id, '⛔ Chỉ Admin mới tải được file Excel.')
+                return
+            fp = sales_board.build_xlsx_file()
+            st = sales_board.summary_counts()
+            cap = f'📗 KHO_BAN_HANG_MUSE.xlsx — {st["prices"]} giá | {st["leads"]} khách | {st["pitches"]} chào hàng | {st["orders"]} đơn'
+            self.tg.send_document(chat_id, fp, caption=cap)
             return
 
         if cmd in ('/bang', '/sheet'):
